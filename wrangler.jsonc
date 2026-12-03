@@ -12,5 +12,14 @@
   // rândului de mai jos și pune ID-ul spațiului KV în locul textului LIPESTE_AICI_ID_UL_KV.
   "kv_namespaces": [{ "binding": "FEEDBACK", "id": "9172af32924a49f2ab90bced721f2236" }],
 
+  // Amintirile pentru apă: rulează la fiecare 10 minute.
+  "triggers": { "crons": ["*/10 * * * *"] },
+  // Cheia publică pentru notificări (nu e secretă). Cheia privată pereche se pune
+  // în Cloudflare ca secret, cu numele VAPID_PRIVATE.
+  "vars": {
+    "VAPID_PUBLIC": "BJLYoQ4ClNwjVFzb35f-Y14w-iz0cOK5nh9cPxSXafZvu94ghp_BDLVa9c-nSofzzMTzEjSI8YRWLhG6VTaLuvI",
+    "VAPID_SUBJECT": "https://github.com/zoltanvarga1989/clear-kalo"
+  },
+
   "observability": { "enabled": false }
 }
