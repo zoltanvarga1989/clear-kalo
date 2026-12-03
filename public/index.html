@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Clear Kalo</title>
+<meta name="description" content="Clear Kalo – numeri caloriile simplu, fără chestionare și fără reclame. Datele tale stau doar pe telefonul tău.">
+<meta name="theme-color" content="#070708">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Clear Kalo">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" type="image/png" href="/icons/favicon-48.png">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<style>
+@font-face{font-family:Outfit;font-style:normal;font-display:swap;font-weight:400;src:url(/fonts/outfit-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Outfit;font-style:normal;font-display:swap;font-weight:400;src:url(/fonts/outfit-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Outfit;font-style:normal;font-display:swap;font-weight:500;src:url(/fonts/outfit-latin-ext-500-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Outfit;font-style:normal;font-display:swap;font-weight:500;src:url(/fonts/outfit-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Outfit;font-style:normal;font-display:swap;font-weight:600;src:url(/fonts/outfit-latin-ext-600-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Outfit;font-style:normal;font-display:swap;font-weight:600;src:url(/fonts/outfit-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Outfit;font-style:normal;font-display:swap;font-weight:800;src:url(/fonts/outfit-latin-ext-800-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Outfit;font-style:normal;font-display:swap;font-weight:800;src:url(/fonts/outfit-latin-800-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+/* VOICE: warm, friendly, quick — a kitchen helper, never a coach.
+   IDEA: a carbon-fibre dashboard — the day's total glows yellow like a gauge.
+   PICTURE: the big yellow ring with today's total on a carbon weave; meal cards below.
+   COLOUR and TYPE: carbon black, calorie yellow, tomato red for actions; Outfit throughout.
+   LAYOUT: one column app up to 560px, carbon hero, rounded dark cards, bottom tab bar, bottom sheets. */
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark;--bg:#0e0e0f;--card:#202023;--card2:#29292d;--ink:#f3f1ec;--mute:#9e9a93;--line:#2f2e2c;--red:#e5482d;--red2:#c23a22;--olive:#9ccc63;--yolk:#ffc83d;--soft:#3a1f18}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#151517;color:var(--ink);font:16px/1.5 Outfit,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--yolk);outline-offset:2px}
+.wrap{max-width:560px;margin:0 auto;padding:0 16px 100px}
+h1,h2{line-height:1.08;margin:0;text-wrap:balance}
+.btn{min-height:48px;padding:0 20px;border-radius:14px;border:1px solid var(--line);background:var(--card);font-weight:600}
+.btn.pri{background:var(--red);border-color:var(--red);color:#fff}
+.muted{color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.hero{color:#fff;padding:calc(14px + env(safe-area-inset-top)) 16px 72px;position:relative;overflow:hidden;border-radius:0 0 34px 34px;box-shadow:0 14px 34px -10px rgb(0 0 0/.85),inset 0 -1px 0 rgb(255 255 255/.06);background-color:#070708;background-image:linear-gradient(27deg,#0a0a0b 5px,transparent 5px),linear-gradient(207deg,#0a0a0b 5px,transparent 5px),linear-gradient(27deg,#111113 5px,transparent 5px),linear-gradient(207deg,#111113 5px,transparent 5px),linear-gradient(90deg,#0c0c0d 10px,transparent 10px),linear-gradient(#0e0e0f 25%,#0b0b0c 25%,#0b0b0c 50%,transparent 50%,transparent 75%,#121214 75%,#121214);background-size:20px 20px}
+.hero::before{content:"";position:absolute;left:50%;top:40px;width:340px;height:340px;transform:translateX(-50%);background:radial-gradient(circle,rgb(255 200 61/.16),transparent 65%);pointer-events:none}
+.hin{max-width:528px;margin:0 auto;position:relative}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.logo{font-weight:600;font-size:21px;letter-spacing:-.01em;display:flex;align-items:center;gap:8px}.logo svg{width:28px;height:28px}.logo b{font-weight:800;color:var(--yolk)}
+.datenav{display:flex;align-items:center;gap:4px;background:rgb(255 255 255/.07);border-radius:14px;padding:3px}
+.datenav button{width:42px;height:42px;border-radius:11px;border:0;background:none;color:#fff;font-size:20px}
+.datenav button:disabled{opacity:.35}
+.datenav span{font-weight:600;min-width:6.5em;text-align:center;font-size:15px}
+.plate{display:grid;place-items:center;margin:18px auto 0;width:min(240px,64vw);aspect-ratio:1;position:relative}
+.plate svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.plate .arc{transition:stroke-dashoffset .6s cubic-bezier(.3,1.3,.5,1)}
+.pc{text-align:center;position:relative}
+.pc .big{font-size:clamp(46px,14vw,60px);font-weight:800;line-height:1;letter-spacing:-.03em;color:var(--yolk);text-shadow:0 0 24px rgb(255 200 61/.35)}
+.pc small{display:block;font-size:15px;color:var(--mute);margin-top:4px}
+.pc small .num{color:var(--ink)}
+.kc{color:var(--yolk)}
+.chipsum{display:flex;justify-content:center;gap:8px;margin-top:16px;flex-wrap:wrap}
+.chipsum span{background:rgb(255 255 255/.07);border:1px solid rgb(255 255 255/.06);border-radius:20px;padding:5px 12px;font-size:14px;font-weight:500}
+.chipsum b{font-weight:800}
+.daymsg{margin:16px auto 0;max-width:30em;text-align:center;font-size:15px;line-height:1.4;padding:10px 14px;background:rgb(255 255 255/.05);border:1px solid rgb(255 255 255/.07);border-radius:14px}
+.daymsg:empty{display:none}
+.daymsg{cursor:pointer;transition:transform .15s}.daymsg:active{transform:scale(.98)}
+.daymsg span{display:block;font-size:12px;opacity:.75;margin-bottom:2px}
+</style>
+<header class="hero" id="hero">
+  <div class="hin">
+    <div class="top"><div class="logo"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12" fill="none" stroke="rgb(255 255 255/.15)" stroke-width="4"/><path d="M16 4a12 12 0 1 1-11.3 8" fill="none" stroke="#ffc83d" stroke-width="4" stroke-linecap="round"/></svg><span>Clear <b>Kalo</b></span></div>
+      <div class="datenav"><button id="prev" data-ia="prevDay" aria-label="Ziua anterioară">‹</button><span id="dlabel">Azi</span><button id="next" data-ia="nextDay" aria-label="Ziua următoare">›</button></div>
+    </div>
+    <div class="plate">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="rgb(255 255 255/.04)"/><circle cx="50" cy="50" r="40" fill="none" stroke="rgb(255 255 255/.09)" stroke-width="7"/><circle id="arc" class="arc" cx="50" cy="50" r="40" fill="none" stroke="#ffc83d" stroke-width="7" stroke-linecap="round" style="filter:drop-shadow(0 0 3px rgb(255 200 61/.6))" stroke-dasharray="251.3" stroke-dashoffset="251.3"/><circle cx="50" cy="50" r="33" fill="rgb(255 255 255/.03)"/></svg>
+      <div class="pc"><div class="big num" id="total">0</div><small id="sub">kcal azi</small></div>
+    </div>
+    <div class="chipsum" id="macros"></div>
+    <p class="daymsg" id="msg" role="button" tabindex="0" aria-live="polite"></p>
+  </div>
+</header>
+
+<style>
+.meals{margin-top:-44px;position:relative;display:grid;gap:14px}
+.meal{background:var(--card);border:1px solid rgb(255 255 255/.05);border-radius:20px;padding:14px 14px 10px;box-shadow:0 1px 2px rgb(0 0 0/.05),0 8px 24px -12px rgb(0 0 0/.18)}
+.mh{display:flex;align-items:center;gap:12px;margin-bottom:4px}
+.mi{width:52px;height:52px;border-radius:16px;flex:none;overflow:hidden;box-shadow:inset 0 -3px 0 rgb(0 0 0/.08)}
+.mi svg{width:100%;height:100%;display:block}
+.mh h2{font-size:18px;font-weight:600;flex:1}
+.mh .num{font-weight:600;color:var(--yolk)}
+.plus{width:44px;height:44px;border-radius:50%;border:0;background:var(--red);color:#fff;font-size:26px;line-height:1;display:grid;place-items:center;box-shadow:0 4px 10px -4px var(--red)}
+.row{display:flex;align-items:center;gap:10px;padding:10px 0 10px 2px;border-top:1px solid var(--line)}
+.row:first-of-type{border-top:0}
+.row .nm{flex:1;font-weight:500}
+.row small{display:block;color:var(--mute);font-size:13px;font-weight:400}
+.row .num{font-weight:600;color:var(--yolk)}
+.x{width:40px;height:40px;border:0;background:none;color:var(--mute);font-size:18px;border-radius:10px}
+.empty{color:var(--mute);font-size:14px;padding:4px 2px 8px}
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><radialGradient id="yk" cx=".35" cy=".35" r=".7"><stop offset="0" stop-color="#ffd54f"/><stop offset="1" stop-color="#ff9800"/></radialGradient></defs></svg>
+<main class="wrap">
+<section id="v-azi"><div class="meals" id="meals"></div></section>
+<div class="note-card inst" id="inst" hidden><b data-i="in_t"></b><p data-i="in_p"></p><button class="btn pri" id="instok" data-i="in_ok"></button></div>
+
+<style>
+.page{padding-top:calc(22px + env(safe-area-inset-top));position:relative}
+.page::before{content:"";position:absolute;left:50%;top:0;width:100vw;height:92px;transform:translateX(-50%);z-index:-1;border-radius:0 0 28px 28px;background:#070708;box-shadow:0 12px 28px -12px rgb(0 0 0/.8)}
+main{position:relative;z-index:0}
+.page h1{font-size:clamp(28px,8vw,36px);font-weight:800;margin-bottom:6px}
+.card{background:var(--card);border:1px solid rgb(255 255 255/.05);border-radius:20px;padding:18px;margin-bottom:14px;box-shadow:0 1px 2px rgb(0 0 0/.05),0 8px 24px -14px rgb(0 0 0/.15)}
+.seg{display:flex;gap:6px;margin:12px 0 14px;background:var(--line);padding:4px;border-radius:14px}
+.seg button{flex:1;min-height:42px;border-radius:11px;border:0;background:none;font-weight:600}
+.seg button[aria-pressed=true]{background:var(--card2);color:var(--yolk);box-shadow:0 1px 3px rgb(0 0 0/.12)}
+.cols{display:flex;align-items:flex-end;gap:4px;height:180px;margin-top:14px;position:relative}
+.cols .c{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;gap:4px}
+.cols .c i{display:block;width:100%;max-width:34px;border-radius:8px 8px 3px 3px;background:linear-gradient(var(--yolk),#e9a514);min-height:3px}
+.cols .c i.z{background:var(--line)}
+.cols .c span{font-size:12px;color:var(--mute)}
+.tline{position:absolute;left:0;right:0;border-top:2px dashed var(--olive);pointer-events:none}
+.tline span{position:absolute;right:0;top:-22px;font-size:12px;color:var(--olive);font-weight:600;background:var(--card);padding:0 4px}
+.statrow{display:flex;gap:10px}
+.meds{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:14px 8px}
+.md{text-align:center;font-size:13px;line-height:1.25}
+.md svg{width:64px;height:76px;display:block;margin:0 auto 4px}
+.md b{display:block;font-size:14px}
+.md small{color:var(--mute)}
+.md.off svg{filter:grayscale(1);opacity:.28}
+.md.off b{color:var(--mute)}
+.stat{flex:1}.stat b{display:block;font-size:30px;font-weight:800;line-height:1.1}
+</style>
+<section id="v-istoric" class="page" hidden>
+  <h1 data-i="tab_istoric">Istoric</h1>
+  <div class="seg"><button data-r="7" aria-pressed="true" data-i="d7">7 zile</button><button data-r="30" aria-pressed="false" data-i="d30">30 de zile</button></div>
+  <div class="card">
+    <div class="statrow"><div class="stat"><b class="num kc" id="avg">0</b><span class="muted" data-i="avgLbl">kcal media pe zi</span></div><div class="stat"><b class="num" id="filled">0</b><span class="muted" data-i="filledLbl">zile completate</span></div></div>
+    <div class="cols" id="cols"></div>
+  </div>
+  <div class="card" id="medcard">
+    <h2 style="font-size:20px;margin-bottom:2px" data-i="medH">Medalii</h2>
+    <p class="muted" style="margin:0 0 12px;font-size:14px"><span data-i="medSub">Pentru obiceiul de a nota, nu pentru cât mănânci.</span> <span id="medcount"></span></p>
+    <div class="meds" id="meds"></div>
+  </div>
+</section>
+
+<style>
+.price h1{font-size:clamp(30px,8.5vw,40px)}
+.lead{font-size:17px;margin:4px 0 18px}
+.tl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-radius:16px;overflow:hidden;margin:0 0 16px;font-weight:600}
+.tl div{padding:16px 14px;color:#fff}.tl .f{background:var(--olive)}.tl .p{background:var(--red)}
+.rcpt{background:var(--card);padding:20px 18px 24px;position:relative;margin-bottom:24px;border-radius:16px 16px 0 0}
+.rcpt::after{content:"";position:absolute;left:0;right:0;bottom:-10px;height:10px;background:linear-gradient(-45deg,transparent 7px,var(--card) 0) 0 0/14px 10px,linear-gradient(45deg,transparent 7px,var(--card) 0) 0 0/14px 10px}
+.li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px dashed var(--line)}
+.li small{display:block;color:var(--mute);font-size:13px}
+.li.tot{border-bottom:0;border-top:2px solid var(--yolk);font-weight:800;font-size:19px;padding-top:12px;margin-top:4px}
+.pts{padding:0;margin:0;list-style:none}
+.pts li{padding:12px 0 12px 36px;position:relative;border-bottom:1px solid var(--line)}
+.pts li::before{content:"";position:absolute;left:2px;top:13px;width:22px;height:22px;border-radius:50%;background:var(--olive) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3'%3E%3Cpath d='M6 12l4 4 8-8'/%3E%3C/svg%3E") center/14px no-repeat}
+.note{font-size:13px;color:var(--mute)}
+</style>
+<section id="v-pret" class="page price" hidden>
+  <h1 data-ih="pr_h">Unde merg cei 8&nbsp;€ pe an</h1>
+  <p class="lead" data-ih="pr_lead">Primul an e gratuit, pentru toată lumea. După aceea costă 8&nbsp;€ pe an, adică mai puțin de 0,70&nbsp;€ pe lună, plătit o dată pe an ca să nu pierdem bani pe comisioane.</p>
+  <div class="tl"><div class="f" data-ih="pr_free">Primul an: gratuit</div><div class="p" data-ih="pr_then">Apoi 8&nbsp;€/an</div></div>
+  <div class="rcpt">
+    <div class="muted" style="font-size:14px;margin-bottom:4px" data-i="pr_rc">Bon pentru un abonament anual (estimare)</div>
+    <div id="pricelist"></div>
+  </div>
+  <p class="note" data-i="pr_note">Sumele sunt estimări pentru prototip; le actualizăm cu cifrele reale înainte de lansare.</p>
+  <h2 style="font-size:21px;margin:22px 0 6px" data-i="pr_never">Ce nu plătești niciodată</h2>
+  <ul class="pts">
+    <li data-i="pr_p1">Nu există reclame și nu vindem date, pentru că nu avem ce vinde: jurnalul tău stă doar pe telefonul tău.</li>
+    <li data-i="pr_p2">Nu există chestionar la intrare și nici planuri de slăbit. Doar numeri caloriile, dacă vrei.</li>
+    <li data-i="pr_p3">Nu există funcții ascunse după plată. Tot ce vezi în anul gratuit rămâne la fel și după.</li>
+    <li data-i="pr_p4">Poți renunța cu un singur buton, iar în primele 14 zile primești banii înapoi.</li>
+  </ul>
+</section>
+
+<style>
+.set h2{font-size:18px;margin-bottom:8px}
+.set input[type=number]{width:100%;min-height:48px;font-size:16px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.tog{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px}
+.tog input{width:24px;height:24px;accent-color:var(--red)}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.danger{color:var(--red)}
+.lnk{color:var(--yolk);font-weight:600}
+.note-card{background:var(--card2);border:1px solid rgb(255 200 61/.35);border-radius:18px;padding:14px 16px}.note-card b{display:block;font-size:16px;margin-bottom:4px}.note-card p{margin:0 0 10px;color:var(--mute);font-size:14px}
+.inst{position:fixed;left:12px;right:12px;bottom:calc(74px + env(safe-area-inset-bottom));z-index:8;max-width:536px;margin:0 auto;box-shadow:0 12px 30px -8px rgb(0 0 0/.8)}
+.set .units button{min-height:40px;font-size:14px}
+.set textarea{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);resize:vertical}
+.ib{padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}.ib small{color:var(--mute);display:block}
+.wbar{display:grid;grid-template-columns:minmax(0,1fr) 2.5em;gap:8px;font-size:14px;padding:3px 0}.wbar i{display:block;height:6px;border-radius:3px;background:var(--yolk);margin-top:4px}
+</style>
+<section id="v-setari" class="page set" hidden>
+  <h1 data-i="tab_setari">Setări</h1>
+  <div class="card" style="margin-top:14px">
+    <h2 data-i="s_tgt">Țintă zilnică (opțional)</h2>
+    <label for="tgt" class="muted" style="display:block;margin-bottom:8px" data-i="s_tgtHint">Scrie un număr dacă vrei cercul de progres. Lasă gol dacă nu.</label>
+    <input id="tgt" type="number" inputmode="numeric" min="0" step="50" data-ip="s_tgtPh" placeholder="ex. 2000">
+    <div class="tog" style="margin-top:8px"><label for="showm" data-i="s_mac">Arată proteine, carbohidrați, grăsimi</label><input type="checkbox" id="showm"></div>
+    <div class="tog"><label for="showmsg" data-i="s_msg">Mesaje încurajatoare</label><input type="checkbox" id="showmsg"></div>
+    <div class="tog"><label for="showmed" data-i="s_med">Medalii</label><input type="checkbox" id="showmed"></div>
+  </div>
+  <div class="card">
+    <h2 data-i="s_lang">Limba aplicației</h2>
+    <div class="units" id="langs" style="margin:6px 0 8px"></div>
+    <p class="muted" style="margin:0;font-size:14px" data-i="s_langNote"></p>
+  </div>
+  <div class="card">
+    <h2 data-i="s_data">Datele tale</h2>
+    <p class="muted" style="margin:0 0 6px" data-i="s_dataP">Totul se salvează doar pe acest dispozitiv. Fără cont, fără e-mail, fără server.</p>
+    <div class="acts"><button class="btn" id="exp" data-i="s_exp">Descarcă backup</button><label class="btn" for="impf" style="display:inline-grid;place-items:center;cursor:pointer" data-i="s_imp">Încarcă backup</label><input id="impf" type="file" accept=".json,application/json" hidden><button class="btn danger" id="wipe" data-i="s_wipe">Șterge tot</button></div>
+    <div id="impask" hidden style="margin-top:12px"><p style="margin:0 0 8px" data-i="s_impQ"></p><div class="acts"><button class="btn pri" id="impyes" data-i="s_impYes"></button><button class="btn" id="impno" data-i="s_no"></button></div></div>
+    <div id="wipeask" hidden style="margin-top:12px"><p style="margin:0 0 8px" data-i="s_wipeQ">Sigur ștergi tot jurnalul? Nu se poate anula.</p><div class="acts"><button class="btn pri" id="wipeyes" data-i="s_yes">Da, șterge</button><button class="btn" id="wipeno" data-i="s_no">Renunță</button></div></div>
+    <p id="expmsg" class="muted" style="margin:10px 0 0;font-size:14px"></p>
+  </div>
+  <div class="card" id="fbcard">
+    <h2 data-i="fb_h">Părerea ta contează</h2>
+    <p class="muted" style="margin:0 0 10px" data-i="fb_sub">Ce ți-ar plăcea să adăugăm? Bifează tot ce ți-ar folosi.</p>
+    <div class="units fbw" id="fbwish"></div>
+    <label for="fbtxt" style="display:block;font-weight:600;margin:14px 0 6px" data-i="fb_words">Spune-ne cu cuvintele tale</label>
+    <div class="units" id="fbtype" style="margin:0 0 8px"><button data-k="idee" aria-pressed="true" data-i="fb_idee">Idee</button><button data-k="problema" aria-pressed="false" data-i="fb_problema">Ceva nu merge</button><button data-k="altceva" aria-pressed="false" data-i="fb_altceva">Altceva</button></div>
+    <input id="fbsite" name="site" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
+    <textarea id="fbtxt" rows="4" maxlength="2000" data-ip="fb_ph" placeholder="ex. Mi-ar plăcea să pot salva micul dejun obișnuit ca o singură masă."></textarea>
+    <button class="btn pri" id="fbsend" style="width:100%;margin-top:10px" data-i="fb_send">Trimite</button>
+    <p id="fbmsg" class="muted" style="margin:10px 0 0;font-size:14px" role="status"></p>
+    <p class="note" style="margin:10px 0 0" data-i="fb_note">În acest prototip, mesajul ajunge la autorul aplicației împreună cu numele contului tău Claude. În aplicația finală feedbackul va fi anonim și nu va cere cont sau e-mail.</p>
+  </div>
+  <div class="card">
+    <h2 data-i="ab_h">Despre</h2>
+    <p class="muted" style="margin:0" data-i="ab_p">Prototip. Valorile nutriționale și mărimile porțiilor sunt orientative. Versiunea finală va folosi și baza de date deschisă Open Food Facts.</p>
+    <p class="muted" style="margin:8px 0 0" data-i="ab_foods"></p>
+    <p style="margin:12px 0 0;display:flex;gap:16px;flex-wrap:wrap"><a href="/privacy.html" class="lnk" data-i="lg_priv"></a><a href="/terms.html" class="lnk" data-i="lg_terms"></a></p>
+  </div>
+</section>
+</main>
+
+<style>
+.tabs{position:fixed;left:0;right:0;bottom:0;background:rgb(22 22 24/.92);backdrop-filter:blur(10px);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom);z-index:5}
+.tabs button{flex:1;max-width:140px;min-height:62px;border:0;background:none;font-size:13px;font-weight:600;color:var(--mute)}
+.tabs button[aria-current=page]{color:var(--yolk)}
+.tabs svg{display:block;margin:0 auto 2px;width:24px;height:24px}
+.sheet{position:fixed;inset:0;background:rgb(0 0 0/.65);display:flex;align-items:flex-end;justify-content:center;z-index:10}
+.sheet[hidden]{display:none}
+.panel{background:var(--card);border-top:1px solid rgb(255 255 255/.08);width:100%;max-width:560px;max-height:90vh;overflow:auto;border-radius:24px 24px 0 0;padding:10px 16px calc(20px + env(safe-area-inset-bottom));animation:up .25s cubic-bezier(.2,1,.4,1)}
+.panel::before{content:"";display:block;width:40px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 10px}
+@keyframes up{from{transform:translateY(40px);opacity:.3}}
+.ph{font-size:20px;font-weight:800;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center}
+.srch{width:100%;min-height:50px;font-size:16px;padding:0 16px;border:0;border-radius:14px;background:var(--bg)}
+.chips{display:flex;gap:6px;overflow-x:auto;margin:10px -16px;padding:0 16px;scrollbar-width:none}
+.chips button{flex:none;min-height:40px;padding:0 16px;border-radius:20px;border:1px solid var(--line);background:none;font-size:14px;font-weight:600}
+.chips button[aria-pressed=true]{background:var(--yolk);color:#1a1400;border-color:var(--yolk)}
+.it{display:flex;width:100%;text-align:left;align-items:center;gap:12px;padding:8px 0;border:0;border-bottom:1px solid var(--line);background:none;min-height:60px}
+.it span.t{flex:1}.it small{display:block;color:var(--mute);font-size:13px}
+.av{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;font-weight:800;font-size:17px;flex:none}
+.star{width:44px;height:44px;border:0;background:none;color:var(--mute);flex:none}
+.star svg{width:22px;height:22px}
+.star.on{color:var(--yolk)}
+.fi{display:flex;align-items:center}
+
+.nf{text-align:center;padding:18px 6px 8px}.nf svg{width:44px;height:44px;color:var(--red);display:block;margin:0 auto 8px}.nf b{font-size:17px}.nf p{color:var(--mute);font-size:14px;margin:8px 0 14px}.nf .acts{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+</style>
+<nav class="tabs" aria-label="Secțiuni" data-ia="sections">
+  <button data-v="azi" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/></svg><span data-i="tab_azi">Azi</span></button>
+  <button data-v="istoric"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 20V12M12 20V5M19 20v-9"/></svg><span data-i="tab_istoric">Istoric</span></button>
+  <button data-v="pret"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg><span data-i="tab_pret">Preț</span></button>
+  <button data-v="setari"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg><span data-i="tab_setari">Setări</span></button>
+</nav>
+
+<style>
+.amt h3{font-size:22px;margin:0;font-weight:800}
+.units{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
+.units button{min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:none;font-weight:600}
+.units button[aria-pressed=true]{background:var(--soft);border-color:var(--red);color:var(--red)}
+.step{display:flex;align-items:center;justify-content:center;gap:18px;margin:8px 0}
+.step button{width:60px;height:60px;border-radius:50%;border:0;background:var(--bg);font-size:30px;font-weight:600}
+.step .q{text-align:center;min-width:5.5em}
+.step input{width:4ch;text-align:center;font-size:44px;font-weight:800;border:0;background:none;padding:0;-moz-appearance:textfield}
+.step input::-webkit-inner-spin-button{display:none}
+.step .q small{display:block;color:var(--mute);font-size:15px;margin-top:-4px}
+.res{display:flex;justify-content:space-between;align-items:center;background:var(--bg);border-radius:16px;padding:14px 16px;margin:14px 0}
+.res b{font-size:28px;font-weight:800}
+.qa{display:grid;gap:10px;margin-top:6px}
+.qa label{font-weight:600;font-size:14px}
+.qa input{min-height:50px;font-size:17px;padding:0 14px;border:0;border-radius:14px;background:var(--bg);width:100%}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.syr{margin:4px 0 0}.syr>span{font-weight:600;font-size:14px;color:var(--mute)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+</style>
+<style>
+.toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:var(--card2);color:var(--ink);border:1px solid var(--yolk);border-radius:18px;padding:10px 18px 10px 10px;display:flex;align-items:center;gap:10px;z-index:20;box-shadow:0 10px 30px -10px rgb(0 0 0/.5);animation:pop .4s cubic-bezier(.2,1.4,.4,1);max-width:calc(100vw - 32px)}
+.toast svg{width:40px;height:48px;flex:none}.toast small{display:block;opacity:.7;font-size:12px}
+.toast[hidden]{display:none}
+@keyframes pop{from{transform:translate(-50%,20px) scale(.9);opacity:0}}
+</style>
+<div class="toast" id="toast" hidden role="status"></div>
+<div class="sheet" id="sheet" hidden>
+  <div class="panel" role="dialog" aria-modal="true" aria-labelledby="sh-t">
+    <div class="ph"><span id="sh-t">Adaugă</span><button class="x" id="close" data-ia="close" aria-label="Închide">✕</button></div>
+    <div id="sh-body"></div>
+  </div>
+</div>
+
+<script>
+{
+const LANGS=[['ro','Română'],['en','English'],['hu','Magyar'],['de','Deutsch'],['it','Italiano'],['es','Español']];
+const LOCS={ro:'ro-RO',en:'en-GB',hu:'hu-HU',de:'de-DE',it:'it-IT',es:'es-ES'};
+const T={
+ro:{today:'Azi',yday:'Ieri',prevDay:'Ziua anterioară',nextDay:'Ziua următoare',kcalToday:'kcal azi',kcalDay:'kcal în ziua asta',ofLeft:'din {t} · {l} rămase',over:'{o} peste țintă',thought:'Un gând · atinge pentru altul',prot:'Proteine',carb:'Carbo',fat:'Grăsimi',P:'P',C:'C',F:'G',
+m_md:'Mic dejun',m_pr:'Prânz',m_ci:'Cină',m_gu:'Gustări',addTo:'Adaugă la {m}',del:'Șterge {n}',emptyMeal:'Nimic încă. Apasă + ca să adaugi.',est:'estimat',onlyKcalLow:'doar calorii',
+tab_azi:'Azi',tab_istoric:'Istoric',tab_pret:'Preț',tab_setari:'Setări',sections:'Secțiuni',
+d7:'7 zile',d30:'30 de zile',avgLbl:'kcal media pe zi',filledLbl:'zile completate',tgtLine:'țintă {t}',
+medH:'Medalii',medSub:'Pentru obiceiul de a nota, nu pentru cât mănânci.',medCount:'{a} din {b}.',newMed:'Medalie nouă',
+med_prima:'Primul pas|Prima masă notată',med_plin:'Masa completă|Toate cele 4 mese într-o zi',med_s3:'Trei la rând|3 zile la rând notate',med_wk:'Și în weekend|Sâmbătă și duminică notate',med_s7:'O săptămână|7 zile la rând notate',med_apa:'Hidratat|2 litri de apă într-o zi',med_own:'Bucătar|Primul aliment adăugat de tine',med_div:'Explorator|25 de alimente diferite',med_back:'Bine ai revenit|Ai notat din nou după o pauză',med_n100:'Suta|100 de intrări în total',med_s30:'O lună|30 de zile la rând notate',med_div60:'Gurmand|60 de alimente diferite',
+pr_h:'Unde merg cei 8&nbsp;€ pe an',pr_lead:'Primul an e gratuit, pentru toată lumea. După aceea costă 8&nbsp;€ pe an, adică mai puțin de 0,70&nbsp;€ pe lună, plătit o dată pe an ca să nu pierdem bani pe comisioane.',pr_free:'Primul an: gratuit',pr_then:'Apoi 8&nbsp;€/an',pr_rc:'Bon pentru un abonament anual (estimare)',pr_note:'Sumele sunt estimări pentru prototip; le actualizăm cu cifrele reale înainte de lansare.',pr_never:'Ce nu plătești niciodată',
+pr_p1:'Nu există reclame și nu vindem date, pentru că nu avem ce vinde: jurnalul tău stă doar pe telefonul tău.',pr_p2:'Nu există chestionar la intrare și nici planuri de slăbit. Doar numeri caloriile, dacă vrei.',pr_p3:'Nu există funcții ascunse după plată. Tot ce vezi în anul gratuit rămâne la fel și după.',pr_p4:'Poți renunța cu un singur buton, iar în primele 14 zile primești banii înapoi.',
+pr_vat:'TVA (21%, România)|merge la stat',pr_fee:'Comision plată cu cardul|procesatorul de plăți (~1,5% + 0,25 €)',pr_host:'Server, domeniu, baza de alimente|costuri tehnice, mici pentru că datele stau la tine',pr_dev:'Dezvoltare și întreținere|reparații, alimente noi, actualizări',pr_tot:'Total pe an',
+s_tgt:'Țintă zilnică (opțional)',s_tgtHint:'Scrie un număr dacă vrei cercul de progres. Lasă gol dacă nu.',s_tgtPh:'ex. 2000',s_mac:'Arată proteine, carbohidrați, grăsimi',s_msg:'Mesaje încurajatoare',s_med:'Medalii',s_lang:'Limba aplicației',s_langNote:'Mesajele încurajatoare sunt în română și engleză.',s_data:'Datele tale',s_dataP:'Totul se salvează doar pe acest dispozitiv. Fără cont, fără e-mail, fără server.',s_exp:'Copiază datele (export)',s_wipe:'Șterge tot',s_wipeQ:'Sigur ștergi tot jurnalul? Nu se poate anula.',s_yes:'Da, șterge',s_no:'Renunță',s_copied:'Copiat. Poți lipi datele într-un fișier sau mesaj.',s_copyFail:'Copierea nu e permisă aici; în aplicația finală va fi un fișier descărcabil.',s_wiped:'Jurnalul a fost șters.',
+fb_h:'Părerea ta contează',fb_sub:'Ce ți-ar plăcea să adăugăm? Bifează tot ce ți-ar folosi.',fb_words:'Spune-ne cu cuvintele tale',fb_idee:'Idee',fb_problema:'Ceva nu merge',fb_altceva:'Altceva',fb_ph:'ex. Mi-ar plăcea să pot salva micul dejun obișnuit ca o singură masă.',fb_send:'Trimite',fb_note:'În acest prototip, mesajul ajunge la autorul aplicației împreună cu numele contului tău Claude. În aplicația finală feedbackul va fi anonim și nu va cere cont sau e-mail.',fb_inbox:'Primite (vezi doar tu)',fb_none:'Încă nimic.',fb_empty:'Scrie ceva sau bifează măcar o idee.',fb_sending:'Se trimite…',fb_thanks:'Mulțumim! Am primit mesajul tău.',fb_view:'Ai acces doar de vizualizare, așa că nu poți trimite. Cere autorului acces de tip „Contributor”.',fb_fail:'Nu am putut trimite acum. Textul a rămas aici, încearcă din nou puțin mai târziu.',
+w0:'Scanare cod de bare',w1:'Căutare online de alimente',w2:'Salvez o masă obișnuită ca favorită',w3:'Rețete proprii din mai multe alimente',w4:'Contor separat de apă',w5:'Reamintire să notez',w6:'Sincronizare între telefoane',w7:'Export în Excel / PDF',w8:'Aplicație pentru ceas',
+ab_h:'Despre',ab_p:'Prototip. Valorile nutriționale și mărimile porțiilor sunt orientative. Versiunea finală va folosi și baza de date deschisă Open Food Facts.',ab_foods:'',
+close:'Închide',srch:'Caută: pâine, ou, măr…',c_recente:'Recente',c_fav:'Favorite',c_toate:'Toate',c_rapid:'Doar calorii',c_nou:'Aliment nou',noFav:'Apasă steluța de lângă un aliment ca să-l ai aici.',nothing:'Nimic încă.',nfT:'„{q}” nu e încă în listă',nfP:'Îl poți adăuga tu în câteva secunde cu valorile de pe etichetă, iar data viitoare îl găsești în listă. Sau notezi doar caloriile.',nfAdd:'Adaugă-l tu',
+q_what:'Ce ai mâncat',q_whatPh:'ex. Prăjitură de casă',q_kcal:'Calorii',add:'Adaugă',quick:'Adăugare rapidă',
+n_name:'Nume',n_namePh:'ex. Iaurt grecesc',n_solid:'Solid (la 100 g)',n_liq:'Lichid (la 100 ml)',n_vals:'Valori la 100 {b} (de pe etichetă)',n_portion:'O porție (opțional)',n_portionPh:'ex. pahar, felie',grams:'grame',n_save:'Salvează alimentul',
+yours:'al tău',fav:'Favorit',perServ:'1 {u} ({g} {b}) ≈ {k} kcal',per100:'{k} kcal / 100 {b}',kcalPer100:'kcal la 100 {b}',less:'Mai puțin',more:'Mai mult',qty:'Cantitate',Grams:'Grame',Ml:'Mililitri',back:'Înapoi',q1:'„',q2:'”',syrup:'Sirop',none:'Fără',sf:'fără zahăr',milk:'Lapte',mk_cow:'De vacă',mk_whole:'Integral 3,5%',mk_skim:'Degresat',mk_lf:'Fără lactoză',mk_oat:'Ovăz',mk_soy:'Soia',mk_alm:'Migdale',mk_coco:'Cocos',mk_pea:'Mazăre',mk_rice:'Orez',mk_cash:'Caju'},
+
+en:{today:'Today',yday:'Yesterday',prevDay:'Previous day',nextDay:'Next day',kcalToday:'kcal today',kcalDay:'kcal this day',ofLeft:'of {t} · {l} left',over:'{o} over target',thought:'A thought · tap for another',prot:'Protein',carb:'Carbs',fat:'Fat',P:'P',C:'C',F:'F',
+m_md:'Breakfast',m_pr:'Lunch',m_ci:'Dinner',m_gu:'Snacks',addTo:'Add to {m}',del:'Remove {n}',emptyMeal:'Nothing yet. Tap + to add.',est:'estimated',onlyKcalLow:'calories only',
+tab_azi:'Today',tab_istoric:'History',tab_pret:'Price',tab_setari:'Settings',sections:'Sections',
+d7:'7 days',d30:'30 days',avgLbl:'kcal average per day',filledLbl:'days logged',tgtLine:'target {t}',
+medH:'Medals',medSub:'For the habit of logging, not for how much you eat.',medCount:'{a} of {b}.',newMed:'New medal',
+med_prima:'First step|First meal logged',med_plin:'Full table|All 4 meals in one day',med_s3:'Three in a row|3 days in a row logged',med_wk:'Weekend too|Saturday and Sunday logged',med_s7:'One week|7 days in a row logged',med_apa:'Hydrated|2 litres of water in a day',med_own:'Cook|First food you added yourself',med_div:'Explorer|25 different foods',med_back:'Welcome back|Logged again after a break',med_n100:'The hundred|100 entries in total',med_s30:'One month|30 days in a row logged',med_div60:'Gourmet|60 different foods',
+pr_h:'Where the 8&nbsp;€ a year go',pr_lead:'The first year is free for everyone. After that it costs 8&nbsp;€ a year, less than 0.70&nbsp;€ a month, paid once a year so we don’t lose money on fees.',pr_free:'First year: free',pr_then:'Then 8&nbsp;€/year',pr_rc:'Receipt for one yearly subscription (estimate)',pr_note:'These amounts are estimates for the prototype; we’ll replace them with real figures before launch.',pr_never:'What you never pay for',
+pr_p1:'No ads, and we don’t sell data, because there’s nothing to sell: your diary stays on your phone.',pr_p2:'No sign-up questionnaire and no weight-loss plans. You just count calories, if you want to.',pr_p3:'No features hidden behind the payment. Everything you see in the free year stays the same afterwards.',pr_p4:'You can cancel with one button, and within the first 14 days you get your money back.',
+pr_vat:'VAT (21%, Romania)|goes to the state',pr_fee:'Card payment fee|payment processor (~1.5% + 0.25 €)',pr_host:'Server, domain, food database|technical costs, small because your data stays with you',pr_dev:'Development and upkeep|fixes, new foods, updates',pr_tot:'Total per year',
+s_tgt:'Daily target (optional)',s_tgtHint:'Enter a number if you want the progress ring. Leave it empty if not.',s_tgtPh:'e.g. 2000',s_mac:'Show Protein, Carbs, Fat',s_msg:'Encouraging messages',s_med:'Medals',s_lang:'App language',s_langNote:'Encouraging messages are in Romanian and English.',s_data:'Your data',s_dataP:'Everything is saved only on this device. No account, no e-mail, no server.',s_exp:'Copy data (export)',s_wipe:'Delete everything',s_wipeQ:'Delete your whole diary? This can’t be undone.',s_yes:'Yes, delete',s_no:'Cancel',s_copied:'Copied. You can paste the data into a file or a message.',s_copyFail:'Copying isn’t allowed here; the final app will offer a downloadable file.',s_wiped:'Your diary has been deleted.',
+fb_h:'Your opinion matters',fb_sub:'What would you like us to add? Tick everything that would help you.',fb_words:'Tell us in your own words',fb_idee:'Idea',fb_problema:'Something’s broken',fb_altceva:'Something else',fb_ph:'e.g. I’d like to save my usual breakfast as a single meal.',fb_send:'Send',fb_note:'In this prototype, your message reaches the app’s author together with your Claude account name. In the final app feedback will be anonymous and won’t need an account or e-mail.',fb_inbox:'Received (only you see this)',fb_none:'Nothing yet.',fb_empty:'Write something or tick at least one idea.',fb_sending:'Sending…',fb_thanks:'Thank you! We got your message.',fb_view:'You only have view access, so you can’t send. Ask the author for “Contributor” access.',fb_fail:'Couldn’t send right now. Your text is still here; try again a bit later.',
+w0:'Barcode scanning',w1:'Online food search',w2:'Save a usual meal as a favourite',w3:'My own recipes from several foods',w4:'Separate water counter',w5:'Reminder to log',w6:'Sync between phones',w7:'Export to Excel / PDF',w8:'Smartwatch app',
+ab_h:'About',ab_p:'Prototype. Nutrition values and portion sizes are approximate. The final version will also use the open Open Food Facts database.',ab_foods:'Food names are in Romanian for now. Translations are coming in the next version.',
+close:'Close',srch:'Search: pâine, ou, măr…',c_recente:'Recent',c_fav:'Favourites',c_toate:'All',c_rapid:'Calories only',c_nou:'New food',noFav:'Tap the star next to a food to keep it here.',nothing:'Nothing yet.',nfT:'“{q}” isn’t on the list yet',nfP:'You can add it yourself in a few seconds using the values on the label, and next time it’ll be on the list. Or just log the calories.',nfAdd:'Add it yourself',
+q_what:'What you ate',q_whatPh:'e.g. Homemade cake',q_kcal:'Calories',add:'Add',quick:'Quick add',
+n_name:'Name',n_namePh:'e.g. Greek yoghurt',n_solid:'Solid (per 100 g)',n_liq:'Liquid (per 100 ml)',n_vals:'Values per 100 {b} (from the label)',n_portion:'One portion (optional)',n_portionPh:'e.g. glass, slice',grams:'grams',n_save:'Save food',
+yours:'yours',fav:'Favourite',perServ:'1 {u} ({g} {b}) ≈ {k} kcal',per100:'{k} kcal / 100 {b}',kcalPer100:'kcal per 100 {b}',less:'Less',more:'More',qty:'Amount',Grams:'Grams',Ml:'Millilitres',back:'Back',q1:'“',q2:'”',syrup:'Syrup',none:'None',sf:'sugar-free',milk:'Milk',mk_cow:'Cow’s milk',mk_whole:'Whole 3.5%',mk_skim:'Skimmed',mk_lf:'Lactose-free',mk_oat:'Oat',mk_soy:'Soy',mk_alm:'Almond',mk_coco:'Coconut',mk_pea:'Pea',mk_rice:'Rice',mk_cash:'Cashew'},
+
+hu:{today:'Ma',yday:'Tegnap',prevDay:'Előző nap',nextDay:'Következő nap',kcalToday:'kcal ma',kcalDay:'kcal ezen a napon',ofLeft:'{t}-ból · {l} maradt',over:'{o} a cél felett',thought:'Egy gondolat · koppints egy másikért',prot:'Protein',carb:'Carbs',fat:'Fat',P:'P',C:'C',F:'F',
+m_md:'Reggeli',m_pr:'Ebéd',m_ci:'Vacsora',m_gu:'Nasi',addTo:'Hozzáadás: {m}',del:'{n} törlése',emptyMeal:'Még semmi. Koppints a + gombra.',est:'becsült',onlyKcalLow:'csak kalória',
+tab_azi:'Ma',tab_istoric:'Előzmények',tab_pret:'Ár',tab_setari:'Beállítások',sections:'Részek',
+d7:'7 nap',d30:'30 nap',avgLbl:'kcal napi átlag',filledLbl:'kitöltött nap',tgtLine:'cél {t}',
+medH:'Érmek',medSub:'A jegyzetelés szokásáért, nem azért, mennyit eszel.',medCount:'{a} / {b}.',newMed:'Új érem',
+med_prima:'Első lépés|Első rögzített étkezés',med_plin:'Teljes asztal|Mind a 4 étkezés egy napon',med_s3:'Három egymás után|3 nap egymás után',med_wk:'Hétvégén is|Szombat és vasárnap is',med_s7:'Egy hét|7 nap egymás után',med_apa:'Hidratált|2 liter víz egy nap alatt',med_own:'Szakács|Az első saját étel',med_div:'Felfedező|25 különböző étel',med_back:'Üdv újra|Szünet után újra rögzítettél',med_n100:'A száz|Összesen 100 bejegyzés',med_s30:'Egy hónap|30 nap egymás után',med_div60:'Ínyenc|60 különböző étel',
+pr_h:'Hová megy az évi 8&nbsp;€',pr_lead:'Az első év mindenkinek ingyenes. Utána évi 8&nbsp;€, vagyis havonta kevesebb mint 0,70&nbsp;€, évente egyszer fizetve, hogy ne veszítsünk pénzt a díjakon.',pr_free:'Első év: ingyenes',pr_then:'Utána 8&nbsp;€/év',pr_rc:'Nyugta egy éves előfizetésről (becslés)',pr_note:'Az összegek a prototípushoz készült becslések; az indulás előtt valós számokra cseréljük őket.',pr_never:'Amiért soha nem fizetsz',
+pr_p1:'Nincsenek hirdetések, és nem adunk el adatokat, mert nincs mit: a naplód csak a telefonodon van.',pr_p2:'Nincs belépő kérdőív és nincsenek fogyókúrás tervek. Csak számolod a kalóriát, ha szeretnéd.',pr_p3:'Nincsenek fizetés mögé rejtett funkciók. Amit az ingyenes évben látsz, utána is ugyanaz marad.',pr_p4:'Egy gombbal lemondhatod, és az első 14 napban visszakapod a pénzed.',
+pr_vat:'ÁFA (21%, Románia)|az államhoz kerül',pr_fee:'Kártyás fizetés díja|fizetési szolgáltató (~1,5% + 0,25 €)',pr_host:'Szerver, domain, ételadatbázis|műszaki költségek, alacsonyak, mert az adataid nálad maradnak',pr_dev:'Fejlesztés és karbantartás|javítások, új ételek, frissítések',pr_tot:'Összesen évente',
+s_tgt:'Napi cél (nem kötelező)',s_tgtHint:'Írj be egy számot, ha kéred a haladási kört. Ha nem, hagyd üresen.',s_tgtPh:'pl. 2000',s_mac:'Protein, Carbs, Fat mutatása',s_msg:'Bátorító üzenetek',s_med:'Érmek',s_lang:'Az alkalmazás nyelve',s_langNote:'A bátorító üzenetek románul és angolul jelennek meg.',s_data:'Az adataid',s_dataP:'Minden csak ezen az eszközön tárolódik. Nincs fiók, nincs e-mail, nincs szerver.',s_exp:'Adatok másolása (export)',s_wipe:'Minden törlése',s_wipeQ:'Biztosan törlöd az egész naplót? Nem vonható vissza.',s_yes:'Igen, törlés',s_no:'Mégse',s_copied:'Másolva. Beillesztheted egy fájlba vagy üzenetbe.',s_copyFail:'Itt nem engedélyezett a másolás; a végleges alkalmazásban letölthető fájl lesz.',s_wiped:'A napló törölve.',
+fb_h:'Számít a véleményed',fb_sub:'Mit adjunk még hozzá? Jelölj be mindent, ami hasznos lenne.',fb_words:'Mondd el a saját szavaiddal',fb_idee:'Ötlet',fb_problema:'Valami nem működik',fb_altceva:'Egyéb',fb_ph:'pl. Szeretném a szokásos reggelimet egyetlen étkezésként menteni.',fb_send:'Küldés',fb_note:'Ebben a prototípusban az üzeneted a Claude-fiókod nevével együtt jut el az alkalmazás szerzőjéhez. A végleges alkalmazásban a visszajelzés névtelen lesz, fiók és e-mail nélkül.',fb_inbox:'Beérkezett (csak te látod)',fb_none:'Még semmi.',fb_empty:'Írj valamit, vagy jelölj be legalább egy ötletet.',fb_sending:'Küldés…',fb_thanks:'Köszönjük! Megkaptuk az üzeneted.',fb_view:'Csak megtekintési jogod van, így nem küldhetsz. Kérj „Contributor” hozzáférést a szerzőtől.',fb_fail:'Most nem sikerült elküldeni. A szöveg itt maradt, próbáld újra kicsit később.',
+w0:'Vonalkód-olvasás',w1:'Online ételkeresés',w2:'Szokásos étkezés mentése kedvencként',w3:'Saját receptek több ételből',w4:'Külön vízszámláló',w5:'Emlékeztető a rögzítésre',w6:'Szinkronizálás telefonok között',w7:'Export Excelbe / PDF-be',w8:'Okosóra-alkalmazás',
+ab_h:'Névjegy',ab_p:'Prototípus. A tápértékek és adagméretek tájékoztató jellegűek. A végleges változat a nyílt Open Food Facts adatbázist is használja majd.',ab_foods:'Az ételek nevei egyelőre románul szerepelnek. A fordítások a következő változatban jönnek.',
+close:'Bezárás',srch:'Keresés: pâine, ou, măr…',c_recente:'Legutóbbiak',c_fav:'Kedvencek',c_toate:'Mind',c_rapid:'Csak kalória',c_nou:'Új étel',noFav:'Koppints a csillagra egy étel mellett, hogy itt legyen.',nothing:'Még semmi.',nfT:'„{q}” még nincs a listán',nfP:'Néhány másodperc alatt hozzáadhatod a címkén lévő értékekkel, és legközelebb már a listán lesz. Vagy csak a kalóriát rögzíted.',nfAdd:'Hozzáadom',
+q_what:'Mit ettél',q_whatPh:'pl. Házi sütemény',q_kcal:'Kalória',add:'Hozzáadás',quick:'Gyors bejegyzés',
+n_name:'Név',n_namePh:'pl. Görög joghurt',n_solid:'Szilárd (100 g-ra)',n_liq:'Folyékony (100 ml-re)',n_vals:'Értékek 100 {b}-ra (a címkéről)',n_portion:'Egy adag (nem kötelező)',n_portionPh:'pl. pohár, szelet',grams:'gramm',n_save:'Étel mentése',
+yours:'saját',fav:'Kedvenc',perServ:'1 {u} ({g} {b}) ≈ {k} kcal',per100:'{k} kcal / 100 {b}',kcalPer100:'kcal 100 {b}-ra',less:'Kevesebb',more:'Több',qty:'Mennyiség',Grams:'Gramm',Ml:'Milliliter',back:'Vissza',q1:'„',q2:'”',syrup:'Szirup',none:'Nincs',sf:'cukormentes',milk:'Tej',mk_cow:'Tehéntej',mk_whole:'Teljes 3,5%',mk_skim:'Sovány',mk_lf:'Laktózmentes',mk_oat:'Zab',mk_soy:'Szója',mk_alm:'Mandula',mk_coco:'Kókusz',mk_pea:'Borsó',mk_rice:'Rizs',mk_cash:'Kesudió'},
+
+de:{today:'Heute',yday:'Gestern',prevDay:'Vorheriger Tag',nextDay:'Nächster Tag',kcalToday:'kcal heute',kcalDay:'kcal an diesem Tag',ofLeft:'von {t} · {l} übrig',over:'{o} über dem Ziel',thought:'Ein Gedanke · tippen für einen neuen',prot:'Protein',carb:'Carbs',fat:'Fat',P:'P',C:'C',F:'F',
+m_md:'Frühstück',m_pr:'Mittagessen',m_ci:'Abendessen',m_gu:'Snacks',addTo:'Zu „{m}“ hinzufügen',del:'{n} entfernen',emptyMeal:'Noch nichts. Tippe auf +, um etwas hinzuzufügen.',est:'geschätzt',onlyKcalLow:'nur Kalorien',
+tab_azi:'Heute',tab_istoric:'Verlauf',tab_pret:'Preis',tab_setari:'Einstellungen',sections:'Bereiche',
+d7:'7 Tage',d30:'30 Tage',avgLbl:'kcal Tagesdurchschnitt',filledLbl:'Tage eingetragen',tgtLine:'Ziel {t}',
+medH:'Medaillen',medSub:'Für die Gewohnheit des Eintragens, nicht dafür, wie viel du isst.',medCount:'{a} von {b}.',newMed:'Neue Medaille',
+med_prima:'Erster Schritt|Erste Mahlzeit eingetragen',med_plin:'Voller Tisch|Alle 4 Mahlzeiten an einem Tag',med_s3:'Drei in Folge|3 Tage in Folge',med_wk:'Auch am Wochenende|Samstag und Sonntag eingetragen',med_s7:'Eine Woche|7 Tage in Folge',med_apa:'Gut getrunken|2 Liter Wasser an einem Tag',med_own:'Koch|Erstes eigenes Lebensmittel',med_div:'Entdecker|25 verschiedene Lebensmittel',med_back:'Willkommen zurück|Nach einer Pause wieder eingetragen',med_n100:'Die Hundert|100 Einträge insgesamt',med_s30:'Ein Monat|30 Tage in Folge',med_div60:'Feinschmecker|60 verschiedene Lebensmittel',
+pr_h:'Wohin die 8&nbsp;€ im Jahr gehen',pr_lead:'Das erste Jahr ist für alle kostenlos. Danach kostet es 8&nbsp;€ im Jahr, also weniger als 0,70&nbsp;€ im Monat, einmal jährlich bezahlt, damit wir kein Geld an Gebühren verlieren.',pr_free:'Erstes Jahr: kostenlos',pr_then:'Danach 8&nbsp;€/Jahr',pr_rc:'Beleg für ein Jahresabo (Schätzung)',pr_note:'Die Beträge sind Schätzungen für den Prototyp; vor dem Start ersetzen wir sie durch echte Zahlen.',pr_never:'Wofür du nie bezahlst',
+pr_p1:'Keine Werbung, und wir verkaufen keine Daten, weil es nichts zu verkaufen gibt: Dein Tagebuch bleibt auf deinem Handy.',pr_p2:'Kein Fragebogen zum Start und keine Abnehmpläne. Du zählst nur Kalorien, wenn du willst.',pr_p3:'Keine Funktionen hinter einer Bezahlschranke. Alles, was du im kostenlosen Jahr siehst, bleibt danach gleich.',pr_p4:'Du kannst mit einem Knopf kündigen und bekommst in den ersten 14 Tagen dein Geld zurück.',
+pr_vat:'MwSt. (21 %, Rumänien)|geht an den Staat',pr_fee:'Kartengebühr|Zahlungsanbieter (~1,5 % + 0,25 €)',pr_host:'Server, Domain, Lebensmitteldatenbank|technische Kosten, gering, weil deine Daten bei dir bleiben',pr_dev:'Entwicklung und Pflege|Fehlerbehebungen, neue Lebensmittel, Updates',pr_tot:'Gesamt pro Jahr',
+s_tgt:'Tagesziel (optional)',s_tgtHint:'Gib eine Zahl ein, wenn du den Fortschrittsring möchtest. Sonst leer lassen.',s_tgtPh:'z. B. 2000',s_mac:'Protein, Carbs, Fat anzeigen',s_msg:'Ermutigende Nachrichten',s_med:'Medaillen',s_lang:'Sprache der App',s_langNote:'Die ermutigenden Nachrichten gibt es auf Rumänisch und Englisch.',s_data:'Deine Daten',s_dataP:'Alles wird nur auf diesem Gerät gespeichert. Kein Konto, keine E-Mail, kein Server.',s_exp:'Daten kopieren (Export)',s_wipe:'Alles löschen',s_wipeQ:'Wirklich das ganze Tagebuch löschen? Das lässt sich nicht rückgängig machen.',s_yes:'Ja, löschen',s_no:'Abbrechen',s_copied:'Kopiert. Du kannst die Daten in eine Datei oder Nachricht einfügen.',s_copyFail:'Kopieren ist hier nicht erlaubt; die fertige App bietet eine Datei zum Herunterladen.',s_wiped:'Das Tagebuch wurde gelöscht.',
+fb_h:'Deine Meinung zählt',fb_sub:'Was sollen wir noch hinzufügen? Kreuze alles an, was dir helfen würde.',fb_words:'Sag es uns mit deinen Worten',fb_idee:'Idee',fb_problema:'Etwas funktioniert nicht',fb_altceva:'Sonstiges',fb_ph:'z. B. Ich würde gern mein übliches Frühstück als eine Mahlzeit speichern.',fb_send:'Senden',fb_note:'In diesem Prototyp erreicht deine Nachricht den Autor der App zusammen mit dem Namen deines Claude-Kontos. In der fertigen App ist Feedback anonym, ohne Konto und ohne E-Mail.',fb_inbox:'Eingegangen (nur du siehst das)',fb_none:'Noch nichts.',fb_empty:'Schreib etwas oder kreuze mindestens eine Idee an.',fb_sending:'Wird gesendet…',fb_thanks:'Danke! Deine Nachricht ist angekommen.',fb_view:'Du hast nur Leserechte und kannst nichts senden. Bitte den Autor um „Contributor“-Zugriff.',fb_fail:'Senden hat gerade nicht geklappt. Dein Text ist noch da; versuch es etwas später noch einmal.',
+w0:'Barcode-Scanner',w1:'Online-Suche nach Lebensmitteln',w2:'Übliche Mahlzeit als Favorit speichern',w3:'Eigene Rezepte aus mehreren Zutaten',w4:'Eigener Wasserzähler',w5:'Erinnerung zum Eintragen',w6:'Synchronisierung zwischen Handys',w7:'Export nach Excel / PDF',w8:'App für die Smartwatch',
+ab_h:'Über',ab_p:'Prototyp. Nährwerte und Portionsgrößen sind Richtwerte. Die fertige Version nutzt auch die offene Datenbank Open Food Facts.',ab_foods:'Die Namen der Lebensmittel sind vorerst auf Rumänisch. Übersetzungen kommen in der nächsten Version.',
+close:'Schließen',srch:'Suche: pâine, ou, măr…',c_recente:'Zuletzt',c_fav:'Favoriten',c_toate:'Alle',c_rapid:'Nur Kalorien',c_nou:'Neues Lebensmittel',noFav:'Tippe auf den Stern neben einem Lebensmittel, um es hier zu haben.',nothing:'Noch nichts.',nfT:'„{q}“ ist noch nicht auf der Liste',nfP:'Du kannst es in wenigen Sekunden mit den Werten vom Etikett hinzufügen; beim nächsten Mal steht es auf der Liste. Oder du trägst nur die Kalorien ein.',nfAdd:'Selbst hinzufügen',
+q_what:'Was du gegessen hast',q_whatPh:'z. B. Selbstgebackener Kuchen',q_kcal:'Kalorien',add:'Hinzufügen',quick:'Schnelleintrag',
+n_name:'Name',n_namePh:'z. B. Griechischer Joghurt',n_solid:'Fest (pro 100 g)',n_liq:'Flüssig (pro 100 ml)',n_vals:'Werte pro 100 {b} (vom Etikett)',n_portion:'Eine Portion (optional)',n_portionPh:'z. B. Glas, Scheibe',grams:'Gramm',n_save:'Lebensmittel speichern',
+yours:'eigenes',fav:'Favorit',perServ:'1 {u} ({g} {b}) ≈ {k} kcal',per100:'{k} kcal / 100 {b}',kcalPer100:'kcal pro 100 {b}',less:'Weniger',more:'Mehr',qty:'Menge',Grams:'Gramm',Ml:'Milliliter',back:'Zurück',q1:'„',q2:'“',syrup:'Sirup',none:'Ohne',sf:'zuckerfrei',milk:'Milch',mk_cow:'Kuhmilch',mk_whole:'Vollmilch 3,5 %',mk_skim:'Magermilch',mk_lf:'Laktosefrei',mk_oat:'Hafer',mk_soy:'Soja',mk_alm:'Mandel',mk_coco:'Kokos',mk_pea:'Erbse',mk_rice:'Reis',mk_cash:'Cashew'},
+
+it:{today:'Oggi',yday:'Ieri',prevDay:'Giorno precedente',nextDay:'Giorno successivo',kcalToday:'kcal oggi',kcalDay:'kcal in questo giorno',ofLeft:'su {t} · {l} rimaste',over:'{o} oltre l’obiettivo',thought:'Un pensiero · tocca per un altro',prot:'Protein',carb:'Carbs',fat:'Fat',P:'P',C:'C',F:'F',
+m_md:'Colazione',m_pr:'Pranzo',m_ci:'Cena',m_gu:'Spuntini',addTo:'Aggiungi a {m}',del:'Rimuovi {n}',emptyMeal:'Ancora niente. Tocca + per aggiungere.',est:'stimato',onlyKcalLow:'solo calorie',
+tab_azi:'Oggi',tab_istoric:'Storico',tab_pret:'Prezzo',tab_setari:'Impostazioni',sections:'Sezioni',
+d7:'7 giorni',d30:'30 giorni',avgLbl:'kcal media al giorno',filledLbl:'giorni registrati',tgtLine:'obiettivo {t}',
+medH:'Medaglie',medSub:'Per l’abitudine di annotare, non per quanto mangi.',medCount:'{a} su {b}.',newMed:'Nuova medaglia',
+med_prima:'Primo passo|Primo pasto registrato',med_plin:'Tavola completa|Tutti e 4 i pasti in un giorno',med_s3:'Tre di fila|3 giorni di fila',med_wk:'Anche nel weekend|Sabato e domenica registrati',med_s7:'Una settimana|7 giorni di fila',med_apa:'Idratato|2 litri d’acqua in un giorno',med_own:'Cuoco|Primo alimento aggiunto da te',med_div:'Esploratore|25 alimenti diversi',med_back:'Bentornato|Di nuovo qui dopo una pausa',med_n100:'Cento|100 voci in totale',med_s30:'Un mese|30 giorni di fila',med_div60:'Buongustaio|60 alimenti diversi',
+pr_h:'Dove vanno gli 8&nbsp;€ all’anno',pr_lead:'Il primo anno è gratis per tutti. Poi costa 8&nbsp;€ all’anno, cioè meno di 0,70&nbsp;€ al mese, pagati una volta l’anno per non perdere soldi in commissioni.',pr_free:'Primo anno: gratis',pr_then:'Poi 8&nbsp;€/anno',pr_rc:'Scontrino di un abbonamento annuale (stima)',pr_note:'Gli importi sono stime per il prototipo; li sostituiremo con cifre reali prima del lancio.',pr_never:'Cosa non paghi mai',
+pr_p1:'Niente pubblicità e non vendiamo dati, perché non c’è niente da vendere: il tuo diario resta sul tuo telefono.',pr_p2:'Nessun questionario iniziale e nessun piano dimagrante. Conti solo le calorie, se vuoi.',pr_p3:'Nessuna funzione nascosta dietro il pagamento. Tutto ciò che vedi nell’anno gratuito resta uguale anche dopo.',pr_p4:'Puoi disdire con un solo pulsante, e nei primi 14 giorni ti rimborsiamo.',
+pr_vat:'IVA (21%, Romania)|va allo Stato',pr_fee:'Commissione carta|gestore dei pagamenti (~1,5% + 0,25 €)',pr_host:'Server, dominio, database alimenti|costi tecnici, bassi perché i dati restano a te',pr_dev:'Sviluppo e manutenzione|correzioni, nuovi alimenti, aggiornamenti',pr_tot:'Totale annuo',
+s_tgt:'Obiettivo giornaliero (facoltativo)',s_tgtHint:'Scrivi un numero se vuoi il cerchio di avanzamento. Altrimenti lascia vuoto.',s_tgtPh:'es. 2000',s_mac:'Mostra Protein, Carbs, Fat',s_msg:'Messaggi d’incoraggiamento',s_med:'Medaglie',s_lang:'Lingua dell’app',s_langNote:'I messaggi d’incoraggiamento sono in rumeno e inglese.',s_data:'I tuoi dati',s_dataP:'Tutto viene salvato solo su questo dispositivo. Niente account, niente e-mail, niente server.',s_exp:'Copia i dati (esporta)',s_wipe:'Elimina tutto',s_wipeQ:'Eliminare davvero tutto il diario? Non si può annullare.',s_yes:'Sì, elimina',s_no:'Annulla',s_copied:'Copiato. Puoi incollare i dati in un file o in un messaggio.',s_copyFail:'Qui la copia non è consentita; l’app finale offrirà un file da scaricare.',s_wiped:'Il diario è stato eliminato.',
+fb_h:'La tua opinione conta',fb_sub:'Cosa vorresti che aggiungessimo? Seleziona tutto ciò che ti sarebbe utile.',fb_words:'Dillo con parole tue',fb_idee:'Idea',fb_problema:'Qualcosa non va',fb_altceva:'Altro',fb_ph:'es. Vorrei salvare la mia solita colazione come un unico pasto.',fb_send:'Invia',fb_note:'In questo prototipo il messaggio arriva all’autore dell’app insieme al nome del tuo account Claude. Nell’app finale il feedback sarà anonimo e senza account né e-mail.',fb_inbox:'Ricevuti (li vedi solo tu)',fb_none:'Ancora niente.',fb_empty:'Scrivi qualcosa o seleziona almeno un’idea.',fb_sending:'Invio in corso…',fb_thanks:'Grazie! Abbiamo ricevuto il tuo messaggio.',fb_view:'Hai solo accesso in visualizzazione, quindi non puoi inviare. Chiedi all’autore l’accesso “Contributor”.',fb_fail:'Non è stato possibile inviare ora. Il testo è ancora qui; riprova tra poco.',
+w0:'Scansione del codice a barre',w1:'Ricerca online degli alimenti',w2:'Salvare un pasto abituale tra i preferiti',w3:'Ricette mie con più alimenti',w4:'Contatore d’acqua separato',w5:'Promemoria per annotare',w6:'Sincronizzazione tra telefoni',w7:'Esportazione in Excel / PDF',w8:'App per smartwatch',
+ab_h:'Informazioni',ab_p:'Prototipo. Valori nutrizionali e porzioni sono indicativi. La versione finale userà anche il database aperto Open Food Facts.',ab_foods:'Per ora i nomi degli alimenti sono in rumeno. Le traduzioni arriveranno nella prossima versione.',
+close:'Chiudi',srch:'Cerca: pâine, ou, măr…',c_recente:'Recenti',c_fav:'Preferiti',c_toate:'Tutti',c_rapid:'Solo calorie',c_nou:'Nuovo alimento',noFav:'Tocca la stella accanto a un alimento per averlo qui.',nothing:'Ancora niente.',nfT:'“{q}” non è ancora nell’elenco',nfP:'Puoi aggiungerlo tu in pochi secondi con i valori dell’etichetta, e la prossima volta sarà nell’elenco. Oppure annota solo le calorie.',nfAdd:'Aggiungilo tu',
+q_what:'Cosa hai mangiato',q_whatPh:'es. Torta fatta in casa',q_kcal:'Calorie',add:'Aggiungi',quick:'Aggiunta rapida',
+n_name:'Nome',n_namePh:'es. Yogurt greco',n_solid:'Solido (per 100 g)',n_liq:'Liquido (per 100 ml)',n_vals:'Valori per 100 {b} (dall’etichetta)',n_portion:'Una porzione (facoltativo)',n_portionPh:'es. bicchiere, fetta',grams:'grammi',n_save:'Salva alimento',
+yours:'tuo',fav:'Preferito',perServ:'1 {u} ({g} {b}) ≈ {k} kcal',per100:'{k} kcal / 100 {b}',kcalPer100:'kcal per 100 {b}',less:'Meno',more:'Più',qty:'Quantità',Grams:'Grammi',Ml:'Millilitri',back:'Indietro',q1:'“',q2:'”',syrup:'Sciroppo',none:'Senza',sf:'senza zucchero',milk:'Latte',mk_cow:'Vaccino',mk_whole:'Intero 3,5%',mk_skim:'Scremato',mk_lf:'Senza lattosio',mk_oat:'Avena',mk_soy:'Soia',mk_alm:'Mandorla',mk_coco:'Cocco',mk_pea:'Pisello',mk_rice:'Riso',mk_cash:'Anacardi'},
+
+es:{today:'Hoy',yday:'Ayer',prevDay:'Día anterior',nextDay:'Día siguiente',kcalToday:'kcal hoy',kcalDay:'kcal este día',ofLeft:'de {t} · quedan {l}',over:'{o} por encima del objetivo',thought:'Un pensamiento · toca para otro',prot:'Protein',carb:'Carbs',fat:'Fat',P:'P',C:'C',F:'F',
+m_md:'Desayuno',m_pr:'Comida',m_ci:'Cena',m_gu:'Picoteo',addTo:'Añadir a {m}',del:'Quitar {n}',emptyMeal:'Nada todavía. Toca + para añadir.',est:'estimado',onlyKcalLow:'solo calorías',
+tab_azi:'Hoy',tab_istoric:'Historial',tab_pret:'Precio',tab_setari:'Ajustes',sections:'Secciones',
+d7:'7 días',d30:'30 días',avgLbl:'kcal de media al día',filledLbl:'días registrados',tgtLine:'objetivo {t}',
+medH:'Medallas',medSub:'Por el hábito de apuntar, no por lo que comes.',medCount:'{a} de {b}.',newMed:'Medalla nueva',
+med_prima:'Primer paso|Primera comida apuntada',med_plin:'Mesa completa|Las 4 comidas en un día',med_s3:'Tres seguidos|3 días seguidos',med_wk:'También el finde|Sábado y domingo apuntados',med_s7:'Una semana|7 días seguidos',med_apa:'Hidratado|2 litros de agua en un día',med_own:'Cocinero|Primer alimento añadido por ti',med_div:'Explorador|25 alimentos distintos',med_back:'Bienvenido de nuevo|Has vuelto a apuntar tras una pausa',med_n100:'Los cien|100 entradas en total',med_s30:'Un mes|30 días seguidos',med_div60:'Gourmet|60 alimentos distintos',
+pr_h:'A dónde van los 8&nbsp;€ al año',pr_lead:'El primer año es gratis para todos. Después cuesta 8&nbsp;€ al año, menos de 0,70&nbsp;€ al mes, pagados una vez al año para no perder dinero en comisiones.',pr_free:'Primer año: gratis',pr_then:'Después 8&nbsp;€/año',pr_rc:'Ticket de una suscripción anual (estimación)',pr_note:'Los importes son estimaciones para el prototipo; los cambiaremos por cifras reales antes del lanzamiento.',pr_never:'Lo que nunca pagas',
+pr_p1:'Sin anuncios, y no vendemos datos porque no hay nada que vender: tu diario se queda en tu móvil.',pr_p2:'Sin cuestionario de entrada y sin planes para adelgazar. Solo cuentas calorías, si quieres.',pr_p3:'Sin funciones ocultas tras el pago. Todo lo que ves en el año gratis sigue igual después.',pr_p4:'Puedes cancelar con un solo botón, y en los primeros 14 días te devolvemos el dinero.',
+pr_vat:'IVA (21 %, Rumanía)|va al Estado',pr_fee:'Comisión de pago con tarjeta|procesador de pagos (~1,5 % + 0,25 €)',pr_host:'Servidor, dominio, base de alimentos|costes técnicos, bajos porque tus datos se quedan contigo',pr_dev:'Desarrollo y mantenimiento|arreglos, alimentos nuevos, actualizaciones',pr_tot:'Total al año',
+s_tgt:'Objetivo diario (opcional)',s_tgtHint:'Escribe un número si quieres el círculo de progreso. Si no, déjalo vacío.',s_tgtPh:'p. ej. 2000',s_mac:'Mostrar Protein, Carbs, Fat',s_msg:'Mensajes de ánimo',s_med:'Medallas',s_lang:'Idioma de la app',s_langNote:'Los mensajes de ánimo están en rumano e inglés.',s_data:'Tus datos',s_dataP:'Todo se guarda solo en este dispositivo. Sin cuenta, sin correo, sin servidor.',s_exp:'Copiar datos (exportar)',s_wipe:'Borrar todo',s_wipeQ:'¿Seguro que quieres borrar todo el diario? No se puede deshacer.',s_yes:'Sí, borrar',s_no:'Cancelar',s_copied:'Copiado. Puedes pegar los datos en un archivo o un mensaje.',s_copyFail:'Aquí no se permite copiar; la app final ofrecerá un archivo para descargar.',s_wiped:'El diario se ha borrado.',
+fb_h:'Tu opinión cuenta',fb_sub:'¿Qué te gustaría que añadiéramos? Marca todo lo que te sería útil.',fb_words:'Cuéntanoslo con tus palabras',fb_idee:'Idea',fb_problema:'Algo no funciona',fb_altceva:'Otra cosa',fb_ph:'p. ej. Me gustaría guardar mi desayuno habitual como una sola comida.',fb_send:'Enviar',fb_note:'En este prototipo, tu mensaje llega al autor de la app junto con el nombre de tu cuenta de Claude. En la app final las opiniones serán anónimas, sin cuenta ni correo.',fb_inbox:'Recibidos (solo los ves tú)',fb_none:'Nada todavía.',fb_empty:'Escribe algo o marca al menos una idea.',fb_sending:'Enviando…',fb_thanks:'¡Gracias! Hemos recibido tu mensaje.',fb_view:'Solo tienes acceso de lectura, así que no puedes enviar. Pide al autor acceso de “Contributor”.',fb_fail:'No se ha podido enviar ahora. Tu texto sigue aquí; inténtalo de nuevo un poco más tarde.',
+w0:'Escáner de código de barras',w1:'Búsqueda de alimentos en internet',w2:'Guardar una comida habitual como favorita',w3:'Recetas propias con varios alimentos',w4:'Contador de agua aparte',w5:'Recordatorio para apuntar',w6:'Sincronizar entre móviles',w7:'Exportar a Excel / PDF',w8:'App para el reloj',
+ab_h:'Acerca de',ab_p:'Prototipo. Los valores nutricionales y las porciones son orientativos. La versión final también usará la base de datos abierta Open Food Facts.',ab_foods:'Por ahora los nombres de los alimentos están en rumano. Las traducciones llegarán en la próxima versión.',
+close:'Cerrar',srch:'Buscar: pâine, ou, măr…',c_recente:'Recientes',c_fav:'Favoritos',c_toate:'Todos',c_rapid:'Solo calorías',c_nou:'Alimento nuevo',noFav:'Toca la estrella junto a un alimento para tenerlo aquí.',nothing:'Nada todavía.',nfT:'«{q}» aún no está en la lista',nfP:'Puedes añadirlo tú en unos segundos con los valores de la etiqueta, y la próxima vez estará en la lista. O apunta solo las calorías.',nfAdd:'Añádelo tú',
+q_what:'Qué has comido',q_whatPh:'p. ej. Bizcocho casero',q_kcal:'Calorías',add:'Añadir',quick:'Añadido rápido',
+n_name:'Nombre',n_namePh:'p. ej. Yogur griego',n_solid:'Sólido (por 100 g)',n_liq:'Líquido (por 100 ml)',n_vals:'Valores por 100 {b} (de la etiqueta)',n_portion:'Una porción (opcional)',n_portionPh:'p. ej. vaso, rebanada',grams:'gramos',n_save:'Guardar alimento',
+yours:'tuyo',fav:'Favorito',perServ:'1 {u} ({g} {b}) ≈ {k} kcal',per100:'{k} kcal / 100 {b}',kcalPer100:'kcal por 100 {b}',less:'Menos',more:'Más',qty:'Cantidad',Grams:'Gramos',Ml:'Mililitros',back:'Atrás',q1:'“',q2:'”',syrup:'Sirope',none:'Sin',sf:'sin azúcar',milk:'Leche',mk_cow:'De vaca',mk_whole:'Entera 3,5 %',mk_skim:'Desnatada',mk_lf:'Sin lactosa',mk_oat:'Avena',mk_soy:'Soja',mk_alm:'Almendra',mk_coco:'Coco',mk_pea:'Guisante',mk_rice:'Arroz',mk_cash:'Anacardo'}
+};
+/* porții: cuvântul românesc → tip generic, tradus în celelalte limbi */
+const UCLS={felie:'slice',bucată:'piece',chiflă:'piece',covrig:'piece',croissant:'piece',gogoașă:'piece',clătită:'piece',lipie:'piece',ou:'piece',bilă:'piece',pulpă:'piece',șnițel:'piece',mic:'piece',cârnat:'piece',burger:'piece',shaorma:'piece',sarma:'piece',ardei:'piece',cartof:'piece',roșie:'piece',castravete:'piece',ceapă:'piece',morcov:'piece',știulete:'piece',măr:'piece',pară:'piece',banană:'piece',portocală:'piece',mandarină:'piece',kiwi:'piece',piersică:'piece',prună:'piece',caisă:'piece',miez:'piece',biscuit:'piece',napolitană:'piece',cub:'piece',papanaș:'piece',file:'piece',cotlet:'piece',cutie:'can','pizza întreagă':'piece',triunghi:'piece',aripioară:'piece',sfert:'portion',
+lingură:'tbsp','lingură (ras)':'tbsp',linguriță:'tsp',cană:'mug',bol:'bowl',porție:'portion','porție (2 ouă)':'portion',pahar:'glass',flute:'glass',conservă:'can',doză:'can',sticlă:'bottle',ceașcă:'cup',păhărel:'shot',shot:'shot',mână:'handful',pătrățel:'square',tabletă:'tablet',baton:'bar',jumătate:'half',cupă:'scoop','pungă mică':'bag'};
+const UNITS={
+en:{piece:['piece','pieces'],slice:['slice','slices'],tbsp:['tbsp','tbsp'],tsp:['tsp','tsp'],mug:['mug','mugs'],bowl:['bowl','bowls'],portion:['portion','portions'],glass:['glass','glasses'],can:['can','cans'],bottle:['bottle','bottles'],cup:['cup','cups'],shot:['shot','shots'],handful:['handful','handfuls'],square:['square','squares'],tablet:['bar','bars'],bar:['bar','bars'],half:['half','halves'],scoop:['scoop','scoops'],bag:['bag','bags']},
+hu:{piece:['darab','darab'],slice:['szelet','szelet'],tbsp:['evőkanál','evőkanál'],tsp:['kávéskanál','kávéskanál'],mug:['bögre','bögre'],bowl:['tál','tál'],portion:['adag','adag'],glass:['pohár','pohár'],can:['doboz','doboz'],bottle:['üveg','üveg'],cup:['csésze','csésze'],shot:['feles','feles'],handful:['marék','marék'],square:['kocka','kocka'],tablet:['tábla','tábla'],bar:['rúd','rúd'],half:['fél','fél'],scoop:['gombóc','gombóc'],bag:['zacskó','zacskó']},
+de:{piece:['Stück','Stück'],slice:['Scheibe','Scheiben'],tbsp:['EL','EL'],tsp:['TL','TL'],mug:['Becher','Becher'],bowl:['Schüssel','Schüsseln'],portion:['Portion','Portionen'],glass:['Glas','Gläser'],can:['Dose','Dosen'],bottle:['Flasche','Flaschen'],cup:['Tasse','Tassen'],shot:['Shot','Shots'],handful:['Handvoll','Handvoll'],square:['Stückchen','Stückchen'],tablet:['Tafel','Tafeln'],bar:['Riegel','Riegel'],half:['Hälfte','Hälften'],scoop:['Kugel','Kugeln'],bag:['Tüte','Tüten']},
+it:{piece:['pezzo','pezzi'],slice:['fetta','fette'],tbsp:['cucchiaio','cucchiai'],tsp:['cucchiaino','cucchiaini'],mug:['tazza','tazze'],bowl:['ciotola','ciotole'],portion:['porzione','porzioni'],glass:['bicchiere','bicchieri'],can:['lattina','lattine'],bottle:['bottiglia','bottiglie'],cup:['tazzina','tazzine'],shot:['shot','shot'],handful:['manciata','manciate'],square:['quadretto','quadretti'],tablet:['tavoletta','tavolette'],bar:['barretta','barrette'],half:['metà','metà'],scoop:['pallina','palline'],bag:['sacchetto','sacchetti']},
+es:{piece:['unidad','unidades'],slice:['rebanada','rebanadas'],tbsp:['cucharada','cucharadas'],tsp:['cucharadita','cucharaditas'],mug:['tazón','tazones'],bowl:['cuenco','cuencos'],portion:['ración','raciones'],glass:['vaso','vasos'],can:['lata','latas'],bottle:['botella','botellas'],cup:['taza','tazas'],shot:['chupito','chupitos'],handful:['puñado','puñados'],square:['onza','onzas'],tablet:['tableta','tabletas'],bar:['barrita','barritas'],half:['mitad','mitades'],scoop:['bola','bolas'],bag:['bolsa','bolsas']}};
+const MSGS_EN=['It doesn’t have to be perfect. It just has to be written down.','One forgotten day breaks nothing. Pick up where you left off.','Food isn’t a report card. It’s just information.','Numbers help you see, not judge.','Have a glass of water. Not for the calories, just because it’s nice.','Mum’s cake goes under ‘Calories only’ and gets enjoyed in peace.','Two minutes a day. That’s all it takes.','No day is ruined. Some are just tastier.','Curiosity, not guilt.','Eat what you like. The app just keeps count.','Dinners with friends don’t need a kitchen scale.','Habits are built from ordinary days, not perfect ones.','No questionnaires today. Promise.','You’re logging what you ate, not how ‘good’ you were.','If today is chaos, ‘Calories only’ is your friend.','There are no good or bad foods here. Just foods.','The maths is simple. The rest is life.','You’re allowed to forget the app for a day. It won’t sulk.','Eat at least one meal today without your phone. Log it afterwards.','The trend matters, not a single day.','Bread isn’t the enemy. Neither is chocolate. They’re just on the list.','Today’s a good day to try something new to eat.','Home cooking counts as a hobby.','You’re logging for you, not for anyone else.','What you ate yesterday is history. What you eat today is lunch.','Grandma’s soup has no label. A rough guess is perfectly fine.','A pizza day is still a good day to log.','Hunger is a signal, not a mistake.','A warm tea, a break, then back to it.','Don’t count the days you missed. Count the ones you logged.'];
+const OV={"ro": {"s_exp": "Descarcă backup", "s_imp": "Încarcă backup", "s_impOk": "Gata! Datele au fost încărcate.", "s_impBad": "Fișierul nu pare un backup Clear Kalo.", "s_impQ": "Înlocuiești jurnalul de pe acest telefon cu cel din fișier?", "s_impYes": "Da, înlocuiește", "bk_t": "E timpul pentru un backup", "bk_p": "Jurnalul tău stă doar pe acest telefon. Salvează-l într-un fișier, ca să nu-l pierzi dacă schimbi telefonul.", "bk_go": "Salvează acum", "bk_later": "Mai târziu", "in_t": "Pune Clear Kalo pe ecranul principal", "in_p": "Apasă butonul Partajare din Safari (pătratul cu săgeată), apoi „Adaugă pe ecranul principal”. Așa aplicația se deschide ca o aplicație adevărată, iar datele tale sunt păstrate în siguranță.", "in_ok": "Am înțeles", "lg_priv": "Politica de confidențialitate", "lg_terms": "Termeni și condiții", "fb_note": "Mesajul e anonim. Primim doar textul și ce ai bifat, fără nume, e-mail sau cont.", "ab_p": "Valorile nutriționale și mărimile porțiilor sunt orientative și nu înlocuiesc sfatul unui medic sau nutriționist.", "pr_note": "Sumele sunt estimări; le actualizăm în fiecare an cu cifrele reale.", "s_copied": "Backup-ul a fost descărcat.", "ab_foods": ""}, "en": {"s_exp": "Download backup", "s_imp": "Restore backup", "s_impOk": "Done! Your data has been restored.", "s_impBad": "This file doesn’t look like a Clear Kalo backup.", "s_impQ": "Replace the diary on this phone with the one in the file?", "s_impYes": "Yes, replace", "bk_t": "Time for a backup", "bk_p": "Your diary lives only on this phone. Save it to a file so you don’t lose it if you change phones.", "bk_go": "Save now", "bk_later": "Later", "in_t": "Add Clear Kalo to your home screen", "in_p": "Tap the Share button in Safari (the square with an arrow), then “Add to Home Screen”. The app then opens like a real app and your data is kept safe.", "in_ok": "Got it", "lg_priv": "Privacy policy", "lg_terms": "Terms", "fb_note": "Your message is anonymous. We only receive the text and what you ticked, with no name, e-mail or account.", "ab_p": "Nutrition values and portion sizes are approximate and don’t replace advice from a doctor or dietitian.", "pr_note": "These amounts are estimates; we update them every year with the real figures.", "s_copied": "Your backup has been downloaded."}, "hu": {"s_exp": "Mentés letöltése", "s_imp": "Mentés visszaállítása", "s_impOk": "Kész! Az adatok visszaállítva.", "s_impBad": "Ez a fájl nem tűnik Clear Kalo mentésnek.", "s_impQ": "Lecseréled a telefonon lévő naplót a fájlban lévőre?", "s_impYes": "Igen, csere", "bk_t": "Ideje biztonsági mentést készíteni", "bk_p": "A naplód csak ezen a telefonon van. Mentsd fájlba, hogy ne vesszen el, ha telefont cserélsz.", "bk_go": "Mentés most", "bk_later": "Később", "in_t": "Tedd ki a Clear Kalót a kezdőképernyőre", "in_p": "Koppints a Safari Megosztás gombjára (négyzet nyíllal), majd a „Főképernyőhöz adás” lehetőségre. Így valódi alkalmazásként nyílik meg, és az adataid biztonságban maradnak.", "in_ok": "Értem", "lg_priv": "Adatvédelmi tájékoztató", "lg_terms": "Felhasználási feltételek", "fb_note": "Az üzeneted névtelen. Csak a szöveget és a bejelöléseket kapjuk meg, név, e-mail és fiók nélkül.", "ab_p": "A tápértékek és adagméretek tájékoztató jellegűek, és nem helyettesítik orvos vagy dietetikus tanácsát.", "pr_note": "Az összegek becslések; évente frissítjük őket a valós számokkal.", "s_copied": "A mentés letöltve."}, "de": {"s_exp": "Backup herunterladen", "s_imp": "Backup laden", "s_impOk": "Fertig! Deine Daten wurden geladen.", "s_impBad": "Diese Datei scheint kein Clear-Kalo-Backup zu sein.", "s_impQ": "Tagebuch auf diesem Handy durch das aus der Datei ersetzen?", "s_impYes": "Ja, ersetzen", "bk_t": "Zeit für ein Backup", "bk_p": "Dein Tagebuch ist nur auf diesem Handy. Speichere es in einer Datei, damit es bei einem Handywechsel nicht verloren geht.", "bk_go": "Jetzt sichern", "bk_later": "Später", "in_t": "Clear Kalo zum Home-Bildschirm hinzufügen", "in_p": "Tippe in Safari auf „Teilen“ (das Quadrat mit Pfeil) und dann auf „Zum Home-Bildschirm“. So öffnet sich die App wie eine echte App und deine Daten bleiben sicher.", "in_ok": "Verstanden", "lg_priv": "Datenschutzerklärung", "lg_terms": "Nutzungsbedingungen", "fb_note": "Deine Nachricht ist anonym. Wir erhalten nur den Text und deine Auswahl, ohne Name, E-Mail oder Konto.", "ab_p": "Nährwerte und Portionsgrößen sind Richtwerte und ersetzen keinen Rat von Arzt oder Ernährungsfachkraft.", "pr_note": "Die Beträge sind Schätzungen; wir aktualisieren sie jedes Jahr mit den echten Zahlen.", "s_copied": "Dein Backup wurde heruntergeladen."}, "it": {"s_exp": "Scarica backup", "s_imp": "Carica backup", "s_impOk": "Fatto! I dati sono stati caricati.", "s_impBad": "Questo file non sembra un backup di Clear Kalo.", "s_impQ": "Sostituire il diario su questo telefono con quello del file?", "s_impYes": "Sì, sostituisci", "bk_t": "È ora di un backup", "bk_p": "Il tuo diario è solo su questo telefono. Salvalo in un file per non perderlo se cambi telefono.", "bk_go": "Salva ora", "bk_later": "Più tardi", "in_t": "Aggiungi Clear Kalo alla schermata Home", "in_p": "Tocca il pulsante Condividi in Safari (il quadrato con la freccia), poi “Aggiungi alla schermata Home”. Così si apre come una vera app e i tuoi dati restano al sicuro.", "in_ok": "Ho capito", "lg_priv": "Informativa sulla privacy", "lg_terms": "Termini e condizioni", "fb_note": "Il messaggio è anonimo. Riceviamo solo il testo e le tue scelte, senza nome, e-mail o account.", "ab_p": "Valori nutrizionali e porzioni sono indicativi e non sostituiscono il parere di un medico o di un dietista.", "pr_note": "Gli importi sono stime; li aggiorniamo ogni anno con le cifre reali.", "s_copied": "Il backup è stato scaricato."}, "es": {"s_exp": "Descargar copia", "s_imp": "Restaurar copia", "s_impOk": "¡Listo! Tus datos se han restaurado.", "s_impBad": "Este archivo no parece una copia de Clear Kalo.", "s_impQ": "¿Sustituir el diario de este móvil por el del archivo?", "s_impYes": "Sí, sustituir", "bk_t": "Es hora de hacer una copia", "bk_p": "Tu diario solo está en este móvil. Guárdalo en un archivo para no perderlo si cambias de móvil.", "bk_go": "Guardar ahora", "bk_later": "Más tarde", "in_t": "Añade Clear Kalo a tu pantalla de inicio", "in_p": "Toca el botón Compartir en Safari (el cuadrado con la flecha) y luego «Añadir a pantalla de inicio». Así se abre como una app de verdad y tus datos quedan a salvo.", "in_ok": "Entendido", "lg_priv": "Política de privacidad", "lg_terms": "Términos y condiciones", "fb_note": "Tu mensaje es anónimo. Solo recibimos el texto y lo que has marcado, sin nombre, correo ni cuenta.", "ab_p": "Los valores nutricionales y las porciones son orientativos y no sustituyen el consejo de un médico o dietista.", "pr_note": "Los importes son estimaciones; los actualizamos cada año con las cifras reales.", "s_copied": "Se ha descargado la copia."}};for(const l in OV)Object.assign(T[l],OV[l]);
+
+/* [nume, kcal/100g, P, C, G, categorie, porții [[nume singular, plural, grame]]] */
+const RAW=[
+/* pâine, cereale, patiserie */
+['Pâine albă',265,9,49,3.2,'p',[['felie','felii',30]]],['Pâine integrală',247,13,41,3.4,'p',[['felie','felii',35]]],['Pâine toast',290,9,52,4.5,'p',[['felie','felii',25]]],['Chiflă',290,9,54,4,'p',[['chiflă','chifle',60]]],['Baghetă',270,9,55,1.5,'p',[['bucată','bucăți',30]]],['Lipie',300,9,55,5,'p',[['lipie','lipii',80]]],['Covrig',330,10,62,4,'p',[['covrig','covrigi',80]]],['Croissant',406,8,46,21,'p',[['croissant','croissante',60]]],['Cozonac',360,7,55,12,'p',[['felie','felii',60]]],['Plăcintă cu brânză',300,9,32,15,'p',[['bucată','bucăți',120]]],['Gogoașă',420,6,48,22,'d',[['gogoașă','gogoși',70]]],['Clătită',227,6,28,10,'p',[['clătită','clătite',60]]],['Pizza',266,11,33,10,'p',[['felie','felii',110]]],
+/* pizza */
+['Pizza Margherita',240,10,30,9,'p',[['felie','felii',110],['pizza întreagă','pizze întregi',450]]],['Pizza Prosciutto (cu șuncă)',245,12,29,9,'p',[['felie','felii',110],['pizza întreagă','pizze întregi',450]]],['Pizza Prosciutto e funghi',240,12,28,9,'p',[['felie','felii',110],['pizza întreagă','pizze întregi',450]]],['Pizza Capricciosa',250,11,28,10,'p',[['felie','felii',110],['pizza întreagă','pizze întregi',450]]],['Pizza Quattro Stagioni',245,11,28,10,'p',[['felie','felii',110],['pizza întreagă','pizze întregi',450]]],['Pizza Quattro Formaggi',290,13,28,14,'p',[['felie','felii',110],['pizza întreagă','pizze întregi',450]]],['Pizza Diavola (salam picant)',280,12,28,13,'p',[['felie','felii',110],['pizza întreagă','pizze întregi',450]]],['Pizza Pepperoni',290,12,28,14,'p',[['felie','felii',110],['pizza întreagă','pizze întregi',450]]],['Pizza Hawaii',230,10,30,8,'p',[['felie','felii',110],['pizza întreagă','pizze întregi',450]]],['Pizza Tonno (cu ton)',240,13,28,8,'p',[['felie','felii',110],['pizza întreagă','pizze întregi',450]]],['Pizza Pollo (cu pui)',230,13,28,7,'p',[['felie','felii',110],['pizza întreagă','pizze întregi',450]]],['Pizza BBQ Chicken',250,12,30,9,'p',[['felie','felii',110],['pizza întreagă','pizze întregi',450]]],['Pizza Carbonara',280,12,27,14,'p',[['felie','felii',110],['pizza întreagă','pizze întregi',450]]],['Pizza Frutti di mare',220,12,27,7,'p',[['felie','felii',110],['pizza întreagă','pizze întregi',450]]],['Pizza Vegetariana',210,8,29,7,'p',[['felie','felii',110],['pizza întreagă','pizze întregi',450]]],['Pizza Marinara',200,5,33,5,'p',[['felie','felii',110],['pizza întreagă','pizze întregi',450]]],['Pizza Rustica (cu cârnați și ceapă)',270,11,28,13,'p',[['felie','felii',110],['pizza întreagă','pizze întregi',450]]],['Pizza Mexicana',260,11,29,11,'p',[['felie','felii',110],['pizza întreagă','pizze întregi',450]]],['Pizza Funghi (cu ciuperci)',220,9,29,7,'p',[['felie','felii',110],['pizza întreagă','pizze întregi',450]]],['Pizza Salami',270,12,28,12,'p',[['felie','felii',110],['pizza întreagă','pizze întregi',450]]],['Pizza Prosciutto crudo e rucola',240,12,28,9,'p',[['felie','felii',110],['pizza întreagă','pizze întregi',450]]],['Pizza Bufala',250,11,28,10,'p',[['felie','felii',110],['pizza întreagă','pizze întregi',450]]],['Pizza cu burrata',260,11,28,11,'p',[['felie','felii',110],['pizza întreagă','pizze întregi',450]]],['Pizza cu trufe',270,11,28,12,'p',[['felie','felii',110],['pizza întreagă','pizze întregi',450]]],['Pizza Gorgonzola și pere',270,10,30,12,'p',[['felie','felii',110],['pizza întreagă','pizze întregi',450]]],['Pizza Mortadella e pistacchio',290,12,28,14,'p',[['felie','felii',110],['pizza întreagă','pizze întregi',450]]],['Pizza Nduja (picantă)',285,11,28,14,'p',[['felie','felii',110],['pizza întreagă','pizze întregi',450]]],['Pizza Napoletana (cu anșoa)',230,10,29,8,'p',[['felie','felii',110],['pizza întreagă','pizze întregi',450]]],['Pizza Bismarck (cu ou)',245,12,28,9,'p',[['felie','felii',110],['pizza întreagă','pizze întregi',450]]],['Pizza Țărănească',270,12,28,12,'p',[['felie','felii',110],['pizza întreagă','pizze întregi',450]]],['Pizza Kebab',260,13,28,10,'p',[['felie','felii',110],['pizza întreagă','pizze întregi',450]]],['Pizza cu spanac',215,9,28,7,'p',[['felie','felii',110],['pizza întreagă','pizze întregi',450]]],['Pizza Pesto',260,10,28,12,'p',[['felie','felii',110],['pizza întreagă','pizze întregi',450]]],['Pizza Calzone',260,12,30,10,'p',[['bucată','bucăți',400]]],['Focaccia',250,7,35,9,'p',[['felie','felii',80]]],
+/* panini artizanal */
+['Panini artizanal cu prosciutto și mozzarella',260,12,30,10,'p',[['bucată','bucăți',220]]],['Panini artizanal cu pui',230,14,28,7,'p',[['bucată','bucăți',220]]],['Panini artizanal cu ton',240,13,28,8,'p',[['bucată','bucăți',220]]],['Panini artizanal cu salam și cașcaval',290,12,29,14,'p',[['bucată','bucăți',220]]],['Panini artizanal vegetarian',220,8,30,8,'p',[['bucată','bucăți',220]]],
+/* paste — preparate, porție de restaurant */
+['Spaghete carbonara',190,8,22,8,'p',[['porție','porții',350]]],['Spaghete bolognese',150,7,18,5,'p',[['porție','porții',350]]],['Paste aglio e olio',200,5,28,8,'p',[['porție','porții',300]]],['Paste cu sos de roșii (pomodoro)',130,4,22,3,'p',[['porție','porții',350]]],['Penne all’arrabbiata',135,4,23,3,'p',[['porție','porții',350]]],['Paste cu pesto',230,6,25,12,'p',[['porție','porții',300]]],['Paste quattro formaggi',230,9,22,12,'p',[['porție','porții',350]]],['Paste Alfredo cu pui',200,10,20,9,'p',[['porție','porții',350]]],['Paste cacio e pepe',260,10,30,11,'p',[['porție','porții',300]]],['Paste cu fructe de mare',150,9,20,4,'p',[['porție','porții',350]]],['Paste cu ton',160,9,21,4.5,'p',[['porție','porții',350]]],['Tagliatelle cu ciuperci și smântână',180,6,21,8,'p',[['porție','porții',350]]],['Lasagna',165,9,14,8,'p',[['porție','porții',300]]],['Ravioli cu brânză',200,8,25,7,'p',[['porție','porții',300]]],['Gnocchi cu sos de roșii',140,3,27,2,'p',[['porție','porții',300]]],['Paste cu brânză (mac & cheese)',165,7,18,7,'p',[['porție','porții',300]]],
+['Fulgi de ovăz',379,13,68,6.5,'p',[['lingură','linguri',10],['cană','căni',80]]],['Musli',370,9,66,7,'p',[['lingură','linguri',10],['bol','boluri',50]]],['Cereale cu cacao',390,7,80,4,'p',[['bol','boluri',40]]],['Orez fiert',130,2.7,28,0.3,'p',[['porție','porții',150]]],['Paste fierte',158,5.8,31,0.9,'p',[['porție','porții',200]]],['Cușcuș fiert',112,3.8,23,0.2,'p',[['porție','porții',150]]],['Quinoa fiartă',120,4.4,21,1.9,'p',[['porție','porții',150]]],['Mămăligă',85,2,18,0.4,'p',[['porție','porții',250]]],['Popcorn',387,13,78,4.5,'p',[['bol','boluri',25]]],
+/* lactate și ouă */
+['Ou',155,13,1.1,11,'l',[['ou','ouă',55]]],['Ochiuri (prăjite)',196,14,0.8,15,'l',[['ou','ouă',60]]],['Omletă',154,11,1,12,'l',[['porție (2 ouă)','porții',120]]],['Iaurt 3,5%',61,3.5,4.7,3.3,'l',[['pahar','pahare',140],['lingură','linguri',15]]],['Iaurt grecesc 10%',133,5,4,10,'l',[['pahar','pahare',150],['lingură','linguri',15]]],
+/* iaurturi */
+['Iaurt degresat 0,1%',36,3.8,4.5,0.1,'l',[['pahar','pahare',140],['lingură','linguri',15]]],['Iaurt 1,5%',46,3.5,4.7,1.5,'l',[['pahar','pahare',140],['lingură','linguri',15]]],['Iaurt grecesc 2%',73,8,4,2,'l',[['pahar','pahare',150],['lingură','linguri',15]]],['Iaurt grecesc 0%',57,10,4,0.2,'l',[['pahar','pahare',150],['lingură','linguri',15]]],['Iaurt proteic (tip skyr)',63,11,4,0.2,'l',[['pahar','pahare',140]]],['Iaurt cu fructe',95,3.3,14,2.8,'l',[['pahar','pahare',125]]],['Iaurt de oaie',100,5.5,4.5,6.5,'l',[['pahar','pahare',140]]],['Iaurt vegetal (soia / cocos)',70,3,6,3.5,'l',[['pahar','pahare',125]]],['Iaurt de băut cu fructe',75,2.8,12,1.5,'l',[['sticlă','sticle',330],['pahar','pahare',250]],1],['Sana',63,3.3,4.5,3.6,'l',[['pahar','pahare',250]],1],['Lapte bătut',40,3,4.2,1.5,'l',[['pahar','pahare',250]],1],
+/* lactate și brânzeturi */
+['Smântână 12%',135,3,4,12,'l',[['lingură','linguri',15]]],['Frișcă lichidă 30%',290,2.4,3,30,'l',[['lingură','linguri',15]]],['Frișcă bătută',260,2,10,23,'l',[['lingură','linguri',10],['porție','porții',30]]],['Brânză de vaci slabă',75,13,3.5,0.5,'l',[['lingură','linguri',30],['porție','porții',100]]],['Cottage cheese',98,11,3.4,4.3,'l',[['lingură','linguri',30],['porție','porții',100]]],['Urdă',160,11,4,11,'l',[['lingură','linguri',30],['porție','porții',100]]],['Telemea de oaie',290,17,1,24,'l',[['felie','felii',30]]],['Brânză de burduf',380,20,1,33,'l',[['lingură','linguri',20]]],['Feta',264,14,4,21,'l',[['felie','felii',30]]],['Brânză de capră',290,19,1,23,'l',[['felie','felii',30]]],['Gouda',356,25,2,27,'l',[['felie','felii',20]]],['Emmentaler',380,28,0,30,'l',[['felie','felii',20]]],['Burrata',300,16,2,25,'l',[['bilă','bile',125]]],['Smântână 20%',205,2.5,3.5,20,'l',[['lingură','linguri',15]]],['Brânză de vaci',100,12,3.5,4,'l',[['lingură','linguri',30],['porție','porții',100]]],['Brânză telemea',264,17,1,21,'l',[['felie','felii',30]]],['Cașcaval',356,25,1.3,28,'l',[['felie','felii',20]]],['Mozzarella',280,22,2,20,'l',[['bilă','bile',125]]],['Parmezan',431,38,4,29,'l',[['lingură (ras)','linguri',5]]],['Unt',717,0.9,0.1,81,'l',[['linguriță','lingurițe',5]]],
+/* creme de brânză */
+['Cremă de brânză (tip Philadelphia)',250,6,4,24,'l',[['lingură','linguri',20]]],['Cremă de brânză light',140,8,5,10,'l',[['lingură','linguri',20]]],['Cremă de brânză cu verdețuri',230,6,4,22,'l',[['lingură','linguri',20]]],['Brânză topită (triunghi)',245,11,6,19,'l',[['triunghi','triunghiuri',17.5]]],['Mascarpone',430,5,4,44,'l',[['lingură','linguri',20]]],['Ricotta',174,11,3,13,'l',[['lingură','linguri',30]]],
+/* carne, mezeluri, pește */
+['Piept de pui gătit',165,31,0,3.6,'c',[['bucată','bucăți',150]]],['Pulpă de pui gătită',209,26,0,11,'c',[['pulpă','pulpe',120]]],['Șnițel de pui',260,18,14,15,'c',[['șnițel','șnițele',150]]],['Ficat de pui',167,24,1,6.5,'c',[['porție','porții',100]]],['Piept de curcan',135,29,0,1.5,'c',[['bucată','bucăți',150]]],['Ceafă de porc',260,17,0,21,'c',[['felie','felii',150]]],['Carne tocată de vită',250,26,0,15,'c',[['porție','porții',100]]],['Mici',290,15,2,25,'c',[['mic','mici',50]]],['Chiftea / pârjoală',250,15,10,17,'c',[['bucată','bucăți',80]]],['Cârnați',300,13,2,27,'c',[['cârnat','cârnați',100]]],['Bacon',541,37,1.4,42,'c',[['felie','felii',10]]],['Șuncă presată',145,18,2,7,'c',[['felie','felii',15]]],['Parizer',250,12,4,21,'c',[['felie','felii',15]]],['Salam',400,20,1,35,'c',[['felie','felii',10]]],['Ton în apă',116,26,0,1,'c',[['conservă','conserve',120]]],['Somon',208,20,0,13,'c',[['file','file',150]]],['Pește alb la grătar',105,22,0,1.5,'c',[['file','file',150]]],['Creveți',99,24,0.2,0.3,'c',[['porție','porții',100]]],['Hamburger',254,13,24,12,'c',[['burger','burgeri',200]]],['Shaorma',200,10,20,9,'c',[['shaorma','shaorme',450]]],
+/* fripturi */
+['Cotlet de porc la grătar',231,27,0,13,'c',[['cotlet','cotlete',150]]],['Mușchi de porc la grătar',143,26,0,4,'c',[['felie','felii',150]]],['Pulpă de porc la cuptor',210,28,0,10,'c',[['felie','felii',150]]],['Costiță de porc la grătar',330,25,0,25,'c',[['porție','porții',150]]],['Tochitură',230,15,3,18,'c',[['porție','porții',250]]],['Antricot de vită',271,25,0,19,'c',[['bucată','bucăți',200]]],['Mușchi de vită (file)',220,29,0,11,'c',[['bucată','bucăți',200]]],['Steak rib-eye',291,24,0,22,'c',[['bucată','bucăți',250]]],['Friptură de miel',282,25,0,20,'c',[['porție','porții',150]]],['Cotlete de miel',294,25,0,21,'c',[['cotlet','cotlete',70]]],['Pui la rotisor',239,27,0,14,'c',[['porție','porții',200],['sfert','sferturi',250]]],['Aripioare de pui',290,27,0,19,'c',[['aripioară','aripioare',40]]],['Pulpă de curcan la cuptor',208,28,0,10,'c',[['porție','porții',150]]],['Rață friptă',337,19,0,28,'c',[['porție','porții',150]]],
+/* sushi — la bucată */
+['Sushi maki cu somon',140,5,24,2.5,'c',[['bucată','bucăți',25]]],['Sushi maki cu ton',130,6,23,1.5,'c',[['bucată','bucăți',25]]],['Sushi maki cu castravete',110,2.5,24,0.5,'c',[['bucată','bucăți',25]]],['Sushi nigiri cu somon',160,8,22,4,'c',[['bucată','bucăți',35]]],['Sushi nigiri cu ton',140,9,22,1.5,'c',[['bucată','bucăți',35]]],['Sushi nigiri cu creveți',130,7,23,1,'c',[['bucată','bucăți',35]]],['Sushi California roll',145,4,21,5,'c',[['bucată','bucăți',30]]],['Sushi Philadelphia roll',175,6,20,8,'c',[['bucată','bucăți',35]]],['Sushi cu creveți tempura',200,6,25,9,'c',[['bucată','bucăți',35]]],['Sushi Dragon roll',180,6,22,8,'c',[['bucată','bucăți',35]]],['Sushi Rainbow roll',150,8,19,5,'c',[['bucată','bucăți',35]]],['Sashimi de somon',208,20,0,13,'c',[['felie','felii',15]]],['Sashimi de ton',132,29,0,1,'c',[['felie','felii',15]]],['Sos de soia',53,8,5,0,'d',[['lingură','linguri',15]]],['Ghimbir murat',20,0.2,5,0,'v',[['lingură','linguri',10]]],['Edamame',121,12,9,5,'v',[['bol','boluri',100]]],['Supă miso',40,3,4,1.5,'v',[['bol','boluri',250]],1],
+/* fructe de mare și pește */
+['Caracatiță la grătar',164,30,4,2,'c',[['porție','porții',150]]],['Midii (scoici) gătite',172,24,7,4.5,'c',[['porție','porții',150]]],['Scoici Saint-Jacques',111,20,5,1,'c',[['bucată','bucăți',30]]],['Calamar la grătar',130,22,4,3,'c',[['porție','porții',150]]],['Calamari pane (inele prăjite)',175,18,8,7,'c',[['porție','porții',150]]],['Creveți pane / tempura',240,12,20,12,'c',[['bucată','bucăți',20]]],['Homar',89,19,0,0.9,'c',[['porție','porții',150]]],['Surimi (bețișoare de crab)',99,15,7,0.9,'c',[['bucată','bucăți',17]]],['Ton la grătar',184,30,0,6,'c',[['file','file',150]]],['Doradă la grătar',130,24,0,4,'c',[['bucată','bucăți',250]]],['Păstrăv la grătar',150,23,0,6.6,'c',[['bucată','bucăți',200]]],['Salată de icre',290,6,6,27,'c',[['lingură','linguri',15]]],
+/* feluri gătite */
+['Ciorbă de legume',35,1.2,5,1,'v',[['bol','boluri',300]]],['Ciorbă de perișoare',70,4,5,4,'c',[['bol','boluri',300]]],['Ciorbă de burtă',75,5,3,5,'c',[['bol','boluri',300]]],['Supă de pui cu tăiței',45,3,5,1.5,'c',[['bol','boluri',300]]],['Sarmale',190,9,9,13,'c',[['sarma','sarmale',70]]],['Ardei umpluți',140,7,10,8,'c',[['ardei','ardei',200]]],['Tocăniță de cartofi',110,2,15,5,'v',[['porție','porții',300]]],['Fasole bătută',140,6,18,5,'v',[['lingură','linguri',30],['porție','porții',150]]],['Fasole boabe',127,8.7,23,0.5,'v',[['porție','porții',250]]],['Linte fiartă',116,9,20,0.4,'v',[['porție','porții',200]]],['Mazăre fiartă',84,5.4,15,0.2,'v',[['porție','porții',150]]],['Piure de cartofi',105,2,15,4,'v',[['porție','porții',200]]],['Cartof fiert',87,1.9,20,0.1,'v',[['cartof','cartofi',150]]],['Cartofi prăjiți',312,3.4,41,15,'v',[['porție','porții',150]]],
+/* cartofi */
+['Cartofi prăjiți cu mujdei',330,3.5,38,18,'v',[['porție','porții',200]]],['Cartofi prăjiți cu parmezan și usturoi',340,6,38,18,'v',[['porție','porții',200]]],['Cartofi prăjiți cu trufe',330,4,38,18,'v',[['porție','porții',200]]],['Cartofi prăjiți cu brânză',300,8,30,17,'v',[['porție','porții',200]]],['Cartofi cheddar și bacon',320,8,30,19,'v',[['porție','porții',250]]],['Cartofi wedges',250,3.5,33,11,'v',[['porție','porții',200]]],['Cartofi dulci prăjiți',280,2.5,35,14,'v',[['porție','porții',150]]],['Cartofi țărănești',200,4,20,12,'v',[['porție','porții',250]]],['Cartofi la cuptor cu rozmarin',150,2.5,22,6,'v',[['porție','porții',250]]],['Cartofi noi cu mărar',120,2,18,4.5,'v',[['porție','porții',250]]],['Salată de boeuf',180,5,9,14,'v',[['lingură','linguri',30],['porție','porții',150]]],['Salată de vinete',140,1.5,6,12,'v',[['lingură','linguri',30]]],['Zacuscă',120,2,10,8,'v',[['lingură','linguri',30]]],['Hummus',166,8,14,10,'v',[['lingură','linguri',15]]],
+/* mâncăruri libaneze și arăbești */
+['Falafel',333,13,32,18,'v',[['bucată','bucăți',17]]],['Baba ganoush / mutabal',120,2,8,9,'v',[['lingură','linguri',30]]],['Tabbouleh',120,2,13,7,'v',[['porție','porții',150]]],['Fattoush',90,2,10,5,'v',[['porție','porții',200]]],['Labneh',160,6,4,13,'l',[['lingură','linguri',30]]],['Kafta / kebab la grătar',250,17,3,19,'c',[['bucată','bucăți',100]]],['Shish taouk (frigărui de pui)',165,25,3,6,'c',[['porție','porții',200]]],['Shaorma la farfurie',180,10,17,8,'c',[['porție','porții',450]]],['Kibbeh prăjit',280,13,20,16,'c',[['bucată','bucăți',50]]],['Fatayer cu spanac',250,6,33,10,'p',[['bucată','bucăți',80]]],['Manakish cu za’atar',330,8,40,15,'p',[['bucată','bucăți',150]]],['Pită arăbească',275,9,55,1.2,'p',[['bucată','bucăți',60]]],['Sarmale în foi de viță (warak enab)',150,3,20,7,'v',[['bucată','bucăți',30]]],['Halloumi la grătar',320,21,2,25,'l',[['felie','felii',30]]],['Toum (sos de usturoi)',600,1,4,65,'d',[['lingură','linguri',15]]],['Sos tahini',300,8,8,27,'d',[['lingură','linguri',15]]],['Baklava',430,6,50,24,'d',[['bucată','bucăți',40]]],['Kunafa',350,7,40,18,'d',[['porție','porții',100]]],['Papanași',330,9,40,15,'d',[['papanaș','papanași',150]]],
+/* legume */
+['Roșie',18,0.9,3.9,0.2,'v',[['roșie','roșii',120]]],['Castravete',15,0.7,3.6,0.1,'v',[['castravete','castraveți',200]]],['Ardei gras',26,1,6,0.3,'v',[['ardei','ardei',150]]],['Ceapă',40,1.1,9,0.1,'v',[['ceapă','cepe',100]]],['Morcov',41,0.9,10,0.2,'v',[['morcov','morcovi',80]]],['Salată verde',15,1.4,2.9,0.2,'v',[['porție','porții',50]]],['Varză',25,1.3,6,0.1,'v',[['porție','porții',100]]],['Broccoli',34,2.8,7,0.4,'v',[['porție','porții',100]]],['Ciuperci',22,3.1,3.3,0.3,'v',[['porție','porții',100]]],['Fasole verde',31,1.8,7,0.1,'v',[['porție','porții',150]]],['Porumb fiert',96,3.4,21,1.5,'v',[['știulete','știuleți',150]]],['Avocado',160,2,9,15,'v',[['jumătate','jumătăți',75]]],
+/* fructe și nuci */
+['Măr',52,0.3,14,0.2,'f',[['măr','mere',180]]],['Pară',57,0.4,15,0.1,'f',[['pară','pere',170]]],['Banană',89,1.1,23,0.3,'f',[['banană','banane',120]]],['Portocală',47,0.9,12,0.1,'f',[['portocală','portocale',150]]],['Mandarină',53,0.8,13,0.3,'f',[['mandarină','mandarine',80]]],['Kiwi',61,1.1,15,0.5,'f',[['kiwi','kiwi',75]]],['Piersică',39,0.9,10,0.3,'f',[['piersică','piersici',150]]],['Prună',46,0.7,11,0.3,'f',[['prună','prune',60]]],['Caisă',48,1.4,11,0.4,'f',[['caisă','caise',40]]],['Struguri',69,0.7,18,0.2,'f',[['bol','boluri',150]]],['Căpșuni',32,0.7,7.7,0.3,'f',[['bol','boluri',150]]],['Cireșe',63,1.1,16,0.2,'f',[['bol','boluri',150]]],['Pepene verde',30,0.6,7.6,0.2,'f',[['felie','felii',300]]],['Stafide',299,3,79,0.5,'f',[['lingură','linguri',15]]],
+['Nuci',654,15,14,65,'f',[['miez','miezuri',5],['mână','mâini',30]]],['Migdale',579,21,22,50,'f',[['mână','mâini',30]]],['Alune de pădure',628,15,17,61,'f',[['mână','mâini',30]]],['Arahide',567,26,16,49,'f',[['mână','mâini',30]]],['Semințe de floarea-soarelui',584,21,20,51,'f',[['mână','mâini',30]]],['Unt de arahide',588,25,20,50,'f',[['lingură','linguri',16]]],
+/* dulciuri, gustări, sosuri */
+['Ciocolată cu lapte',535,7.6,59,30,'d',[['pătrățel','pătrățele',5],['tabletă','tablete',100]]],['Ciocolată neagră 70%',598,7.8,46,43,'d',[['pătrățel','pătrățele',5],['tabletă','tablete',100]]],['Cremă de ciocolată',539,6,57,31,'d',[['linguriță','lingurițe',10]]],['Biscuiți',480,6.5,70,20,'d',[['biscuit','biscuiți',8]]],['Napolitane',520,5,62,28,'d',[['napolitană','napolitane',10]]],['Prăjitură cu cremă',380,5,45,20,'d',[['felie','felii',100]]],['Înghețată',207,3.5,24,11,'d',[['cupă','cupe',70]]],['Chipsuri',536,7,53,34,'d',[['mână','mâini',20],['pungă mică','pungi',70]]],['Baton proteic',360,30,35,12,'d',[['baton','batoane',60]]],['Gem',250,0.4,62,0.1,'d',[['linguriță','lingurițe',10]]],['Zahăr',387,0,100,0,'d',[['linguriță','lingurițe',5],['cub','cuburi',3]]],['Miere',304,0.3,82,0,'d',[['linguriță','lingurițe',7]]],['Ulei',884,0,0,100,'d',[['lingură','linguri',14],['linguriță','lingurițe',5]]],['Maioneză',680,1,0.6,75,'d',[['lingură','linguri',15]]],['Ketchup',112,1.2,26,0.1,'d',[['lingură','linguri',15]]],['Muștar',66,4,6,3.5,'d',[['linguriță','lingurițe',5]]],
+/* sosuri */
+['Mujdei de usturoi',350,1,6,35,'d',[['lingură','linguri',15]]],['Sos de usturoi (cu smântână)',180,2,5,17,'d',[['lingură','linguri',15],['porție','porții',50]]],['Sos aioli',600,1,2,65,'d',[['lingură','linguri',15]]],['Sos tzatziki',90,4,4,6.5,'d',[['lingură','linguri',15],['porție','porții',50]]],['Sos BBQ',170,1,40,0.5,'d',[['lingură','linguri',15]]],['Sos dulce-acrișor',150,0.3,36,0.3,'d',[['lingură','linguri',15]]],['Sos chili dulce',220,0.5,53,0.5,'d',[['lingură','linguri',15]]],['Sos sriracha',93,2,19,1,'d',[['linguriță','lingurițe',5]]],['Sos de brânză (cheddar)',200,7,6,16,'d',[['lingură','linguri',15],['porție','porții',50]]],['Sos tartar',290,1,8,28,'d',[['lingură','linguri',15]]],['Sos cocktail',380,1,14,35,'d',[['lingură','linguri',15]]],['Sos burger',400,1,12,38,'d',[['lingură','linguri',15]]],['Sos Caesar',450,3,4,48,'d',[['lingură','linguri',15]]],['Sos ranch',430,1,6,44,'d',[['lingură','linguri',15]]],['Sos de muștar cu miere',230,1,30,12,'d',[['lingură','linguri',15]]],['Sos teriyaki',90,6,16,0,'d',[['lingură','linguri',15]]],['Sos curry',120,2,10,8,'d',[['porție','porții',100]]],['Sos pesto',450,5,6,45,'d',[['lingură','linguri',15]]],['Sos de roșii (pentru paste)',50,1.5,8,1.5,'d',[['porție','porții',100]]],['Sos bolognese',120,7,6,7,'d',[['porție','porții',150]]],['Sos alb (bechamel)',130,4,10,8,'d',[['porție','porții',100]]],['Sos de smântână și ciuperci',140,3,5,12,'d',[['porție','porții',100]]],['Guacamole',160,2,9,15,'d',[['lingură','linguri',30]]],['Salsa mexicană',30,1,6,0.2,'d',[['lingură','linguri',30]]],['Hrean cu sfeclă',50,1,10,0.5,'d',[['lingură','linguri',15]]],['Vinegretă (dressing cu ulei)',400,0,4,43,'d',[['lingură','linguri',15]]],['Dressing de iaurt',80,3,6,5,'d',[['lingură','linguri',15]]],['Sos de ciocolată',350,3,60,10,'d',[['lingură','linguri',20]]],['Sos caramel',380,1,70,10,'d',[['lingură','linguri',20]]],
+/* băuturi — valori la 100 ml */
+['Apă',0,0,0,0,'b',[['pahar','pahare',250],['sticlă','sticle',500]],1],['Lapte 1,5%',47,3.4,4.9,1.5,'l',[['pahar','pahare',250],['cană','căni',300]],1],['Lapte 3,5%',64,3.3,4.8,3.6,'l',[['pahar','pahare',250],['cană','căni',300]],1],['Lapte degresat 0,1%',34,3.4,4.9,0.1,'l',[['pahar','pahare',250],['cană','căni',300]],1],['Lapte fără lactoză 1,5%',47,3.4,4.9,1.5,'l',[['pahar','pahare',250],['cană','căni',300]],1],['Lapte de capră',69,3.6,4.5,4.1,'l',[['pahar','pahare',250]],1],['Lapte cu cacao',70,3.4,10,1.8,'l',[['pahar','pahare',250]],1],['Kefir',50,3.3,4.5,2,'l',[['pahar','pahare',250]],1],['Lapte vegetal de ovăz',45,0.5,6.5,1.5,'l',[['pahar','pahare',250]],1],['Lapte vegetal de soia',33,3,0.5,1.8,'l',[['pahar','pahare',250]],1],['Lapte vegetal de migdale',13,0.4,0,1.1,'l',[['pahar','pahare',250]],1],['Lapte vegetal de cocos',20,0.1,2.7,0.9,'l',[['pahar','pahare',250]],1],['Lapte vegetal de mazăre',35,2,0.5,2.5,'l',[['pahar','pahare',250]],1],['Lapte vegetal de orez',47,0.1,9.4,1,'l',[['pahar','pahare',250]],1],['Lapte vegetal de caju',23,0.6,1.5,1.6,'l',[['pahar','pahare',250]],1],['Espresso',2,0.1,0,0.2,'b',[['ceașcă','cești',30]],1],['Espresso dublu',2,0.1,0,0.2,'b',[['ceașcă','cești',60]],1],['Cortado',32,1.7,2.5,1.7,'b',[['ceașcă','cești',120]],1],['Sirop de cafea (vanilie, caramel, alune)',330,0,82,0,'d',[['shot','shoturi',15],['linguriță','lingurițe',5]],1],['Sirop de cafea fără zahăr',5,0,1,0,'d',[['shot','shoturi',15],['linguriță','lingurițe',5]],1],['Cafea neagră',2,0.1,0,0,'b',[['ceașcă','cești',150]],1],['Cafea cu lapte',40,2,4,1.6,'b',[['cană','căni',250]],1],['Cappuccino',40,2.2,3.6,1.7,'b',[['ceașcă','cești',180]],1],['Flat white',48,2.6,3.8,2.5,'b',[['ceașcă','cești',160]],1],['Latte',45,2.5,3.9,2.2,'b',[['pahar','pahare',300]],1],['Americano',1,0.1,0,0,'b',[['cană','căni',250]],1],['Espresso macchiato',33,1.8,2.6,1.7,'b',[['ceașcă','cești',40]],1],['Ciocolată caldă',80,3.2,11,2.8,'b',[['cană','căni',250]],1],['Matcha (ceai)',1,0.1,0.1,0,'b',[['ceașcă','cești',200]],1],['Matcha latte',50,2.8,5,1.9,'b',[['pahar','pahare',300]],1],['Matcha latte cu gheață',40,2.3,4,1.5,'b',[['pahar','pahare',350]],1],['Ceai neîndulcit',1,0,0.2,0,'b',[['cană','căni',250]],1],['Suc de portocale',45,0.7,10,0.2,'b',[['pahar','pahare',250]],1],['Limonadă',40,0,10,0,'b',[['pahar','pahare',300]],1],
+/* sucuri naturale — la 100 ml */
+['Fresh de portocale',45,0.7,10,0.2,'b',[['pahar','pahare',250]],1],['Fresh de grepfrut',39,0.5,9,0.1,'b',[['pahar','pahare',250]],1],['Fresh de morcovi',40,0.9,9.3,0.2,'b',[['pahar','pahare',250]],1],['Suc verde (măr, țelină, spanac)',35,0.8,8,0.2,'b',[['pahar','pahare',250]],1],['Suc natural de mere',46,0.1,11,0.1,'b',[['pahar','pahare',250]],1],['Suc de rodie',54,0.2,13,0.3,'b',[['pahar','pahare',250]],1],['Suc de ananas',53,0.4,13,0.1,'b',[['pahar','pahare',250]],1],['Suc de struguri',60,0.4,15,0.1,'b',[['pahar','pahare',250]],1],['Suc de roșii',17,0.8,3.5,0.1,'b',[['pahar','pahare',250]],1],['Smoothie de fructe',60,1,14,0.3,'b',[['pahar','pahare',300]],1],['Socată',30,0,7.5,0,'b',[['pahar','pahare',250]],1],['Fresh de portocale și morcovi',43,0.8,9.6,0.2,'b',[['pahar','pahare',250]],1],['Fresh de mere și morcovi',45,0.5,10.5,0.2,'b',[['pahar','pahare',250]],1],['Fresh de sfeclă',44,1.5,9.6,0.2,'b',[['pahar','pahare',250]],1],['Fresh de pepene',30,0.6,7.5,0.2,'b',[['pahar','pahare',250]],1],['Suc de lămâie cu mentă și ghimbir',38,0.1,9.5,0,'b',[['pahar','pahare',300]],1],['Suc de cireșe',50,0.4,12,0.1,'b',[['pahar','pahare',250]],1],['Suc de afine (merișoare)',46,0,12,0,'b',[['pahar','pahare',250]],1],['Nectar de mango',60,0.2,14.5,0.1,'b',[['pahar','pahare',250]],1],['Nectar de piersici',50,0.2,12,0.1,'b',[['pahar','pahare',250]],1],['Nectar de caise',55,0.3,13,0.1,'b',[['pahar','pahare',250]],1],['Suc de cătină',50,0.5,11,0.5,'b',[['pahar','pahare',250]],1],['Apă de cocos',19,0.7,3.7,0.2,'b',[['pahar','pahare',250],['cutie','cutii',330]],1],['Kombucha',15,0,3,0,'b',[['sticlă','sticle',330]],1],
+/* sucuri carbogazoase — la 100 ml */
+['Fanta portocale',43,0,10.5,0,'b',[['doză','doze',330],['sticlă','sticle',500]],1],['Sprite',27,0,6.6,0,'b',[['doză','doze',330],['sticlă','sticle',500]],1],['Suc carbogazos zero (fără zahăr)',1,0,0,0,'b',[['doză','doze',330],['sticlă','sticle',500]],1],['Apă tonică',34,0,8.5,0,'b',[['doză','doze',330],['pahar','pahare',200]],1],['Ginger ale',34,0,8.7,0,'b',[['doză','doze',330]],1],['Ice tea (ceai rece)',25,0,6,0,'b',[['sticlă','sticle',500],['doză','doze',330]],1],['Apă minerală carbogazoasă',0,0,0,0,'b',[['pahar','pahare',250],['sticlă','sticle',500]],1],['Coca-Cola',42,0,10.6,0,'b',[['doză','doze',330],['sticlă','sticle',500],['pahar','pahare',250]],1],['Coca-Cola Zero',0.3,0,0,0,'b',[['doză','doze',330],['sticlă','sticle',500],['pahar','pahare',250]],1],['Coca-Cola Light',0.4,0,0,0,'b',[['doză','doze',330],['sticlă','sticle',500]],1],['Coca-Cola Cherry',45,0,11.2,0,'b',[['doză','doze',330],['sticlă','sticle',500]],1],['Coca-Cola Vanilla',43,0,10.7,0,'b',[['doză','doze',330]],1],['Pepsi',43,0,10.6,0,'b',[['doză','doze',330],['sticlă','sticle',500],['pahar','pahare',250]],1],['Pepsi Zero / Max',1,0,0,0,'b',[['doză','doze',330],['sticlă','sticle',500]],1],['Pepsi Twist (cu lămâie)',28,0,7,0,'b',[['doză','doze',330],['sticlă','sticle',500]],1],['Mirinda portocale',40,0,10,0,'b',[['doză','doze',330],['sticlă','sticle',500]],1],['7UP',30,0,7.3,0,'b',[['doză','doze',330],['sticlă','sticle',500]],1],['Fanta Tropical',53,0,13,0,'b',[['sticlă','sticle',500]],1],['Fanta struguri',45,0,11,0,'b',[['doză','doze',330],['sticlă','sticle',500]],1],['Fanta portocale zero',3,0,0.5,0,'b',[['doză','doze',330],['sticlă','sticle',500]],1],['Băutură energizantă',45,0,11,0,'b',[['doză','doze',250]],1],['Bere',43,0.5,3.6,0,'a',[['sticlă','sticle',500],['doză','doze',330]],1],['Bere fără alcool',22,0.3,4.5,0,'b',[['sticlă','sticle',500],['doză','doze',330]],1],['Vin roșu',85,0.1,2.6,0,'a',[['pahar','pahare',150]],1],['Vin alb',82,0.1,2.6,0,'a',[['pahar','pahare',150]],1],['Țuică / pălincă',231,0,0,0,'a',[['păhărel','păhărele',50]],1],
+/* alcool și cocktailuri — valori medii la 100 ml, rețetele variază */
+['Aperol Spritz',70,0.1,8,0,'a',[['pahar','pahare',200]],1],['Hugo',80,0.1,10,0,'a',[['pahar','pahare',200]],1],['Gin tonic',82,0,7,0,'a',[['pahar','pahare',200]],1],['Pornstar Martini',165,0.2,16,0,'a',[['pahar','pahare',150]],1],['Espresso Martini',165,0.2,14,0,'a',[['pahar','pahare',120]],1],['Mojito',88,0.1,11,0,'a',[['pahar','pahare',250]],1],['Cuba Libre (rom cu cola)',86,0,8,0,'a',[['pahar','pahare',200]],1],['Whisky cu cola',90,0,8,0,'a',[['pahar','pahare',200]],1],['Vodcă cu suc',85,0.3,9,0,'a',[['pahar','pahare',200]],1],['Margarita',140,0.1,11,0,'a',[['pahar','pahare',120]],1],['Piña Colada',180,0.4,22,5,'a',[['pahar','pahare',250]],1],['Sex on the Beach',92,0.2,12,0,'a',[['pahar','pahare',250]],1],['Cosmopolitan',150,0.1,9,0,'a',[['pahar','pahare',100]],1],['Negroni',220,0,14,0,'a',[['pahar','pahare',90]],1],['Long Island Iced Tea',112,0,10,0,'a',[['pahar','pahare',250]],1],['Prosecco / șampanie',80,0.1,1.5,0,'a',[['flute','flute',120]],1],['Vin rosé',80,0.1,2.5,0,'a',[['pahar','pahare',150]],1],['Șpriț (vin cu sifon)',40,0,1.3,0,'a',[['pahar','pahare',300]],1],['Vin fiert',100,0.1,12,0,'a',[['cană','căni',200]],1],['Cidru',50,0,5,0,'a',[['sticlă','sticle',330]],1],['Vodcă / gin / rom / whisky',231,0,0,0,'a',[['păhărel','păhărele',50],['shot','shoturi',40]],1],['Jägermeister',257,0,26,0,'a',[['shot','shoturi',40]],1],["Baileys",327,3,20,13,'a',[['pahar','pahare',50]],1]
+];
+const TAGS=[[/^(Cotlet|Mușchi de porc|Pulpă de porc|Costiță|Tochitură|Antricot|Mușchi de vită|Steak|Friptură|Cotlete|Pui la rotisor|Aripioare|Pulpă de curcan|Rață|Ceafă|Mici|Cârnați|Piept de pui|Pulpă de pui|Piept de curcan)/,'friptura fripturi gratar carne'],[/^(Caracatiță|Midii|Scoici|Calamar|Creveți|Homar|Surimi|Salată de icre)/,'fructe de mare'],[/^(Ton|Doradă|Păstrăv|Somon|Pește)/,'peste'],[/^(Sushi|Sashimi)/,'sushi japonez'],[/^(Sos de soia|Ghimbir murat|Edamame|Supă miso)/,'sushi japonez'],[/^(Spaghete|Paste|Penne|Lasagna|Tagliatelle|Ravioli|Gnocchi)/,'paste pasta italian'],[/^Panini/,'sandvis sandwich'],[/^Matcha/,'ceai cafea'],[/^Lapte vegetal/,'lapte vegetal alternativ'],[/^(Iaurt|Sana|Lapte bătut|Kefir)/,'iaurt iaurturi'],[/^(Iaurt|Sana|Lapte|Kefir|Smântână|Frișcă|Brânză|Urdă|Cottage|Feta|Emmentaler|Gouda|Burrata|Mozzarella|Parmezan|Cașcaval|Telemea|Unt|Mascarpone|Ricotta|Labneh|Cremă de brânză|Halloumi)/,'lactate lactat'],[/^(Brânză|Urdă|Cottage|Feta|Emmentaler|Gouda|Burrata|Mozzarella|Parmezan|Cașcaval|Telemea|Mascarpone|Ricotta|Halloumi|Cremă de brânză)/,'branza branzeturi'],[/^(Sos|Mujdei|Maioneză|Ketchup|Muștar|Toum|Guacamole|Salsa|Hrean|Vinegretă|Dressing|Hummus)/,'sos sosuri dressing'],[/^Cartofi/,'cartofi prajiti fries'],[/^(Falafel|Baba ganoush|Tabbouleh|Fattoush|Labneh|Kafta|Shish taouk|Shaorma|Kibbeh|Fatayer|Manakish|Pită arăbească|Sarmale în foi|Halloumi|Toum|Sos tahini|Baklava|Kunafa|Hummus)/,'libanez libaneza libaneze arab araba arabe arabesc arabeasca arabesti'],[/^(Fresh|Suc natural|Suc de|Suc verde|Smoothie|Socată|Kombucha|Limonadă|Nectar|Apă de cocos)/,'suc sucuri natural naturale'],[/^(Suc carbogazos|Coca-Cola|Pepsi|Mirinda|7UP|Fanta|Sprite|Apă tonică|Ginger|Ice tea|Apă minerală|Băutură energizantă)/,'suc sucuri carbogazos carbogazoase cola'],[/^(Cremă de brânză|Brânză topită|Mascarpone|Ricotta|Labneh)/,'crema branza'],[/^(Espresso|Cortado|Cafea|Cappuccino|Flat white|Latte|Americano)/,'cafea coffee'],[/^Sirop/,'cafea coffee sirop']];
+const FOODS=RAW.map(([n,k,p,c,f,cat,u,liq])=>({n,k,p,c,f,cat,u,liq:liq?1:0,tg:TAGS.filter(([r])=>r.test(n)).map(x=>x[1]).join(' ')}));
+const CAT={p:['#f5b93a','#5a3d00'],l:['#cfe4f7','#1d4a72'],c:['#f6c9bd','#8a2a14'],v:['#cfe6b4','#355c12'],f:['#ffd9a8','#8a4a00'],d:['#e9d4f2','#5d2b73'],b:['#d6ecea','#1f5a55'],a:['#f7d2e4','#8a1f55'],o:['#e8e2d8','#5a5248']};
+const MEALS=[
+['md','Mic dejun','linear-gradient(150deg,#ffe7a3,#ffc06b)','<ellipse cx="24" cy="38" rx="15" ry="3" fill="#000" opacity=".1"/><path d="M10 26c-2-7 4-13 10-12 4-5 13-3 14 3 6 1 8 9 3 13-3 5-11 6-15 3-5 2-11-1-12-7z" fill="#fff"/><circle cx="23" cy="24" r="7" fill="#ffb400"/><circle cx="23" cy="24" r="7" fill="url(#yk)"/><ellipse cx="20.5" cy="21.5" rx="2.2" ry="1.4" fill="#fff" opacity=".75"/>'],
+['pr','Prânz','linear-gradient(150deg,#ffc9b5,#ff8f6b)','<path d="M17 8c-2 3 2 4 0 7M24 6c-2 3 2 4 0 7M31 8c-2 3 2 4 0 7" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" opacity=".9"/><path d="M8 22h32a16 14 0 0 1-32 0z" fill="#d8392a"/><path d="M8 22h32a16 14 0 0 1-2 6H10a16 14 0 0 1-2-6z" fill="#ef5a3c"/><ellipse cx="24" cy="22" rx="16" ry="3.5" fill="#ffb347"/><circle cx="19" cy="21.5" r="1.6" fill="#7cb342"/><circle cx="27" cy="22.5" r="1.3" fill="#7cb342"/><rect x="18" y="35" width="12" height="3" rx="1.5" fill="#b02c1f"/>'],
+['ci','Cină','linear-gradient(150deg,#5b5fd6,#2c2a7a)','<path d="M30 9a14 14 0 1 0 10 22A12 12 0 0 1 30 9z" fill="#ffd45c"/><circle cx="25" cy="22" r="2" fill="#f2b632"/><circle cx="21" cy="30" r="1.4" fill="#f2b632"/><path d="M38 10l1 2.2 2.2 1-2.2 1-1 2.2-1-2.2-2.2-1 2.2-1z" fill="#fff"/><circle cx="13" cy="11" r="1.2" fill="#fff" opacity=".8"/><circle cx="40" cy="38" r="1" fill="#fff" opacity=".7"/>'],
+['gu','Gustări','linear-gradient(150deg,#d7f0b0,#8fcf5a)','<ellipse cx="24" cy="40" rx="12" ry="2.5" fill="#000" opacity=".1"/><path d="M24 15c-5-3-13-1-13 9 0 9 6 16 10 15 2-.6 4-.6 6 0 4 1 10-6 10-15 0-10-8-12-13-9z" fill="#e53935"/><path d="M15 22c0-3 2-5 4-5" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".7"/><path d="M24 15c0-3 1-6 3-7" stroke="#6d4c2f" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M27 11c3-4 8-3 9-2-2 3-6 4-9 2z" fill="#4caf50"/>']];
+const KEY='contor.v1';
+let S={target:null,macros:true,days:{},custom:[],fav:[],recent:[]};
+try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+let L=(S.lang&&T[S.lang])?S.lang:(()=>{const n=(navigator.language||'ro').slice(0,2).toLowerCase();return T[n]?n:'ro'})();
+let LOC=LOCS[L],PR=new Intl.PluralRules(LOC);
+const t=(k,v)=>{let x=(T[L][k]??T.en[k]??T.ro[k]??k);if(v)for(const j in v)x=x.split('{'+j+'}').join(v[j]);return x};
+function uName(u,q){if(L==='ro')return q===1?u[0]:u[1];const c=UCLS[u[0]];if(!c)return q===1?u[0]:u[1];const f=UNITS[L][c];return PR.select(q)==='one'?f[0]:f[1]}
+const msgs=()=>L==='ro'?MSGS:MSGS_EN;
+const money=v=>new Intl.NumberFormat(LOC,{minimumFractionDigits:2,maximumFractionDigits:2}).format(v)+' €';
+function applyStatic(){document.documentElement.lang=L;
+  document.querySelectorAll('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));
+  document.querySelectorAll('[data-ih]').forEach(e=>e.innerHTML=t(e.dataset.ih));
+  document.querySelectorAll('[data-ip]').forEach(e=>e.placeholder=t(e.dataset.ip));
+  document.querySelectorAll('[data-ia]').forEach(e=>e.setAttribute('aria-label',t(e.dataset.ia)));
+  const af=document.querySelector('[data-i=ab_foods]');if(af)af.hidden=!t('ab_foods')}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const r0=x=>Math.round(x);
+const fmt=x=>r0(x).toLocaleString(LOC);
+const qf=q=>new Intl.NumberFormat(LOC,{maximumFractionDigits:2}).format(q);
+const dkey=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const today=()=>{const d=new Date();d.setHours(12,0,0,0);return d};
+let cur=today();
+const allFoods=()=>[...S.custom,...FOODS];
+const find=n=>allFoods().find(f=>f.n===n);
+const norm=s=>s.toLocaleLowerCase('ro').normalize('NFD').replace(/[̀-ͯ]/g,'');
+const av=f=>{const [bg,fg]=CAT[f.cat||'o'];return`<span class="av" style="background:${bg};color:${fg}" aria-hidden="true">${esc(f.n[0])}</span>`};
+const star='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-3-5.4 3 1.1-6L3.2 9.4l6.1-.8z"/></svg>';
+const starO='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-3-5.4 3 1.1-6L3.2 9.4l6.1-.8z"/></svg>';
+
+const MSGS=['Nu trebuie să fie perfect. Trebuie doar să fie notat.','O zi uitată nu strică nimic. Continui de unde ai rămas.','Mâncarea nu e o notă la purtare. E doar informație.','Cifrele te ajută să vezi, nu să te judeci.','Bea un pahar de apă. Nu pentru calorii, ci pentru că e bun.','Prăjitura de la mama intră la „Doar calorii” și se savurează în liniște.','Două minute pe zi. Atât durează.','Nicio zi nu e ratată. Unele sunt doar mai gustoase.','Curiozitate, nu vinovăție.','Poți mânca ce vrei. Aplicația doar ține socoteala.','Mesele cu prietenii nu au nevoie de cântar.','Un obicei se face din zile obișnuite, nu din zile perfecte.','Fără chestionare azi. Promitem.','Notezi ce mănânci, nu cât de „cuminte” ai fost.','Dacă azi e haotic, „Doar calorii” e prietenul tău.','Aici nu există alimente bune și rele. Doar alimente.','Socoteala e simplă. Restul e viață.','Ai voie să uiți de aplicație o zi. Nu se supără.','Măcar o masă azi, mănânc-o fără telefonul în mână. După aceea o notezi.','Contează tendința, nu o singură zi.','Pâinea nu e dușmanul. Nici ciocolata. Sunt doar pe listă.','Azi e o zi bună să încerci un fel nou de mâncare.','Gătitul acasă se pune și la hobby-uri.','Notezi pentru tine, nu pentru altcineva.','Ce-ai mâncat ieri e istorie. Ce mănânci azi e prânzul.','Ciorba de la bunica nu are etichetă. Aproximarea e perfect în regulă.','Și o zi cu pizza e o zi bună de notat.','Foamea e un semnal, nu o greșeală.','Un ceai cald, o pauză, apoi înapoi la treabă.','Nu-ți număra zilele pierdute. Numără-le pe cele notate.'];
+let mi=-1;function nextMsg(){let last=-1;try{last=+(localStorage.getItem('contor.msg')??-1)}catch(e){}let n;do{n=Math.floor(Math.random()*MSGS.length)}while(MSGS.length>1&&(n===last||n===mi));mi=n;try{localStorage.setItem('contor.msg',n)}catch(e){}}
+nextMsg();
+/* medalii: [id, nume, descriere, nivel b/s/g, glifă] */
+const G={star:'<path d="M32 22l3.2 6.6 7.2 1-5.2 5 1.3 7.2L32 38.4l-6.5 3.4 1.3-7.2-5.2-5 7.2-1z" fill="#fff"/>',plate:'<circle cx="32" cy="33" r="9" fill="none" stroke="#fff" stroke-width="3"/><circle cx="32" cy="33" r="4" fill="#fff"/>',drop:'<path d="M32 21c5 7 8 10 8 14a8 8 0 0 1-16 0c0-4 3-7 8-14z" fill="#fff"/>',leaf:'<path d="M24 41c0-11 6-18 17-19-1 11-7 17-17 19z" fill="#fff"/><path d="M24 41l9-10" stroke="currentColor" stroke-width="2"/>',pot:'<path d="M22 30h20v6a6 6 0 0 1-6 6h-8a6 6 0 0 1-6-6z" fill="#fff"/><path d="M27 25c-1-2 1-3 0-5M32 25c-1-2 1-3 0-5M37 25c-1-2 1-3 0-5" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/>',wave:'<path d="M22 37c3-8 7 4 10-4s7 4 10-4" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round"/>',heart:'<path d="M32 42s-10-6-10-12a5 5 0 0 1 10-2 5 5 0 0 1 10 2c0 6-10 12-10 12z" fill="#fff"/>',sun:'<circle cx="32" cy="33" r="5" fill="#fff"/><path d="M32 22v3M32 41v3M21 33h3M40 33h3M24.5 25.5l2 2M37.5 38.5l2 2M24.5 40.5l2-2M37.5 27.5l2-2" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>'};
+const num=t=>`<text x="32" y="${t.length>2?38:39.5}" text-anchor="middle" font-family="Outfit,sans-serif" font-weight="800" font-size="${t.length>2?13:t.length>1?16:19}" fill="#fff">${t}</text>`;
+const MEDS=[['prima','Primul pas','Prima masă notată','b',G.star],['plin','Masa completă','Toate cele 4 mese într-o zi','b',G.plate],['s3','Trei la rând','3 zile la rând notate','b',num('3')],['wk','Și în weekend','Sâmbătă și duminică notate','s',G.sun],['s7','O săptămână','7 zile la rând notate','s',num('7')],['apa','Hidratat','2 litri de apă într-o zi','s',G.drop],['own','Bucătar','Primul aliment adăugat de tine','b',G.pot],['div','Explorator','25 de alimente diferite','s',G.leaf],['back','Bine ai revenit','Ai notat din nou după o pauză','b',G.heart],['n100','Suta','100 de intrări în total','g',num('100')],['s30','O lună','30 de zile la rând notate','g',num('30')],['div60','Gurmand','60 de alimente diferite','g',G.wave]];
+const TIER={b:['#e7a467','#b8692c'],s:['#dfe4ec','#9aa4b4'],g:['#ffd866','#e0a01a']};
+function medalSvg(m){const [a,b]=TIER[m[3]];const id='mg'+m[0];return`<svg viewBox="0 0 64 76" aria-hidden="true" style="color:${b}"><path d="M20 2h10l6 22h-10z" fill="#e04a30"/><path d="M44 2H34l-6 22h10z" fill="#5f8a2e"/><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><circle cx="32" cy="33" r="21" fill="${b}"/><circle cx="32" cy="32" r="21" fill="url(#${id})"/><circle cx="32" cy="32" r="16" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="1.5"/>${m[4]}</svg>`}
+const mt=m=>t('med_'+m[0]).split('|');
+function medalCheck(){
+  const keys=Object.keys(S.days).filter(k=>S.days[k].length).sort();const all=keys.flatMap(k=>S.days[k]);
+  const dt=k=>{const [y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d,12)};
+  let best=0,run=0,gap=false,wk=false;for(let i=0;i<keys.length;i++){const diff=i?Math.round((dt(keys[i])-dt(keys[i-1]))/864e5):99;run=diff===1?run+1:1;best=Math.max(best,run);if(i&&diff>=4)gap=true;const d=dt(keys[i]);if(d.getDay()===0&&i&&diff===1&&dt(keys[i-1]).getDay()===6)wk=true}
+  const names=new Set(all.filter(e=>!e.qk&&e.n!=='Adăugare rapidă').map(e=>e.n));
+  const ok={prima:all.length>0,plin:keys.some(k=>new Set(S.days[k].map(e=>e.m)).size===4),s3:best>=3,wk,s7:best>=7,apa:keys.some(k=>S.days[k].filter(e=>e.n==='Apă').reduce((a,e)=>a+(e.g||0),0)>=2000),own:S.custom.length>0,div:names.size>=25,back:gap,n100:all.length>=100,s30:best>=30,div60:names.size>=60};
+  S.won=S.won||{};const fresh=[];for(const m of MEDS)if(ok[m[0]]&&!S.won[m[0]]){S.won[m[0]]=dkey(today());fresh.push(m)}
+  if(fresh.length){save();if(S.med!==false)toast(fresh[fresh.length-1])}
+}
+let toastT;function toast(m){const el=$('toast');el.innerHTML=`${medalSvg(m)}<div><small>${esc(t('newMed'))}</small><b>${esc(mt(m)[0])}</b></div>`;el.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>el.hidden=true,3800)}
+function renderMeds(){$('medcard').hidden=S.med===false;const w=S.won||{};$('medcount').textContent=t('medCount',{a:Object.keys(w).length,b:MEDS.length});
+  $('meds').innerHTML=MEDS.map(m=>`<div class="md ${w[m[0]]?'':'off'}">${medalSvg(m)}<b>${esc(mt(m)[0])}</b><small>${esc(mt(m)[1])}</small></div>`).join('')}
+function dayLabel(d){const diff=Math.round((today()-d)/864e5);if(diff===0)return t('today');if(diff===1)return t('yday');return d.toLocaleDateString(LOC,{weekday:'short',day:'numeric',month:'short'})}
+function sum(l){return l.reduce((a,e)=>({k:a.k+e.k,p:a.p+e.p,c:a.c+e.c,f:a.f+e.f}),{k:0,p:0,c:0,f:0})}
+function amtText(e){const b=e.ml?'ml':'g';if(e.u)return`${qf(e.q)} ${uName(e.u,e.q)} · ${r0(e.g)} ${b}`;if(e.g)return`${r0(e.g)} ${b}`;return t('onlyKcalLow')}
+
+function renderAzi(){
+  const list=S.days[dkey(cur)]||[];const tt=sum(list);
+  $('dlabel').textContent=dayLabel(cur);$('next').disabled=dkey(cur)===dkey(today());
+  $('total').textContent=fmt(tt.k);
+  const pc=S.target?Math.min(1,r0(tt.k)/S.target):0;$('arc').style.strokeDashoffset=251.3*(1-pc);
+  if(S.target){const left=S.target-r0(tt.k);$('sub').innerHTML=left>=0?t('ofLeft',{t:`<span class="num">${fmt(S.target)}</span>`,l:`<span class="num">${fmt(left)}</span>`}):t('over',{o:`<span class="num">${fmt(-left)}</span>`})}
+  else $('sub').textContent=dkey(cur)===dkey(today())?t('kcalToday'):t('kcalDay');
+  $('msg').innerHTML=S.msg===false?'':`<span>${esc(t('thought'))}</span>${esc(L==='ro'?'„'+MSGS[mi].replace(/„/g,'«').replace(/”/g,'»')+'”':'“'+MSGS_EN[mi]+'”')}`;
+  $('macros').hidden=!S.macros;
+  $('macros').innerHTML=[[t('prot'),tt.p],[t('carb'),tt.c],[t('fat'),tt.f]].map(([l,v])=>`<span>${l} <b class="num">${r0(v)} g</b></span>`).join('');
+  const needBk=Object.keys(S.days).length>=3&&Date.now()-(S.lastBackup||S.firstUse||Date.now())>30*864e5&&Date.now()>(S.bkSnooze||0);
+  $('meals').innerHTML=(needBk?`<div class="note-card"><b>${esc(t('bk_t'))}</b><p>${esc(t('bk_p'))}</p><div class="acts" style="margin:0"><button class="btn pri" data-bk="go">${esc(t('bk_go'))}</button><button class="btn" data-bk="later">${esc(t('bk_later'))}</button></div></div>`:'')+MEALS.map(([id,_l,bg,ic])=>{const lab=t('m_'+id);const items=list.map((e,i)=>({e,i})).filter(x=>x.e.m===id);const mk=sum(items.map(x=>x.e)).k;
+    return`<div class="meal"><div class="mh"><span class="mi" style="background:${bg}"><svg viewBox="0 0 48 48" aria-hidden="true">${ic}</svg></span><h2>${lab}</h2>${mk?`<span class="num">${fmt(mk)} kcal</span>`:''}<button class="plus" data-add="${id}" aria-label="${esc(t('addTo',{m:lab}))}">+</button></div>${items.length?items.map(({e,i})=>`<div class="row"><div class="nm">${esc(e.n)}<small>${esc(amtText(e))}${e.est?' · '+t('est'):''}${S.macros&&e.p+e.c+e.f>0?` · ${t('P')} ${r0(e.p)} · ${t('C')} ${r0(e.c)} · ${t('F')} ${r0(e.f)}`:''}</small></div><span class="num">${fmt(e.k)}</span><button class="x" data-del="${i}" aria-label="${esc(t('del',{n:e.n}))}">✕</button></div>`).join(''):`<div class="empty">${esc(t('emptyMeal'))}</div>`}</div>`}).join('');
+}
+
+let range=7;
+function renderIstoric(){
+  const rows=[];for(let i=range-1;i>=0;i--){const d=today();d.setDate(d.getDate()-i);rows.push({d,k:sum(S.days[dkey(d)]||[]).k})}
+  const fl=rows.filter(r=>r.k>0);$('avg').textContent=fmt(fl.length?fl.reduce((a,r)=>a+r.k,0)/fl.length:0);$('filled').textContent=`${fl.length}/${range}`;
+  renderMeds();
+  const mx=Math.max((S.target||0)*1.1,...rows.map(r=>r.k),1);
+  $('cols').innerHTML=rows.map((r,i)=>`<div class="c" title="${esc(dayLabel(r.d))}: ${fmt(r.k)} kcal"><i class="${r.k?'':'z'}" style="height:${r.k/mx*88}%"></i><span>${range===7?r.d.toLocaleDateString(LOC,{weekday:'narrow'}):(i%5===4||i===range-1?r.d.getDate():'')}</span></div>`).join('')+(S.target?`<div class="tline" style="bottom:${21+S.target/mx*0.88*180}px"><span>${esc(t('tgtLine',{t:fmt(S.target)}))}</span></div>`:'');
+}
+
+function renderPret(){
+  const g=8,vat=g-g/1.21,fee=g*0.015+0.25,host=0.30,net=g-vat-fee-host;
+  $('pricelist').innerHTML=[['pr_vat',vat],['pr_fee',fee],['pr_host',host],['pr_dev',net]].map(([k,v])=>{const [a,b]=t(k).split('|');return`<div class="li"><span>${esc(a)}<small>${esc(b)}</small></span><span class="num">${money(v)}</span></div>`}).join('')+`<div class="li tot"><span>${esc(t('pr_tot'))}</span><span class="num kc">${money(g)}</span></div>`;
+}
+function renderSet(){$('tgt').value=S.target||'';$('showm').checked=S.macros;$('showmsg').checked=S.msg!==false;$('showmed').checked=S.med!==false}
+
+const views=['azi','istoric','pret','setari'];
+function show(v){if(!views.includes(v))v='azi';views.forEach(x=>$('v-'+x).hidden=x!==v);$('hero').hidden=v!=='azi';
+  document.querySelectorAll('.tabs button').forEach(b=>{if(b.dataset.v===v)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+  ({azi:renderAzi,istoric:renderIstoric,pret:renderPret,setari:renderSet})[v]();window.scrollTo(0,0)}
+document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(location.hash.slice(1)===b.dataset.v)show(b.dataset.v);else location.hash=b.dataset.v});
+addEventListener('hashchange',()=>show(location.hash.slice(1)));
+document.querySelector('.seg').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(!b)return;range=+b.dataset.r;document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderIstoric()});
+
+const nm=()=>{nextMsg();renderAzi()};$('msg').onclick=nm;$('msg').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();nm()}};
+$('prev').onclick=()=>{cur.setDate(cur.getDate()-1);renderAzi()};
+$('next').onclick=()=>{if(dkey(cur)!==dkey(today())){cur.setDate(cur.getDate()+1);renderAzi()}};
+$('meals').addEventListener('click',e=>{const bk=e.target.closest('[data-bk]');if(bk){if(bk.dataset.bk==='go')backup();else{S.bkSnooze=Date.now()+7*864e5;save()}renderAzi();return}
+  const d=e.target.closest('[data-del]'),a=e.target.closest('[data-add]');
+  if(d){const k=dkey(cur);S.days[k].splice(+d.dataset.del,1);if(!S.days[k].length)delete S.days[k];save();renderAzi()}
+  if(a)openAdd(a.dataset.add)});
+
+/* sheet */
+let meal='md',tab='toate',q='';
+const closeSheet=()=>{$('sheet').hidden=true};
+$('close').onclick=closeSheet;$('sheet').addEventListener('click',e=>{if(e.target.id==='sheet')closeSheet()});
+addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
+function openAdd(m){meal=m;q='';tab=S.recent.length?'recente':'toate';{const mn=t('m_'+m);$('sh-t').textContent=t('addTo',{m:L==='de'?mn:mn.toLowerCase()})}$('sheet').hidden=false;listView()}
+function listView(){
+  $('sh-body').innerHTML=`<input class="srch" id="q" type="search" placeholder="${esc(t('srch'))}" value="${esc(q)}" autocomplete="off"><div class="chips">${['recente','fav','toate','rapid','nou'].map(k=>`<button data-t="${k}" aria-pressed="${tab===k}">${esc(t('c_'+k))}</button>`).join('')}</div><div id="fl"></div>`;
+  $('q').oninput=e=>{q=e.target.value;if(q&&tab!=='toate'){tab='toate';document.querySelectorAll('.chips button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t==='toate'))}fill()};
+  $('sh-body').querySelector('.chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;tab=b.dataset.t;q='';listView()};
+  fill();
+}
+function fill(){
+  const fl=$('fl');
+  if(tab==='rapid'){fl.innerHTML=`<div class="qa"><label for="qn">${esc(t('q_what'))}</label><input id="qn" placeholder="${esc(t('q_whatPh'))}"><label for="qk">${esc(t('q_kcal'))}</label><input id="qk" type="number" inputmode="numeric" min="0" placeholder="kcal"><button class="btn pri" id="qgo">${esc(t('add'))}</button></div>`;
+    $('qgo').onclick=()=>{const k=+$('qk').value;if(!(k>0)){$('qk').focus();return}add({n:$('qn').value.trim()||t('quick'),qk:1,k,p:0,c:0,f:0})};return}
+  if(tab==='nou'){fl.innerHTML=`<div class="qa"><label for="nn">${esc(t('n_name'))}</label><input id="nn" placeholder="${esc(t('n_namePh'))}"><div class="units" id="nliq" style="margin:2px 0"><button data-l="0" aria-pressed="true">${esc(t('n_solid'))}</button><button data-l="1" aria-pressed="false">${esc(t('n_liq'))}</button></div><label for="nk" id="nkl">${esc(t('n_vals',{b:'g'}))}</label><input id="nk" type="number" inputmode="decimal" placeholder="kcal"><div class="three"><input id="np" type="number" inputmode="decimal" placeholder="${esc(t('prot'))}"><input id="nc" type="number" inputmode="decimal" placeholder="${esc(t('carb'))}"><input id="nf" type="number" inputmode="decimal" placeholder="${esc(t('fat'))}"></div><label for="nu">${esc(t('n_portion'))}</label><div class="two"><input id="nu" placeholder="${esc(t('n_portionPh'))}"><input id="ng" type="number" inputmode="decimal" placeholder="${esc(t('grams'))}"></div><button class="btn pri" id="ngo">${esc(t('n_save'))}</button></div>`;
+    let liq=0;$('nliq').onclick=e=>{const b=e.target.closest('[data-l]');if(!b)return;liq=+b.dataset.l;$('nliq').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('nkl').textContent=t('n_vals',{b:liq?'ml':'g'});$('ng').placeholder=liq?'ml':t('grams')};
+    $('ngo').onclick=()=>{const n=$('nn').value.trim(),k=+$('nk').value;if(!n){$('nn').focus();return}if($('nk').value===''||!(k>=0)){$('nk').focus();return}
+      const un=$('nu').value.trim(),ug=+$('ng').value;const f={n,k,p:+$('np').value||0,c:+$('nc').value||0,f:+$('nf').value||0,cat:liq?'b':'o',own:1,liq,u:un&&ug>0?[[un,un,ug]]:[]};
+      S.custom=S.custom.filter(x=>x.n!==n);S.custom.unshift(f);save();amountView(f)};return}
+  let src=tab==='recente'?S.recent.map(find).filter(Boolean):tab==='fav'?S.fav.map(find).filter(Boolean):allFoods();
+  if(q){const n=norm(q);const sc=f=>{const t=norm(f.n);return t===n?0:t.startsWith(n)?1:t.split(/[\s/(),-]+/).some(w=>w.startsWith(n))?2:(f.tg&&norm(f.tg).split(' ').some(w=>w.startsWith(n)))?2.5:3};const STOP=new Set(['de','cu','si','la','in','mancare','mancaruri','tipuri','tip','toate','fel','feluri']);let ws=n.split(/\s+/).filter(Boolean);const ws2=ws.filter(w=>!STOP.has(w));if(ws2.length)ws=ws2;src=allFoods().filter(f=>{if(norm(f.n).includes(n))return true;const tw=(norm(f.n)+' '+norm(f.tg||'')).split(/[\s/(),-]+/);return ws.every(w=>tw.some(x=>x.startsWith(w)))}).sort((a,b)=>sc(a)-sc(b))}
+  fl.innerHTML=src.length?src.map(f=>{const u=(f.u||[])[0];return`<div class="fi"><button class="it" data-n="${esc(f.n)}">${av(f)}<span class="t">${esc(f.n)}<small>${u?esc(t('perServ',{u:uName(u,1),g:u[2],b:f.liq?'ml':'g',k:'§'})).replace('§',`<span class="num kc">${fmt(f.k*u[2]/100)}</span>`):esc(t('per100',{k:'§',b:f.liq?'ml':'g'})).replace('§',`<span class="num kc">${fmt(f.k)}</span>`)}${f.own?' · '+esc(t('yours')):''}</small></span></button><button class="star ${S.fav.includes(f.n)?'on':''}" data-s="${esc(f.n)}" aria-label="${esc(t('fav'))}" aria-pressed="${S.fav.includes(f.n)}">${S.fav.includes(f.n)?star:starO}</button></div>`}).join(''):(q?notFound():`<p class="muted" style="padding:10px 2px">${esc(tab==='fav'?t('noFav'):t('nothing'))}</p>`);
+  fl.onclick=e=>{const s=e.target.closest('[data-s]'),it=e.target.closest('[data-n]');
+    if(s){const n=s.dataset.s;S.fav=S.fav.includes(n)?S.fav.filter(x=>x!==n):[n,...S.fav];save();fill();return}
+    const go=e.target.closest('[data-go]');if(go){tab=go.dataset.go;const qq=q;q='';listView();if(tab==='nou'&&$('nn'))$('nn').value=qq;if(tab==='rapid'&&$('qn'))$('qn').value=qq;return}
+    if(it)amountView(find(it.dataset.n))};
+}
+function notFound(){return`<div class="nf"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="21" cy="21" r="12" fill="none" stroke="currentColor" stroke-width="4"/><path d="M30 30l9 9" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg><b>${esc(t('nfT',{q}))}</b><p>${esc(t('nfP'))}</p><div class="acts"><button class="btn pri" data-go="nou">${esc(t('nfAdd'))}</button><button class="btn" data-go="rapid">${esc(t('c_rapid'))}</button></div></div>`}
+const COFFEE=/^(Espresso|Cafea|Cappuccino|Flat white|Latte|Americano|Cortado|Ciocolată caldă|Matcha)/;
+const MILKFRAC={'Cappuccino':.65,'Flat white':.7,'Latte':.87,'Cortado':.5,'Cafea cu lapte':.4,'Espresso macchiato':.25,'Matcha latte':.9,'Matcha latte cu gheață':.75,'Ciocolată caldă':.85};
+const MILKS=[['cow',50,3.4,4.9,2,''],['whole',64,3.3,4.8,3.6,'integral'],['skim',34,3.4,4.9,0.1,'degresat'],['lf',47,3.4,4.9,1.5,'fără lactoză'],['oat',55,1,6.5,3,'de ovăz'],['soy',40,3.3,2,2,'de soia'],['alm',24,0.5,1,2,'de migdale'],['coco',30,0.2,2.7,2,'de cocos'],['pea',45,2.5,1.5,3,'de mazăre'],['rice',50,0.1,10,1,'de orez'],['cash',30,0.6,2,2.2,'de caju']];
+const SYR=[['none',null,0],['s1','Sirop de cafea (vanilie, caramel, alune)',1],['s2','Sirop de cafea (vanilie, caramel, alune)',2],['sz','Sirop de cafea fără zahăr',1]];
+function amountView(f0){let sy=0,mk=0;const fr=MILKFRAC[f0.n];
+  const fx=()=>{if(!mk||!fr)return f0;const a=MILKS[mk],c=MILKS[0],d=i=>Math.max(0,f0[['k','p','c','f'][i]]+fr*(a[i+1]-c[i+1]));return{...f0,n:f0.n+' (lapte '+a[5]+')',k:d(0),p:d(1),c:d(2),f:d(3)}};
+  let f=f0;
+  const B=f.liq?'ml':'g';const units=[...(f.u||[]),f.liq?['ml','ml',1]:['gram','grame',1]];let ui=0,qty=units.length>1?1:100;
+  const step=()=>units[ui][2]===1?10:(units[ui][2]>=100?0.5:1);
+  $('sh-body').innerHTML=`<div class="amt"><div style="display:flex;align-items:center;gap:12px">${av(f)}<div><h3>${esc(f.n)}</h3><div class="muted" style="font-size:14px"><span class="num kc">${fmt(f.k)}</span> ${esc(t('kcalPer100',{b:B}))}</div></div></div>
+  <div class="units" id="units"></div>
+  <div class="step"><button id="minus" aria-label="${esc(t('less'))}">−</button><div class="q"><input id="qty" type="number" inputmode="decimal" min="0" aria-label="${esc(t('qty'))}"><small id="ulab"></small></div><button id="plus" aria-label="${esc(t('more'))}">+</button></div>
+  ${fr?`<div class="syr"><span>${esc(t('milk'))} · ${esc(t('est'))}</span><div class="units" id="milk" style="margin:6px 0 10px"></div></div>`:''}
+  ${COFFEE.test(f.n)?`<div class="syr"><span>${esc(t('syrup'))}</span><div class="units" id="syr" style="margin:6px 0 0"></div></div>`:''}
+  <div class="res"><span><b class="num kc" id="kc">0</b> kcal<div class="muted" style="font-size:14px" id="mc"></div></span><span class="muted" id="gr" style="font-size:14px"></span></div>
+  <div style="display:flex;gap:8px"><button class="btn" id="back">${esc(t('back'))}</button><button class="btn pri" id="go" style="flex:1">${esc(t('add'))}</button></div></div>`;
+  const drawUnits=()=>{$('units').innerHTML=units.map((u,i)=>`<button data-u="${i}" aria-pressed="${i===ui}">${i===units.length-1?esc(f.liq?t('Ml'):t('Grams')):esc((n=>n[0].toUpperCase()+n.slice(1))(uName(u,1)))+` <span class="muted" style="font-weight:400">${u[2]} ${B}</span>`}</button>`).join('')};
+  const syrE=()=>{const o=SYR[sy];if(!o[1])return null;const sf=find(o[1]);const ml=15*o[2];return{n:sf.n,g:ml,ml:1,q:o[2],u:['shot','shoturi'],k:sf.k*ml/100,p:0,c:sf.c*ml/100,f:0}};
+  const drawSyr=()=>{if(!$('syr'))return;$('syr').innerHTML=SYR.map((o,i)=>`<button data-sy="${i}" aria-pressed="${i===sy}">${esc(i===0?t('none'):`${o[2]} ${uName(['shot','shoturi'],o[2])}`+(o[0]==='sz'?' · '+t('sf'):''))}</button>`).join('')};
+  const drawMilk=()=>{if(!$('milk'))return;$('milk').innerHTML=MILKS.map((a,i)=>`<button data-mk="${i}" aria-pressed="${i===mk}">${esc(t('mk_'+a[0]))}</button>`).join('')};
+  const upd=(fromInput)=>{f=fx();if(!fromInput)$('qty').value=String(Math.round(qty*100)/100);const u=units[ui],g=qty*u[2],m=g/100;
+    $('ulab').textContent=u[2]===1?(f.liq?'ml':t('grams')):uName(u,qty);{const se=syrE();$('kc').textContent=fmt(f.k*m+(se?se.k:0))}$('gr').textContent=u[2]===1?'':`= ${r0(g)} ${B}`;
+    $('mc').textContent=S.macros?`${t('P')} ${r0(f.p*m)} g · ${t('C')} ${r0(f.c*m)} g · ${t('F')} ${r0(f.f*m)} g`:''};
+  drawUnits();drawSyr();drawMilk();upd();
+  if($('milk'))$('milk').onclick=e=>{const b=e.target.closest('[data-mk]');if(!b)return;mk=+b.dataset.mk;drawMilk();upd()};
+  if($('syr'))$('syr').onclick=e=>{const b=e.target.closest('[data-sy]');if(!b)return;sy=+b.dataset.sy;drawSyr();upd()};
+  $('units').onclick=e=>{const b=e.target.closest('[data-u]');if(!b)return;const prevG=units[ui][2];ui=+b.dataset.u;qty=units[ui][2]===1?r0(qty*prevG):1;drawUnits();upd()};
+  $('minus').onclick=()=>{qty=Math.max(0,Math.round((qty-step())*100)/100);upd()};
+  $('plus').onclick=()=>{qty=Math.round((qty+step())*100)/100;upd()};
+  $('qty').oninput=e=>{qty=Math.max(0,+e.target.value||0);upd(true)};
+  $('back').onclick=listView;
+  $('go').onclick=()=>{if(!(qty>0)){$('qty').focus();return}const u=units[ui],g=qty*u[2],m=g/100;
+    f=fx();S.recent=[f0.n,...S.recent.filter(x=>x!==f0.n)].slice(0,15);
+    const se=syrE();add({n:f.n,g,ml:f.liq?1:undefined,q:u[2]===1?undefined:qty,u:u[2]===1?undefined:[u[0],u[1]],k:f.k*m,p:f.p*m,c:f.c*m,f:f.f*m},se)};
+}
+function add(...es){const k=dkey(cur);S.days[k]=S.days[k]||[];es.filter(Boolean).forEach(e=>{e.m=meal;S.days[k].push(e)});save();closeSheet();renderAzi();medalCheck()}
+
+const WISH=['w0','w1','w2','w3','w4','w5','w6','w7','w8'];const wl=w=>/^w\d$/.test(w)?t(w):w;
+let fbt='idee',fbw=new Set(),fbBusy=false;
+function buildWish(){$('fbwish').innerHTML=WISH.map((w,i)=>`<button data-w="${i}" aria-pressed="${fbw.has(w)}">${esc(t(w))}</button>`).join('')}
+buildWish();
+$('fbwish').onclick=e=>{const b=e.target.closest('[data-w]');if(!b)return;const w=WISH[+b.dataset.w];fbw.has(w)?fbw.delete(w):fbw.add(w);b.setAttribute('aria-pressed',fbw.has(w))};
+$('fbtype').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;fbt=b.dataset.k;$('fbtype').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))};
+const withTimeout=(p,ms)=>Promise.race([p,new Promise(r=>setTimeout(()=>r(null),ms))]);
+$('fbsend').onclick=async()=>{
+  const txt=$('fbtxt').value.trim();if(!txt&&!fbw.size){$('fbmsg').textContent=t('fb_empty');$('fbtxt').focus();return}
+  if(fbBusy)return;fbBusy=true;$('fbsend').disabled=true;$('fbmsg').textContent=t('fb_sending');
+  try{
+    const ctl=new AbortController();const tm=setTimeout(()=>ctl.abort(),12000);
+    const r=await fetch('/api/feedback',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({tip:fbt,text:txt.slice(0,2000),dorinte:[...fbw],lang:L,site:$('fbsite').value}),signal:ctl.signal});
+    clearTimeout(tm);if(!r.ok)throw new Error('http '+r.status);
+    $('fbtxt').value='';fbw.clear();buildWish();$('fbmsg').textContent=t('fb_thanks');
+  }catch(err){$('fbmsg').textContent=t('fb_fail')}
+  fbBusy=false;$('fbsend').disabled=false;
+};
+$('tgt').oninput=e=>{const v=parseInt(e.target.value,10);S.target=v>0?v:null;save()};
+$('showm').onchange=e=>{S.macros=e.target.checked;save()};
+$('showmsg').onchange=e=>{S.msg=e.target.checked;save()};
+$('showmed').onchange=e=>{S.med=e.target.checked;save()};
+function backup(){const data=JSON.stringify({app:'clearkalo',v:1,exported:new Date().toISOString(),data:S});const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'application/json'}));a.download='clear-kalo-backup-'+dkey(today())+'.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);S.lastBackup=Date.now();save()}
+$('exp').onclick=()=>{try{backup();$('expmsg').textContent=t('s_copied')}catch(err){$('expmsg').textContent=t('fb_fail')}};
+let pendingImport=null;
+$('impf').onchange=async e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;
+  try{const j=JSON.parse(await f.text());const d=j&&j.app==='clearkalo'?j.data:null;if(!d||typeof d!=='object'||typeof d.days!=='object'||Array.isArray(d.days))throw 0;
+    pendingImport=d;if(Object.keys(S.days).length){$('impask').hidden=false}else doImport()}catch(err){$('expmsg').textContent=t('s_impBad')}};
+function doImport(){const d=pendingImport;pendingImport=null;$('impask').hidden=true;
+  S={target:null,macros:true,days:{},custom:[],fav:[],recent:[],won:{},...d,lang:S.lang};
+  for(const k of ['custom','fav','recent'])if(!Array.isArray(S[k]))S[k]=[];
+  save();$('expmsg').textContent=t('s_impOk');renderSet()}
+$('impyes').onclick=doImport;$('impno').onclick=()=>{pendingImport=null;$('impask').hidden=true};
+$('wipe').onclick=()=>{$('wipeask').hidden=false};$('wipeno').onclick=()=>{$('wipeask').hidden=true};
+$('wipeyes').onclick=()=>{S={target:null,macros:true,days:{},custom:[],fav:[],recent:[],won:{},lang:S.lang};save();$('wipeask').hidden=true;$('expmsg').textContent=t('s_wiped');renderSet()};
+
+function drawLangs(){$('langs').innerHTML=LANGS.map(([k,n])=>`<button data-lg="${k}" aria-pressed="${k===L}" lang="${k}">${n}</button>`).join('')}
+$('langs').onclick=e=>{const b=e.target.closest('[data-lg]');if(!b)return;L=b.dataset.lg;S.lang=L;save();LOC=LOCS[L];PR=new Intl.PluralRules(LOC);applyStatic();drawLangs();buildWish();show(location.hash.slice(1)||'azi')};
+if(!S.firstUse){S.firstUse=Date.now();save()}
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+if(ios&&!standalone&&!S.instSeen)$('inst').hidden=false;
+$('instok').onclick=()=>{S.instSeen=1;save();$('inst').hidden=true};
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
+applyStatic();drawLangs();
+medalCheck();
+show(location.hash.slice(1)||'azi');
+}
+</script>
+</body>
+</html>

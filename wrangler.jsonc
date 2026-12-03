@@ -1,0 +1,16 @@
+{
+  // Clear Kalo – configurarea pentru Cloudflare Workers
+  "name": "clear-kalo",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS"
+  },
+
+  // PASUL 5 din ghid (feedbackul): șterge cele două bare oblice de la începutul
+  // rândului de mai jos și pune ID-ul spațiului KV în locul textului LIPESTE_AICI_ID_UL_KV.
+  // "kv_namespaces": [{ "binding": "FEEDBACK", "id": "LIPESTE_AICI_ID_UL_KV" }],
+
+  "observability": { "enabled": false }
+}

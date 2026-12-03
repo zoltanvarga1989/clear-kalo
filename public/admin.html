@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Clear Kalo – feedback</title>
+<style>
+@font-face{font-family:Outfit;font-weight:400;font-display:swap;src:url(/fonts/outfit-latin-ext-400-normal.woff2) format('woff2')}
+@font-face{font-family:Outfit;font-weight:800;font-display:swap;src:url(/fonts/outfit-latin-ext-800-normal.woff2) format('woff2')}
+:root{color-scheme:dark;--bg:#151517;--card:#202023;--ink:#f3f1ec;--mute:#9e9a93;--line:#2f2e2c;--yolk:#ffc83d;--red:#e5482d}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Outfit,system-ui,sans-serif}
+.wrap{max-width:720px;margin:0 auto;padding:28px 16px 60px}
+h1{font-size:30px;margin:0 0 4px}h1 b{color:var(--yolk)}
+.card{background:var(--card);border-radius:18px;padding:18px;margin:16px 0;border:1px solid rgb(255 255 255/.05)}
+input{width:100%;min-height:48px;font:inherit;font-size:16px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:inherit}
+button{min-height:48px;padding:0 20px;border-radius:12px;border:0;background:var(--red);color:#fff;font:inherit;font-weight:800;margin-top:10px;cursor:pointer}
+.muted{color:var(--mute)}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) 3em;gap:10px;padding:4px 0;font-size:15px}
+.bar i{display:block;height:7px;border-radius:4px;background:var(--yolk);margin-top:4px}
+.bar b{text-align:right;color:var(--yolk)}
+.it{padding:12px 0;border-bottom:1px solid var(--line)}.it small{display:block;color:var(--mute);font-size:13px}
+.err{color:var(--red)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Clear <b>Kalo</b> · feedback</h1>
+  <p class="muted">Pagină doar pentru tine. Parola este valoarea ADMIN_TOKEN pe care ai setat-o în Cloudflare. Nu se salvează nicăieri.</p>
+  <form class="card" id="f">
+    <label for="tok">Parola de administrare</label>
+    <input id="tok" type="password" autocomplete="current-password" required>
+    <button>Vezi feedbackul</button>
+    <p id="msg" class="err" role="status"></p>
+  </form>
+  <div id="out" hidden>
+    <div class="card"><h2 style="margin:0 0 8px">Ce își doresc oamenii</h2><div id="wish"></div></div>
+    <div class="card"><h2 style="margin:0 0 4px">Mesaje <span id="cnt" class="muted"></span></h2><div id="list"></div></div>
+  </div>
+</div>
+<script>
+{
+const W={w0:'Scanare cod de bare',w1:'Căutare online de alimente',w2:'Salvez o masă obișnuită ca favorită',w3:'Rețete proprii din mai multe alimente',w4:'Contor separat de apă',w5:'Reamintire să notez',w6:'Sincronizare între telefoane',w7:'Export în Excel / PDF',w8:'Aplicație pentru ceas'};
+const TIP={idee:'Idee',problema:'Ceva nu merge',altceva:'Altceva'};
+const $=id=>document.getElementById(id);
+const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e};
+$('f').addEventListener('submit',async e=>{
+  e.preventDefault();$('msg').textContent='Se încarcă…';
+  try{
+    const r=await fetch('/api/feedback',{headers:{Authorization:'Bearer '+$('tok').value}});
+    if(r.status===401){$('msg').textContent='Parolă greșită.';return}
+    if(!r.ok){$('msg').textContent='Serviciul nu e configurat încă (vezi ghidul, pasul cu KV și ADMIN_TOKEN).';return}
+    const {items}=await r.json();$('msg').textContent='';$('out').hidden=false;
+    const cnt={};items.forEach(it=>(it.dorinte||[]).forEach(w=>cnt[w]=(cnt[w]||0)+1));
+    const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1]);const mx=top.length?top[0][1]:1;
+    $('wish').replaceChildren(...(top.length?top.map(([w,n])=>{const row=el('div',null,'bar');const sp=el('span',W[w]||w);const i=el('i');i.style.width=(n/mx*100)+'%';sp.appendChild(i);row.append(sp,el('b',String(n)));return row}):[el('p','Încă nimic.','muted')]));
+    const msgs=items.filter(it=>it.text);$('cnt').textContent='('+msgs.length+')';
+    $('list').replaceChildren(...(msgs.length?msgs.map(it=>{const d=el('div',null,'it');d.append(el('small',(TIP[it.tip]||'')+' · '+new Date(it.la).toLocaleString('ro-RO')+' · '+(it.lang||'').toUpperCase()),el('div',it.text));return d}):[el('p','Încă niciun mesaj scris.','muted')]));
+  }catch(err){$('msg').textContent='Nu am putut încărca. Verifică internetul.'}
+});
+}
+</script>
+</body>
+</html>
