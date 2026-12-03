@@ -10,7 +10,7 @@
 
   // PASUL 5 din ghid (feedbackul): șterge cele două bare oblice de la începutul
   // rândului de mai jos și pune ID-ul spațiului KV în locul textului LIPESTE_AICI_ID_UL_KV.
-  // "kv_namespaces": [{ "binding": "FEEDBACK", "id": "9172af32924a49f2ab90bced721f2236" }],
+  "kv_namespaces": [{ "binding": "FEEDBACK", "id": "9172af32924a49f2ab90bced721f2236" }],
 
   "observability": { "enabled": false }
 }

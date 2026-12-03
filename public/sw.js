@@ -1,6 +1,6 @@
 /* Clear Kalo – service worker: aplicația merge și fără internet.
    La fiecare actualizare a aplicației, mărește VERSION ca telefoanele să ia fișierele noi. */
-const VERSION = 'ck-v1';
+const VERSION = 'ck-v2';
 const CORE = [
   '/', '/index.html', '/privacy.html', '/terms.html', '/manifest.webmanifest',
   '/icons/icon-192.png', '/icons/icon-512.png', '/icons/apple-touch-icon.png', '/icons/favicon-48.png',
