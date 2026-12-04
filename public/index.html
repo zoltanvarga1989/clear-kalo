@@ -5,10 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Clear Kalo</title>
 <meta name="description" content="Clear Kalo – numeri caloriile simplu, fără chestionare și fără reclame. Datele tale stau doar pe telefonul tău.">
-<meta name="theme-color" content="#070708">
+<meta name="theme-color" content="#eef6e8" id="themecolor">
+<script>try{var ck=(JSON.parse(localStorage.getItem('contor.v1')||'{}').theme)||'light';if(ck==='auto')ck=matchMedia('(prefers-color-scheme: dark)').matches?'carbon':'light';document.documentElement.dataset.ck=ck}catch(e){document.documentElement.dataset.ck='light'}</script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Clear Kalo">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" type="image/png" href="/icons/favicon-48.png">
@@ -27,9 +28,10 @@
    PICTURE: the big yellow ring with today's total on a carbon weave; meal cards below.
    COLOUR and TYPE: carbon black, calorie yellow, tomato red for actions; Outfit throughout.
    LAYOUT: one column app up to 560px, carbon hero, rounded dark cards, bottom tab bar, bottom sheets. */
-:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark;--bg:#0e0e0f;--card:#202023;--card2:#29292d;--ink:#f3f1ec;--mute:#9e9a93;--line:#2f2e2c;--red:#e5482d;--red2:#c23a22;--olive:#9ccc63;--yolk:#ffc83d;--soft:#3a1f18}
+:root,html[data-ck=carbon]{color-scheme:dark;--bg:#0e0e0f;--card:#202023;--card2:#29292d;--ink:#f3f1ec;--mute:#9e9a93;--line:#2f2e2c;--red:#e5482d;--red2:#c23a22;--olive:#9ccc63;--yolk:#ffc83d;--soft:#3a1f18;--page:#151517;--acc:var(--yolk);--on-acc:#1a1400;--kc:var(--yolk);--kc-glow:0 0 24px rgb(255 200 61/.35);--ring:#ffc83d;--ring2:#ffb000;--ring-track:rgb(255 255 255/.09);--ring-bg:rgb(255 255 255/.04);--ring-glow:drop-shadow(0 0 3px rgb(255 200 61/.6));--hero-ink:#fff;--hero-solid:#070708;--chip:rgb(255 255 255/.05);--chip-bd:rgb(255 255 255/.07);--card-bd:rgb(255 255 255/.05);--tabs:rgb(22 22 24/.92);--bar-track:rgb(255 255 255/.08);--water:#7fd6ff;--water-ink:#bfe9ff;--water-bd:rgb(127 214 255/.35);--glass:rgb(255 255 255/.55);--star:#ffc83d;--col1:#ffc83d;--col2:#e9a514;--pc:#4cc36f;--cc:#f5a524;--fc:#ef6b6b}
+html[data-ck=light]{color-scheme:light;--bg:#f2f6ee;--page:#f4f8f1;--card:#ffffff;--card2:#f3f7ef;--ink:#16231a;--mute:#6f7d72;--line:#e3eadf;--red:#2e9d4f;--red2:#23813f;--olive:#2e9d4f;--yolk:#1f8a43;--soft:#e4f3e7;--acc:#2e9d4f;--on-acc:#fff;--kc:#16231a;--kc-glow:none;--ring:#3bb36a;--ring2:#178a46;--ring-track:#dcebd8;--ring-bg:rgb(255 255 255/.6);--ring-glow:none;--hero-ink:#16231a;--hero-solid:#e7f2e0;--chip:rgb(255 255 255/.75);--chip-bd:#dfe9da;--card-bd:#e6ede2;--tabs:rgb(255 255 255/.94);--bar-track:#e9efe6;--water:#1e9be0;--water-ink:#137cc0;--water-bd:#bfe3f7;--glass:#9fb3c2;--star:#f5a524;--col1:#45bd72;--col2:#1f8a43;--pc:#2e9d4f;--cc:#f5a524;--fc:#e85d5d}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:#151517;color:var(--ink);font:16px/1.5 Outfit,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.5 Outfit,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
 .num{font-variant-numeric:tabular-nums;white-space:nowrap}
 button,input{font:inherit;color:inherit}button{cursor:pointer}
 :focus-visible{outline:3px solid var(--yolk);outline-offset:2px}
@@ -43,59 +45,64 @@ h1,h2{line-height:1.08;margin:0;text-wrap:balance}
 </head>
 <body>
 <style>
-.hero{color:#fff;padding:calc(14px + env(safe-area-inset-top)) 16px 72px;position:relative;overflow:hidden;border-radius:0 0 34px 34px;box-shadow:0 14px 34px -10px rgb(0 0 0/.85),inset 0 -1px 0 rgb(255 255 255/.06);background-color:#070708;background-image:linear-gradient(27deg,#0a0a0b 5px,transparent 5px),linear-gradient(207deg,#0a0a0b 5px,transparent 5px),linear-gradient(27deg,#111113 5px,transparent 5px),linear-gradient(207deg,#111113 5px,transparent 5px),linear-gradient(90deg,#0c0c0d 10px,transparent 10px),linear-gradient(#0e0e0f 25%,#0b0b0c 25%,#0b0b0c 50%,transparent 50%,transparent 75%,#121214 75%,#121214);background-size:20px 20px}
+.hero{color:var(--hero-ink);padding:calc(14px + env(safe-area-inset-top)) 16px 72px;position:relative;overflow:hidden;border-radius:0 0 34px 34px;box-shadow:0 14px 34px -10px rgb(0 0 0/.85),inset 0 -1px 0 rgb(255 255 255/.06);background-color:#070708;background-image:linear-gradient(27deg,#0a0a0b 5px,transparent 5px),linear-gradient(207deg,#0a0a0b 5px,transparent 5px),linear-gradient(27deg,#111113 5px,transparent 5px),linear-gradient(207deg,#111113 5px,transparent 5px),linear-gradient(90deg,#0c0c0d 10px,transparent 10px),linear-gradient(#0e0e0f 25%,#0b0b0c 25%,#0b0b0c 50%,transparent 50%,transparent 75%,#121214 75%,#121214);background-size:20px 20px}
+html[data-ck=light] .hero{background:linear-gradient(180deg,#e3f1da 0%,#eef6e8 55%,#f4f8f1 100%);box-shadow:0 12px 30px -18px rgb(46 120 60/.35),inset 0 -1px 0 #dbe8d4}
 .hero::before{content:"";position:absolute;left:50%;top:40px;width:340px;height:340px;transform:translateX(-50%);background:radial-gradient(circle,rgb(255 200 61/.16),transparent 65%);pointer-events:none}
+html[data-ck=light] .hero::before{background:radial-gradient(circle,rgb(255 255 255/.9),transparent 62%)}
 .hin{max-width:528px;margin:0 auto;position:relative}
 .top{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .logo{font-weight:600;font-size:21px;letter-spacing:-.01em;display:flex;align-items:center;gap:8px}.logo svg{width:28px;height:28px}.logo b{font-weight:800;color:var(--yolk)}
-.datenav{display:flex;align-items:center;gap:4px;background:rgb(255 255 255/.07);border-radius:14px;padding:3px}
-.datenav button{width:42px;height:42px;border-radius:11px;border:0;background:none;color:#fff;font-size:20px}
+.datenav{display:flex;align-items:center;gap:4px;background:var(--chip);border:1px solid var(--chip-bd);border-radius:14px;padding:3px}
+.datenav button{width:42px;height:42px;border-radius:11px;border:0;background:none;color:inherit;font-size:20px}
 .datenav button:disabled{opacity:.35}
 .datenav span{font-weight:600;min-width:6.5em;text-align:center;font-size:15px}
 .plate{display:grid;place-items:center;margin:18px auto 0;width:min(240px,64vw);aspect-ratio:1;position:relative}
-.plate svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.plate>svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
 .plate .arc{transition:stroke-dashoffset .6s cubic-bezier(.3,1.3,.5,1)}
 .pc{text-align:center;position:relative}
-.pc .big{font-size:clamp(46px,14vw,60px);font-weight:800;line-height:1;letter-spacing:-.03em;color:var(--yolk);text-shadow:0 0 24px rgb(255 200 61/.35)}
+.pc .big{font-size:clamp(46px,14vw,60px);font-weight:800;line-height:1;letter-spacing:-.03em;color:var(--kc);text-shadow:var(--kc-glow)}
+.pc .flame{display:block;width:26px;height:26px;margin:0 auto 4px;color:var(--ring2)}
 .pc small{display:block;font-size:15px;color:var(--mute);margin-top:4px}
 .pc small .num{color:var(--ink)}
-.kc{color:var(--yolk)}
-.chipsum{display:flex;justify-content:center;gap:8px;margin-top:16px;flex-wrap:wrap}
-.chipsum span{background:rgb(255 255 255/.07);border:1px solid rgb(255 255 255/.06);border-radius:20px;padding:5px 12px;font-size:14px;font-weight:500}
-.chipsum b{font-weight:800}
-.daymsg{margin:16px auto 0;max-width:30em;text-align:center;font-size:15px;line-height:1.4;padding:10px 14px;background:rgb(255 255 255/.05);border:1px solid rgb(255 255 255/.07);border-radius:14px}
+.kc{color:var(--kc)}
+.mac{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px auto 0;max-width:420px}
+.mac[hidden]{display:none}
+.mac .l{font-size:14px;color:var(--mute);display:flex;align-items:center;gap:6px}.mac .l i{width:8px;height:8px;border-radius:50%;display:inline-block}
+.mac b{display:block;font-size:22px;font-weight:800;line-height:1.2;color:var(--hero-ink)}.mac b small{font-size:13px;font-weight:500;color:var(--mute)}
+.mac .bar{height:6px;border-radius:3px;background:var(--bar-track);margin-top:6px;overflow:hidden}.mac .bar span{display:block;height:100%;border-radius:3px;transition:width .5s}
+.daymsg{margin:16px auto 0;max-width:30em;text-align:center;font-size:15px;line-height:1.4;padding:10px 14px;background:var(--chip);border:1px solid var(--chip-bd);border-radius:14px}
 .daymsg:empty{display:none}
 .daymsg{cursor:pointer;transition:transform .15s}.daymsg:active{transform:scale(.98)}
 .daymsg span{display:block;font-size:12px;opacity:.75;margin-bottom:2px}
 </style>
 <header class="hero" id="hero">
   <div class="hin">
-    <div class="top"><div class="logo"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12" fill="none" stroke="rgb(255 255 255/.15)" stroke-width="4"/><path d="M16 4a12 12 0 1 1-11.3 8" fill="none" stroke="#ffc83d" stroke-width="4" stroke-linecap="round"/></svg><span>Clear <b>Kalo</b></span></div>
+    <div class="top"><div class="logo"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12" fill="none" style="stroke:var(--ring-track)" stroke-width="4"/><path d="M16 4a12 12 0 1 1-11.3 8" fill="none" style="stroke:var(--ring2)" stroke-width="4" stroke-linecap="round"/></svg><span>Clear <b>Kalo</b></span></div>
       <div class="datenav"><button id="prev" data-ia="prevDay" aria-label="Ziua anterioară">‹</button><span id="dlabel">Azi</span><button id="next" data-ia="nextDay" aria-label="Ziua următoare">›</button></div>
     </div>
     <div class="plate">
-      <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="rgb(255 255 255/.04)"/><circle cx="50" cy="50" r="40" fill="none" stroke="rgb(255 255 255/.09)" stroke-width="7"/><circle id="arc" class="arc" cx="50" cy="50" r="40" fill="none" stroke="#ffc83d" stroke-width="7" stroke-linecap="round" style="filter:drop-shadow(0 0 3px rgb(255 200 61/.6))" stroke-dasharray="251.3" stroke-dashoffset="251.3"/><circle cx="50" cy="50" r="33" fill="rgb(255 255 255/.03)"/></svg>
-      <div class="pc"><div class="big num" id="total">0</div><small id="sub">kcal azi</small></div>
+      <svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="rgrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--ring)"/><stop offset="1" style="stop-color:var(--ring2)"/></linearGradient></defs><circle cx="50" cy="50" r="46" style="fill:var(--ring-bg)"/><circle cx="50" cy="50" r="40" fill="none" style="stroke:var(--ring-track)" stroke-width="7"/><circle id="arc" class="arc" cx="50" cy="50" r="40" fill="none" stroke="url(#rgrad)" stroke-width="7" stroke-linecap="round" style="filter:var(--ring-glow)" stroke-dasharray="251.3" stroke-dashoffset="251.3"/></svg>
+      <div class="pc"><svg class="flame" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2c1 3.5 5.5 5.6 5.5 11a5.5 5.5 0 0 1-11 0c0-2.6 1.3-4.3 2.6-5.6.3 1.6 1 2.7 2.1 3.3C11 8.3 10.8 5 12 2z"/><path fill="var(--card)" d="M12 21a2.6 2.6 0 0 1-2.6-2.6c0-1.8 1.6-2.6 2.6-4.4 1 1.8 2.6 2.6 2.6 4.4A2.6 2.6 0 0 1 12 21z"/></svg><div class="big num" id="total">0</div><small id="sub">kcal azi</small></div>
     </div>
-    <div class="chipsum" id="macros"></div>
+    <div class="mac" id="macros"></div>
     <p class="daymsg" id="msg" role="button" tabindex="0" aria-live="polite"></p>
   </div>
 </header>
 
 <style>
 .meals{margin-top:-44px;position:relative;display:grid;gap:14px}
-.meal{background:var(--card);border:1px solid rgb(255 255 255/.05);border-radius:20px;padding:14px 14px 10px;box-shadow:0 1px 2px rgb(0 0 0/.05),0 8px 24px -12px rgb(0 0 0/.18)}
+.meal{background:var(--card);border:1px solid var(--card-bd);border-radius:20px;padding:14px 14px 10px;box-shadow:0 1px 2px rgb(0 0 0/.05),0 8px 24px -12px rgb(0 0 0/.18)}
 .mh{display:flex;align-items:center;gap:12px;margin-bottom:4px}
 .mi{width:52px;height:52px;border-radius:16px;flex:none;overflow:hidden;box-shadow:inset 0 -3px 0 rgb(0 0 0/.08)}
 .mi svg{width:100%;height:100%;display:block}
 .mh h2{font-size:18px;font-weight:600;flex:1}
-.mh .num{font-weight:600;color:var(--yolk)}
+.mh .num{font-weight:600;color:var(--kc)}
 .plus{width:44px;height:44px;border-radius:50%;border:0;background:var(--red);color:#fff;font-size:26px;line-height:1;display:grid;place-items:center;box-shadow:0 4px 10px -4px var(--red)}
 .row{display:flex;align-items:center;gap:10px;padding:10px 0 10px 2px;border-top:1px solid var(--line)}
 .row:first-of-type{border-top:0}
 .row .nm{flex:1;font-weight:500}
 .row small{display:block;color:var(--mute);font-size:13px;font-weight:400}
-.row .num{font-weight:600;color:var(--yolk)}
+.row .num{font-weight:600;color:var(--kc)}
 .x{width:40px;height:40px;border:0;background:none;color:var(--mute);font-size:18px;border-radius:10px}
 .empty{color:var(--mute);font-size:14px;padding:4px 2px 8px}
 </style>
@@ -106,16 +113,16 @@ h1,h2{line-height:1.08;margin:0;text-wrap:balance}
 
 <style>
 .page{padding-top:calc(22px + env(safe-area-inset-top));position:relative}
-.page::before{content:"";position:absolute;left:50%;top:0;width:100vw;height:92px;transform:translateX(-50%);z-index:-1;border-radius:0 0 28px 28px;background:#070708;box-shadow:0 12px 28px -12px rgb(0 0 0/.8)}
+.page::before{content:"";position:absolute;left:50%;top:0;width:100vw;height:92px;transform:translateX(-50%);z-index:-1;border-radius:0 0 28px 28px;background:var(--hero-solid);box-shadow:0 12px 28px -12px rgb(0 0 0/.8)}
 main{position:relative;z-index:0}
 .page h1{font-size:clamp(28px,8vw,36px);font-weight:800;margin-bottom:6px}
-.card{background:var(--card);border:1px solid rgb(255 255 255/.05);border-radius:20px;padding:18px;margin-bottom:14px;box-shadow:0 1px 2px rgb(0 0 0/.05),0 8px 24px -14px rgb(0 0 0/.15)}
+.card{background:var(--card);border:1px solid var(--card-bd);border-radius:20px;padding:18px;margin-bottom:14px;box-shadow:0 1px 2px rgb(0 0 0/.05),0 8px 24px -14px rgb(0 0 0/.15)}
 .seg{display:flex;gap:6px;margin:12px 0 14px;background:var(--line);padding:4px;border-radius:14px}
 .seg button{flex:1;min-height:42px;border-radius:11px;border:0;background:none;font-weight:600}
 .seg button[aria-pressed=true]{background:var(--card2);color:var(--yolk);box-shadow:0 1px 3px rgb(0 0 0/.12)}
 .cols{display:flex;align-items:flex-end;gap:4px;height:180px;margin-top:14px;position:relative}
 .cols .c{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;gap:4px}
-.cols .c i{display:block;width:100%;max-width:34px;border-radius:8px 8px 3px 3px;background:linear-gradient(var(--yolk),#e9a514);min-height:3px}
+.cols .c i{display:block;width:100%;max-width:34px;border-radius:8px 8px 3px 3px;background:linear-gradient(var(--col1),var(--col2));min-height:3px}
 .cols .c i.z{background:var(--line)}
 .cols .c span{font-size:12px;color:var(--mute)}
 .tline{position:absolute;left:0;right:0;border-top:2px dashed var(--olive);pointer-events:none}
@@ -149,6 +156,7 @@ main{position:relative;z-index:0}
 .lead{font-size:17px;margin:4px 0 18px}
 .tl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-radius:16px;overflow:hidden;margin:0 0 16px;font-weight:600}
 .tl div{padding:16px 14px;color:#fff}.tl .f{background:var(--olive)}.tl .p{background:var(--red)}
+html[data-ck=light] .tl .p{background:#f5a524}
 .rcpt{background:var(--card);padding:20px 18px 24px;position:relative;margin-bottom:24px;border-radius:16px 16px 0 0}
 .rcpt::after{content:"";position:absolute;left:0;right:0;bottom:-10px;height:10px;background:linear-gradient(-45deg,transparent 7px,var(--card) 0) 0 0/14px 10px,linear-gradient(45deg,transparent 7px,var(--card) 0) 0 0/14px 10px}
 .li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px dashed var(--line)}
@@ -185,11 +193,12 @@ main{position:relative;z-index:0}
 .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .danger{color:var(--red)}
 .lnk{color:var(--yolk);font-weight:600}
-.wcard{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--card);border:1px solid rgb(255 255 255/.05);border-radius:20px;padding:12px 14px;box-shadow:0 1px 2px rgb(0 0 0/.05),0 8px 24px -12px rgb(0 0 0/.18)}
+.wcard{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--card);border:1px solid var(--card-bd);border-radius:20px;padding:12px 14px;box-shadow:0 1px 2px rgb(0 0 0/.05),0 8px 24px -12px rgb(0 0 0/.18)}
 .glass{width:60px;height:80px;padding:0;border:0;background:none;cursor:pointer;transition:transform .15s}.glass:active{transform:scale(.94)}.glass svg{width:100%;height:100%;display:block}
 .wlev{transition:transform .6s cubic-bezier(.3,1.2,.5,1)}.wave{animation:wv 3s linear infinite}@keyframes wv{to{transform:translateX(40px)}}
-.wt{font-weight:600;font-size:18px}.wml{font-size:28px;font-weight:800;color:#7fd6ff;line-height:1.1}
-.wbtns{display:flex;flex-direction:column;gap:6px;align-items:stretch}.wbtn{min-height:40px;padding:0 14px;font-size:14px;border-color:rgb(127 214 255/.35);color:#bfe9ff}
+.wt{font-weight:600;font-size:18px}.wml{font-size:28px;font-weight:800;color:var(--water);line-height:1.1}
+.wprog{grid-column:1/-1;height:6px;border-radius:3px;background:var(--bar-track);overflow:hidden;margin-top:-4px}.wprog span{display:block;height:100%;background:linear-gradient(90deg,#7fd6ff,#1e9be0);border-radius:3px;transition:width .5s}
+.wbtns{display:flex;flex-direction:column;gap:6px;align-items:stretch}.wbtn{min-height:40px;padding:0 14px;font-size:14px;border-color:var(--water-bd);color:var(--water-ink)}
 .wother{grid-column:1/-1;display:flex;gap:8px;align-items:center}.wother[hidden]{display:none}.wother input{flex:1;min-height:44px;font-size:16px;padding:0 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}.wother .btn{min-height:44px}
 .wundo{border:0;background:none;color:var(--mute);font-size:13px;min-height:28px;cursor:pointer}
 @media(max-width:360px){.wcard{grid-template-columns:auto minmax(0,1fr)}.wbtns{grid-column:1/-1;flex-direction:row}.wbtn{flex:1}}
@@ -219,6 +228,10 @@ main{position:relative;z-index:0}
     <div id="remopts"><p class="muted" style="margin:6px 0 4px;font-size:14px" data-i="r_hours"></p><div class="units" id="rhours" style="margin:4px 0 8px"></div>
     <p class="muted" style="margin:0;font-size:13px" data-i="r_note"></p></div>
     <p id="remmsg" class="muted" style="margin:8px 0 0;font-size:14px" role="status"></p>
+  </div>
+  <div class="card">
+    <h2 data-i="s_theme">Aspect</h2>
+    <div class="units" id="themes" style="margin:6px 0 0"></div>
   </div>
   <div class="card">
     <h2 data-i="s_lang">Limba aplicației</h2>
@@ -255,26 +268,26 @@ main{position:relative;z-index:0}
 </main>
 
 <style>
-.tabs{position:fixed;left:0;right:0;bottom:0;background:rgb(22 22 24/.92);backdrop-filter:blur(10px);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom);z-index:5}
+.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--tabs);backdrop-filter:blur(10px);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom);z-index:5}
 .tabs button{flex:1;max-width:140px;min-height:62px;border:0;background:none;font-size:13px;font-weight:600;color:var(--mute)}
 .tabs button[aria-current=page]{color:var(--yolk)}
 .tabs svg{display:block;margin:0 auto 2px;width:24px;height:24px}
 .sheet{position:fixed;inset:0;background:rgb(0 0 0/.65);display:flex;align-items:flex-end;justify-content:center;z-index:10}
 .sheet[hidden]{display:none}
-.panel{background:var(--card);border-top:1px solid rgb(255 255 255/.08);width:100%;max-width:560px;max-height:90vh;overflow:auto;border-radius:24px 24px 0 0;padding:10px 16px calc(20px + env(safe-area-inset-bottom));animation:up .25s cubic-bezier(.2,1,.4,1)}
+.panel{background:var(--card);border-top:1px solid var(--card-bd);width:100%;max-width:560px;max-height:90vh;overflow:auto;border-radius:24px 24px 0 0;padding:10px 16px calc(20px + env(safe-area-inset-bottom));animation:up .25s cubic-bezier(.2,1,.4,1)}
 .panel::before{content:"";display:block;width:40px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 10px}
 @keyframes up{from{transform:translateY(40px);opacity:.3}}
 .ph{font-size:20px;font-weight:800;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center}
 .srch{width:100%;min-height:50px;font-size:16px;padding:0 16px;border:0;border-radius:14px;background:var(--bg)}
 .chips{display:flex;gap:6px;overflow-x:auto;margin:10px -16px;padding:0 16px;scrollbar-width:none}
 .chips button{flex:none;min-height:40px;padding:0 16px;border-radius:20px;border:1px solid var(--line);background:none;font-size:14px;font-weight:600}
-.chips button[aria-pressed=true]{background:var(--yolk);color:#1a1400;border-color:var(--yolk)}
+.chips button[aria-pressed=true]{background:var(--acc);color:var(--on-acc);border-color:var(--acc)}
 .it{display:flex;width:100%;text-align:left;align-items:center;gap:12px;padding:8px 0;border:0;border-bottom:1px solid var(--line);background:none;min-height:60px}
 .it span.t{flex:1}.it small{display:block;color:var(--mute);font-size:13px}
 .av{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;font-weight:800;font-size:17px;flex:none}
 .star{width:44px;height:44px;border:0;background:none;color:var(--mute);flex:none}
 .star svg{width:22px;height:22px}
-.star.on{color:var(--yolk)}
+.star.on{color:var(--star)}
 .fi{display:flex;align-items:center}
 
 .nf{text-align:center;padding:18px 6px 8px}.nf svg{width:44px;height:44px;color:var(--red);display:block;margin:0 auto 8px}.nf b{font-size:17px}.nf p{color:var(--mute);font-size:14px;margin:8px 0 14px}.nf .acts{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
@@ -445,6 +458,7 @@ es:{piece:['unidad','unidades'],slice:['rebanada','rebanadas'],tbsp:['cucharada'
 const MSGS_EN=['It doesn’t have to be perfect. It just has to be written down.','One forgotten day breaks nothing. Pick up where you left off.','Food isn’t a report card. It’s just information.','Numbers help you see, not judge.','Have a glass of water. Not for the calories, just because it’s nice.','Mum’s cake goes under ‘Calories only’ and gets enjoyed in peace.','Two minutes a day. That’s all it takes.','No day is ruined. Some are just tastier.','Curiosity, not guilt.','Eat what you like. The app just keeps count.','Dinners with friends don’t need a kitchen scale.','Habits are built from ordinary days, not perfect ones.','No questionnaires today. Promise.','You’re logging what you ate, not how ‘good’ you were.','If today is chaos, ‘Calories only’ is your friend.','There are no good or bad foods here. Just foods.','The maths is simple. The rest is life.','You’re allowed to forget the app for a day. It won’t sulk.','Eat at least one meal today without your phone. Log it afterwards.','The trend matters, not a single day.','Bread isn’t the enemy. Neither is chocolate. They’re just on the list.','Today’s a good day to try something new to eat.','Home cooking counts as a hobby.','You’re logging for you, not for anyone else.','What you ate yesterday is history. What you eat today is lunch.','Grandma’s soup has no label. A rough guess is perfectly fine.','A pizza day is still a good day to log.','Hunger is a signal, not a mistake.','A warm tea, a break, then back to it.','Don’t count the days you missed. Count the ones you logged.'];
 const OV={"ro": {"s_exp": "Descarcă backup", "s_imp": "Încarcă backup", "s_impOk": "Gata! Datele au fost încărcate.", "s_impBad": "Fișierul nu pare un backup Clear Kalo.", "s_impQ": "Înlocuiești jurnalul de pe acest telefon cu cel din fișier?", "s_impYes": "Da, înlocuiește", "bk_t": "E timpul pentru un backup", "bk_p": "Jurnalul tău stă doar pe acest telefon. Salvează-l într-un fișier, ca să nu-l pierzi dacă schimbi telefonul.", "bk_go": "Salvează acum", "bk_later": "Mai târziu", "in_t": "Pune Clear Kalo pe ecranul principal", "in_p": "Apasă butonul Partajare din Safari (pătratul cu săgeată), apoi „Adaugă pe ecranul principal”. Așa aplicația se deschide ca o aplicație adevărată, iar datele tale sunt păstrate în siguranță.", "in_ok": "Am înțeles", "lg_priv": "Politica de confidențialitate", "lg_terms": "Termeni și condiții", "fb_note": "Mesajul e anonim. Primim doar textul și ce ai bifat, fără nume, e-mail sau cont.", "ab_p": "Valorile nutriționale și mărimile porțiilor sunt orientative și nu înlocuiesc sfatul unui medic sau nutriționist.", "pr_note": "Sumele sunt estimări; le actualizăm în fiecare an cu cifrele reale.", "s_copied": "Backup-ul a fost descărcat.", "ab_foods": ""}, "en": {"s_exp": "Download backup", "s_imp": "Restore backup", "s_impOk": "Done! Your data has been restored.", "s_impBad": "This file doesn’t look like a Clear Kalo backup.", "s_impQ": "Replace the diary on this phone with the one in the file?", "s_impYes": "Yes, replace", "bk_t": "Time for a backup", "bk_p": "Your diary lives only on this phone. Save it to a file so you don’t lose it if you change phones.", "bk_go": "Save now", "bk_later": "Later", "in_t": "Add Clear Kalo to your home screen", "in_p": "Tap the Share button in Safari (the square with an arrow), then “Add to Home Screen”. The app then opens like a real app and your data is kept safe.", "in_ok": "Got it", "lg_priv": "Privacy policy", "lg_terms": "Terms", "fb_note": "Your message is anonymous. We only receive the text and what you ticked, with no name, e-mail or account.", "ab_p": "Nutrition values and portion sizes are approximate and don’t replace advice from a doctor or dietitian.", "pr_note": "These amounts are estimates; we update them every year with the real figures.", "s_copied": "Your backup has been downloaded."}, "hu": {"s_exp": "Mentés letöltése", "s_imp": "Mentés visszaállítása", "s_impOk": "Kész! Az adatok visszaállítva.", "s_impBad": "Ez a fájl nem tűnik Clear Kalo mentésnek.", "s_impQ": "Lecseréled a telefonon lévő naplót a fájlban lévőre?", "s_impYes": "Igen, csere", "bk_t": "Ideje biztonsági mentést készíteni", "bk_p": "A naplód csak ezen a telefonon van. Mentsd fájlba, hogy ne vesszen el, ha telefont cserélsz.", "bk_go": "Mentés most", "bk_later": "Később", "in_t": "Tedd ki a Clear Kalót a kezdőképernyőre", "in_p": "Koppints a Safari Megosztás gombjára (négyzet nyíllal), majd a „Főképernyőhöz adás” lehetőségre. Így valódi alkalmazásként nyílik meg, és az adataid biztonságban maradnak.", "in_ok": "Értem", "lg_priv": "Adatvédelmi tájékoztató", "lg_terms": "Felhasználási feltételek", "fb_note": "Az üzeneted névtelen. Csak a szöveget és a bejelöléseket kapjuk meg, név, e-mail és fiók nélkül.", "ab_p": "A tápértékek és adagméretek tájékoztató jellegűek, és nem helyettesítik orvos vagy dietetikus tanácsát.", "pr_note": "Az összegek becslések; évente frissítjük őket a valós számokkal.", "s_copied": "A mentés letöltve."}, "de": {"s_exp": "Backup herunterladen", "s_imp": "Backup laden", "s_impOk": "Fertig! Deine Daten wurden geladen.", "s_impBad": "Diese Datei scheint kein Clear-Kalo-Backup zu sein.", "s_impQ": "Tagebuch auf diesem Handy durch das aus der Datei ersetzen?", "s_impYes": "Ja, ersetzen", "bk_t": "Zeit für ein Backup", "bk_p": "Dein Tagebuch ist nur auf diesem Handy. Speichere es in einer Datei, damit es bei einem Handywechsel nicht verloren geht.", "bk_go": "Jetzt sichern", "bk_later": "Später", "in_t": "Clear Kalo zum Home-Bildschirm hinzufügen", "in_p": "Tippe in Safari auf „Teilen“ (das Quadrat mit Pfeil) und dann auf „Zum Home-Bildschirm“. So öffnet sich die App wie eine echte App und deine Daten bleiben sicher.", "in_ok": "Verstanden", "lg_priv": "Datenschutzerklärung", "lg_terms": "Nutzungsbedingungen", "fb_note": "Deine Nachricht ist anonym. Wir erhalten nur den Text und deine Auswahl, ohne Name, E-Mail oder Konto.", "ab_p": "Nährwerte und Portionsgrößen sind Richtwerte und ersetzen keinen Rat von Arzt oder Ernährungsfachkraft.", "pr_note": "Die Beträge sind Schätzungen; wir aktualisieren sie jedes Jahr mit den echten Zahlen.", "s_copied": "Dein Backup wurde heruntergeladen."}, "it": {"s_exp": "Scarica backup", "s_imp": "Carica backup", "s_impOk": "Fatto! I dati sono stati caricati.", "s_impBad": "Questo file non sembra un backup di Clear Kalo.", "s_impQ": "Sostituire il diario su questo telefono con quello del file?", "s_impYes": "Sì, sostituisci", "bk_t": "È ora di un backup", "bk_p": "Il tuo diario è solo su questo telefono. Salvalo in un file per non perderlo se cambi telefono.", "bk_go": "Salva ora", "bk_later": "Più tardi", "in_t": "Aggiungi Clear Kalo alla schermata Home", "in_p": "Tocca il pulsante Condividi in Safari (il quadrato con la freccia), poi “Aggiungi alla schermata Home”. Così si apre come una vera app e i tuoi dati restano al sicuro.", "in_ok": "Ho capito", "lg_priv": "Informativa sulla privacy", "lg_terms": "Termini e condizioni", "fb_note": "Il messaggio è anonimo. Riceviamo solo il testo e le tue scelte, senza nome, e-mail o account.", "ab_p": "Valori nutrizionali e porzioni sono indicativi e non sostituiscono il parere di un medico o di un dietista.", "pr_note": "Gli importi sono stime; li aggiorniamo ogni anno con le cifre reali.", "s_copied": "Il backup è stato scaricato."}, "es": {"s_exp": "Descargar copia", "s_imp": "Restaurar copia", "s_impOk": "¡Listo! Tus datos se han restaurado.", "s_impBad": "Este archivo no parece una copia de Clear Kalo.", "s_impQ": "¿Sustituir el diario de este móvil por el del archivo?", "s_impYes": "Sí, sustituir", "bk_t": "Es hora de hacer una copia", "bk_p": "Tu diario solo está en este móvil. Guárdalo en un archivo para no perderlo si cambias de móvil.", "bk_go": "Guardar ahora", "bk_later": "Más tarde", "in_t": "Añade Clear Kalo a tu pantalla de inicio", "in_p": "Toca el botón Compartir en Safari (el cuadrado con la flecha) y luego «Añadir a pantalla de inicio». Así se abre como una app de verdad y tus datos quedan a salvo.", "in_ok": "Entendido", "lg_priv": "Política de privacidad", "lg_terms": "Términos y condiciones", "fb_note": "Tu mensaje es anónimo. Solo recibimos el texto y lo que has marcado, sin nombre, correo ni cuenta.", "ab_p": "Los valores nutricionales y las porciones son orientativos y no sustituyen el consejo de un médico o dietista.", "pr_note": "Los importes son estimaciones; los actualizamos cada año con las cifras reales.", "s_copied": "Se ha descargado la copia."}};for(const l in OV)Object.assign(T[l],OV[l]);
 const WV={"ro": {"wt_t": "Apă", "wt_of": "din {g} ml", "wt_glass": "+ pahar", "wt_bottle": "+ sticlă", "wt_undo": "Anulează", "wt_tap": "Atinge paharul pentru +250 ml", "s_wgoal": "Țintă apă pe zi (ml)", "s_wshow": "Contor de apă"}, "en": {"wt_t": "Water", "wt_of": "of {g} ml", "wt_glass": "+ glass", "wt_bottle": "+ bottle", "wt_undo": "Undo", "wt_tap": "Tap the glass for +250 ml", "s_wgoal": "Daily water goal (ml)", "s_wshow": "Water counter"}, "hu": {"wt_t": "Víz", "wt_of": "{g} ml-ből", "wt_glass": "+ pohár", "wt_bottle": "+ üveg", "wt_undo": "Visszavonás", "wt_tap": "Koppints a pohárra: +250 ml", "s_wgoal": "Napi vízcél (ml)", "s_wshow": "Vízszámláló"}, "de": {"wt_t": "Wasser", "wt_of": "von {g} ml", "wt_glass": "+ Glas", "wt_bottle": "+ Flasche", "wt_undo": "Rückgängig", "wt_tap": "Tippe aufs Glas für +250 ml", "s_wgoal": "Tägliches Wasserziel (ml)", "s_wshow": "Wasserzähler"}, "it": {"wt_t": "Acqua", "wt_of": "su {g} ml", "wt_glass": "+ bicchiere", "wt_bottle": "+ bottiglia", "wt_undo": "Annulla", "wt_tap": "Tocca il bicchiere per +250 ml", "s_wgoal": "Obiettivo acqua al giorno (ml)", "s_wshow": "Contatore d’acqua"}, "es": {"wt_t": "Agua", "wt_of": "de {g} ml", "wt_glass": "+ vaso", "wt_bottle": "+ botella", "wt_undo": "Deshacer", "wt_tap": "Toca el vaso para +250 ml", "s_wgoal": "Objetivo de agua diario (ml)", "s_wshow": "Contador de agua"}};for(const l in WV)Object.assign(T[l],WV[l]);
+const TV={"ro": {"s_theme": "Aspect", "th_light": "Luminos", "th_carbon": "Negru carbon", "th_auto": "Automat (ca telefonul)"}, "en": {"s_theme": "Appearance", "th_light": "Light", "th_carbon": "Carbon black", "th_auto": "Automatic (like your phone)"}, "hu": {"s_theme": "Megjelenés", "th_light": "Világos", "th_carbon": "Karbonfekete", "th_auto": "Automatikus (mint a telefon)"}, "de": {"s_theme": "Darstellung", "th_light": "Hell", "th_carbon": "Carbon-Schwarz", "th_auto": "Automatisch (wie das Handy)"}, "it": {"s_theme": "Aspetto", "th_light": "Chiaro", "th_carbon": "Nero carbonio", "th_auto": "Automatico (come il telefono)"}, "es": {"s_theme": "Apariencia", "th_light": "Claro", "th_carbon": "Negro carbono", "th_auto": "Automático (como el móvil)"}};for(const l in TV)Object.assign(T[l],TV[l]);
 const RV={"ro": {"wt_other": "+ altă cantitate", "wt_add": "Adaugă", "r_h": "Amintiri pentru apă", "r_on": "Amintește-mi să beau apă", "r_hours": "La orele", "r_note": "Amintirile se opresc în ziua în care îți atingi ținta de apă. Notificarea apare în jurul orei alese.", "r_ios": "Pe iPhone, instalează întâi aplicația pe ecranul principal (Partajare → Adaugă pe ecranul principal), apoi pornește amintirile din aplicația instalată.", "r_unsup": "Telefonul sau browserul acesta nu permite notificări.", "r_denied": "Notificările sunt blocate. Le poți permite din setările telefonului, la Clear Kalo.", "r_ok": "Gata! Primești amintiri la orele alese.", "r_err": "Nu am putut porni amintirile. Încearcă din nou mai târziu.", "r_offmsg": "Amintirile sunt oprite.", "r_saved": "Orele au fost salvate."}, "en": {"wt_other": "+ other amount", "wt_add": "Add", "r_h": "Water reminders", "r_on": "Remind me to drink water", "r_hours": "At", "r_note": "Reminders stop on the day you reach your water goal. The notification arrives around the chosen time.", "r_ios": "On iPhone, first add the app to your home screen (Share → Add to Home Screen), then turn on reminders from the installed app.", "r_unsup": "This phone or browser doesn’t support notifications.", "r_denied": "Notifications are blocked. You can allow them for Clear Kalo in your phone’s settings.", "r_ok": "Done! You’ll get reminders at the chosen times.", "r_err": "Couldn’t turn on reminders. Please try again later.", "r_offmsg": "Reminders are off.", "r_saved": "Times saved."}, "hu": {"wt_other": "+ más mennyiség", "wt_add": "Hozzáadás", "r_h": "Ivási emlékeztetők", "r_on": "Emlékeztess, hogy igyak vizet", "r_hours": "Időpontok", "r_note": "Az emlékeztetők leállnak azon a napon, amikor eléred a vízcélodat. Az értesítés a választott óra körül érkezik.", "r_ios": "iPhone-on előbb tedd ki az alkalmazást a kezdőképernyőre (Megosztás → Főképernyőhöz adás), majd onnan kapcsold be az emlékeztetőket.", "r_unsup": "Ez a telefon vagy böngésző nem támogatja az értesítéseket.", "r_denied": "Az értesítések le vannak tiltva. A telefon beállításaiban engedélyezheted őket a Clear Kalónak.", "r_ok": "Kész! A választott időpontokban emlékeztetünk.", "r_err": "Nem sikerült bekapcsolni az emlékeztetőket. Próbáld újra később.", "r_offmsg": "Az emlékeztetők ki vannak kapcsolva.", "r_saved": "Időpontok mentve."}, "de": {"wt_other": "+ andere Menge", "wt_add": "Hinzufügen", "r_h": "Trink-Erinnerungen", "r_on": "Erinnere mich ans Wassertrinken", "r_hours": "Um", "r_note": "Die Erinnerungen pausieren an dem Tag, an dem du dein Wasserziel erreichst. Die Benachrichtigung kommt um die gewählte Uhrzeit herum.", "r_ios": "Auf dem iPhone füge die App zuerst zum Home-Bildschirm hinzu (Teilen → Zum Home-Bildschirm) und schalte die Erinnerungen dann in der installierten App ein.", "r_unsup": "Dieses Handy oder dieser Browser unterstützt keine Benachrichtigungen.", "r_denied": "Benachrichtigungen sind blockiert. Du kannst sie in den Handy-Einstellungen für Clear Kalo erlauben.", "r_ok": "Fertig! Du bekommst Erinnerungen zu den gewählten Zeiten.", "r_err": "Erinnerungen konnten nicht eingeschaltet werden. Versuch es später noch einmal.", "r_offmsg": "Erinnerungen sind aus.", "r_saved": "Zeiten gespeichert."}, "it": {"wt_other": "+ altra quantità", "wt_add": "Aggiungi", "r_h": "Promemoria per bere", "r_on": "Ricordami di bere acqua", "r_hours": "Alle ore", "r_note": "I promemoria si fermano nel giorno in cui raggiungi l’obiettivo d’acqua. La notifica arriva intorno all’ora scelta.", "r_ios": "Su iPhone, aggiungi prima l’app alla schermata Home (Condividi → Aggiungi alla schermata Home), poi attiva i promemoria dall’app installata.", "r_unsup": "Questo telefono o browser non supporta le notifiche.", "r_denied": "Le notifiche sono bloccate. Puoi consentirle per Clear Kalo nelle impostazioni del telefono.", "r_ok": "Fatto! Riceverai i promemoria agli orari scelti.", "r_err": "Non è stato possibile attivare i promemoria. Riprova più tardi.", "r_offmsg": "I promemoria sono disattivati.", "r_saved": "Orari salvati."}, "es": {"wt_other": "+ otra cantidad", "wt_add": "Añadir", "r_h": "Recordatorios de agua", "r_on": "Recuérdame beber agua", "r_hours": "A las", "r_note": "Los recordatorios se detienen el día que alcanzas tu objetivo de agua. La notificación llega alrededor de la hora elegida.", "r_ios": "En iPhone, añade primero la app a la pantalla de inicio (Compartir → Añadir a pantalla de inicio) y activa los recordatorios desde la app instalada.", "r_unsup": "Este móvil o navegador no admite notificaciones.", "r_denied": "Las notificaciones están bloqueadas. Puedes permitirlas para Clear Kalo en los ajustes del móvil.", "r_ok": "¡Listo! Recibirás recordatorios a las horas elegidas.", "r_err": "No se han podido activar los recordatorios. Inténtalo más tarde.", "r_offmsg": "Los recordatorios están desactivados.", "r_saved": "Horas guardadas."}};for(const l in RV)Object.assign(T[l],RV[l]);
 
 /* [nume, kcal/100g, P, C, G, categorie, porții [[nume singular, plural, grame]]] */
@@ -569,9 +583,9 @@ function addWater(ml){const k=dkey(cur);S.water=S.water||{};(S.water[k]=S.water[
 $('meals').addEventListener('submit',e=>{if(e.target.id!=='wother')return;e.preventDefault();const v=Math.round(+$('wml').value);if(!(v>=10&&v<=3000)){$('wml').focus();return}addWater(v)});
 function waterOf(k){const w=(S.water&&S.water[k])||[];const fromFood=(S.days[k]||[]).filter(e=>e.n==='Apă').reduce((a,e)=>a+(e.g||0),0);return w.reduce((a,b)=>a+b,0)+fromFood}
 function waterCard(){const k=dkey(cur),ml=waterOf(k),goal=S.wgoal||2000,pc=Math.min(1,ml/goal),off=(72*(1-pc)).toFixed(1);
-  return `<div class="wcard"><button class="glass" data-w="250" aria-label="${esc(t('wt_tap'))}"><svg viewBox="0 0 60 80" aria-hidden="true"><defs><clipPath id="gclip"><path d="M8 6h44l-5 68a4 4 0 0 1-4 4H17a4 4 0 0 1-4-4z"/></clipPath><linearGradient id="wgr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fd6ff"/><stop offset="1" stop-color="#2b8fd6"/></linearGradient></defs><g clip-path="url(#gclip)"><g class="wlev" style="transform:translateY(${off}px)"><path class="wave" d="M-40 8 q10 -5 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 V90 H-40z" fill="url(#wgr)"/></g></g><path d="M8 6h44l-5 68a4 4 0 0 1-4 4H17a4 4 0 0 1-4-4z" fill="rgb(255 255 255/.04)" stroke="rgb(255 255 255/.55)" stroke-width="2.5" stroke-linejoin="round"/><path d="M14 14l3 52" stroke="rgb(255 255 255/.25)" stroke-width="3" stroke-linecap="round"/></svg></button>
+  return `<div class="wcard"><button class="glass" data-w="250" aria-label="${esc(t('wt_tap'))}"><svg viewBox="0 0 60 80" aria-hidden="true"><defs><clipPath id="gclip"><path d="M8 6h44l-5 68a4 4 0 0 1-4 4H17a4 4 0 0 1-4-4z"/></clipPath><linearGradient id="wgr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fd6ff"/><stop offset="1" stop-color="#2b8fd6"/></linearGradient></defs><g clip-path="url(#gclip)"><g class="wlev" style="transform:translateY(${off}px)"><path class="wave" d="M-40 8 q10 -5 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 V90 H-40z" fill="url(#wgr)"/></g></g><path d="M8 6h44l-5 68a4 4 0 0 1-4 4H17a4 4 0 0 1-4-4z" style="fill:var(--ring-bg);stroke:var(--glass)" stroke-width="2.5" stroke-linejoin="round"/><path d="M14 14l3 52" stroke="rgb(255 255 255/.25)" stroke-width="3" stroke-linecap="round"/></svg></button>
   <div class="wtxt"><div class="wt">${esc(t('wt_t'))}</div><div><b class="num wml">${fmt(ml)}</b> <span class="muted">ml</span></div><div class="muted" style="font-size:14px">${esc(t('wt_of',{g:fmt(goal)}))}</div></div>
-  <div class="wbtns"><button class="btn wbtn" data-w="250">${esc(t('wt_glass'))}</button><button class="btn wbtn" data-w="500">${esc(t('wt_bottle'))}</button><button class="btn wbtn" data-w="other">${esc(t('wt_other'))}</button>${(S.water&&S.water[k]&&S.water[k].length)?`<button class="wundo" data-w="undo">${esc(t('wt_undo'))}</button>`:''}</div><form class="wother" id="wother" hidden><input id="wml" type="number" inputmode="numeric" min="10" max="3000" step="10" placeholder="ml" aria-label="ml"><span class="muted">ml</span><button class="btn pri">${esc(t('wt_add'))}</button></form></div>`}
+  <div class="wbtns"><button class="btn wbtn" data-w="250">${esc(t('wt_glass'))}</button><button class="btn wbtn" data-w="500">${esc(t('wt_bottle'))}</button><button class="btn wbtn" data-w="other">${esc(t('wt_other'))}</button>${(S.water&&S.water[k]&&S.water[k].length)?`<button class="wundo" data-w="undo">${esc(t('wt_undo'))}</button>`:''}</div><div class="wprog"><span style="width:${Math.round(pc*100)}%"></span></div><form class="wother" id="wother" hidden><input id="wml" type="number" inputmode="numeric" min="10" max="3000" step="10" placeholder="ml" aria-label="ml"><span class="muted">ml</span><button class="btn pri">${esc(t('wt_add'))}</button></form></div>`}
 function dayLabel(d){const diff=Math.round((today()-d)/864e5);if(diff===0)return t('today');if(diff===1)return t('yday');return d.toLocaleDateString(LOC,{weekday:'short',day:'numeric',month:'short'})}
 function sum(l){return l.reduce((a,e)=>({k:a.k+e.k,p:a.p+e.p,c:a.c+e.c,f:a.f+e.f}),{k:0,p:0,c:0,f:0})}
 function amtText(e){const b=e.ml?'ml':'g';if(e.u)return`${qf(e.q)} ${uName(e.u,e.q)} · ${r0(e.g)} ${b}`;if(e.g)return`${r0(e.g)} ${b}`;return t('onlyKcalLow')}
@@ -585,7 +599,7 @@ function renderAzi(){setTimeout(()=>{mirrorWater();remCheckGoal()},0);
   else $('sub').textContent=dkey(cur)===dkey(today())?t('kcalToday'):t('kcalDay');
   $('msg').innerHTML=S.msg===false?'':`<span>${esc(t('thought'))}</span>${esc(L==='ro'?'„'+MSGS[mi].replace(/„/g,'«').replace(/”/g,'»')+'”':'“'+MSGS_EN[mi]+'”')}`;
   $('macros').hidden=!S.macros;
-  $('macros').innerHTML=[[t('prot'),tt.p],[t('carb'),tt.c],[t('fat'),tt.f]].map(([l,v])=>`<span>${l} <b class="num">${r0(v)} g</b></span>`).join('');
+  {const kk=tt.p*4+tt.c*4+tt.f*9||1;$('macros').innerHTML=[[t('prot'),tt.p,4,'--pc'],[t('carb'),tt.c,4,'--cc'],[t('fat'),tt.f,9,'--fc']].map(([l,v,f,c])=>`<div><div class="l"><i style="background:var(${c})"></i>${esc(l)}</div><b class="num">${r0(v)} <small>g</small></b><div class="bar"><span style="width:${Math.round(v*f/kk*100)}%;background:var(${c})"></span></div></div>`).join('')}
   const needBk=Object.keys(S.days).length>=3&&Date.now()-(S.lastBackup||S.firstUse||Date.now())>30*864e5&&Date.now()>(S.bkSnooze||0);
   $('meals').innerHTML=(S.wshow!==false?waterCard():'')+(needBk?`<div class="note-card"><b>${esc(t('bk_t'))}</b><p>${esc(t('bk_p'))}</p><div class="acts" style="margin:0"><button class="btn pri" data-bk="go">${esc(t('bk_go'))}</button><button class="btn" data-bk="later">${esc(t('bk_later'))}</button></div></div>`:'')+MEALS.map(([id,_l,bg,ic])=>{const lab=t('m_'+id);const items=list.map((e,i)=>({e,i})).filter(x=>x.e.m===id);const mk=sum(items.map(x=>x.e)).k;
     return`<div class="meal"><div class="mh"><span class="mi" style="background:${bg}"><svg viewBox="0 0 48 48" aria-hidden="true">${ic}</svg></span><h2>${lab}</h2>${mk?`<span class="num">${fmt(mk)} kcal</span>`:''}<button class="plus" data-add="${id}" aria-label="${esc(t('addTo',{m:lab}))}">+</button></div>${items.length?items.map(({e,i})=>`<div class="row"><div class="nm">${esc(e.n)}<small>${esc(amtText(e))}${e.est?' · '+t('est'):''}${S.macros&&e.p+e.c+e.f>0?` · ${t('P')} ${r0(e.p)} · ${t('C')} ${r0(e.c)} · ${t('F')} ${r0(e.f)}`:''}</small></div><span class="num">${fmt(e.k)}</span><button class="x" data-del="${i}" aria-label="${esc(t('del',{n:e.n}))}">✕</button></div>`).join(''):`<div class="empty">${esc(t('emptyMeal'))}</div>`}</div>`}).join('');
@@ -631,7 +645,12 @@ let remT;$('rhours').onclick=e=>{const b=e.target.closest('[data-h]');if(!b)retu
 /* oglindă pentru service worker: cantitatea de azi, ca notificarea să poată spune „ești la X din Y ml” */
 function mirrorWater(){try{if(!('caches' in window))return;const k=dkey(today());caches.open('ck-data').then(c=>c.put('/__water',new Response(JSON.stringify({date:k,ml:waterOf(k),goal:S.wgoal||2000,lang:L}),{headers:{'Content-Type':'application/json'}}))).catch(()=>{})}catch(e){}}
 function remCheckGoal(){const k=dkey(today());if(S.remId&&S.remPaused!==k&&waterOf(k)>=(S.wgoal||2000)){S.remPaused=k;save();postJ('/api/push/pause',{id:S.remId,date:k}).catch(()=>{S.remPaused=null;save()})}}
-function renderSet(){drawRem();$('showwat').checked=S.wshow!==false;$('wgoal').value=S.wgoal||'';$('tgt').value=S.target||'';$('showm').checked=S.macros;$('showmsg').checked=S.msg!==false;$('showmed').checked=S.med!==false}
+const THEMES=['light','carbon','auto'];
+function applyTheme(){const th=S.theme||'light';const ck=th==='auto'?(matchMedia('(prefers-color-scheme: dark)').matches?'carbon':'light'):th;document.documentElement.dataset.ck=ck;const m=document.getElementById('themecolor');if(m)m.content=ck==='carbon'?'#070708':'#e3f1da'}
+function drawThemes(){$('themes').innerHTML=THEMES.map(k=>`<button data-th="${k}" aria-pressed="${(S.theme||'light')===k}">${esc(t('th_'+k))}</button>`).join('')}
+$('themes').onclick=e=>{const b=e.target.closest('[data-th]');if(!b)return;S.theme=b.dataset.th;save();applyTheme();drawThemes()};
+try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{if(S.theme==='auto')applyTheme()})}catch(e){}
+function renderSet(){drawThemes();drawRem();$('showwat').checked=S.wshow!==false;$('wgoal').value=S.wgoal||'';$('tgt').value=S.target||'';$('showm').checked=S.macros;$('showmsg').checked=S.msg!==false;$('showmed').checked=S.med!==false}
 
 const views=['azi','istoric','pret','setari'];
 function show(v){if(!views.includes(v))v='azi';views.forEach(x=>$('v-'+x).hidden=x!==v);$('hero').hidden=v!=='azi';
@@ -765,7 +784,7 @@ const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='
 if(ios&&!standalone&&!S.instSeen)$('inst').hidden=false;
 $('instok').onclick=()=>{S.instSeen=1;save();$('inst').hidden=true};
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
-applyStatic();drawLangs();
+applyTheme();applyStatic();drawLangs();
 medalCheck();
 show(location.hash.slice(1)||'azi');
 }
