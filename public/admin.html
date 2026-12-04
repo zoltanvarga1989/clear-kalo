@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Clear Kalo – feedback</title>
+<title>Clear Kalo – admin</title>
 <style>
 @font-face{font-family:Outfit;font-weight:400;font-display:swap;src:url(/fonts/outfit-latin-ext-400-normal.woff2) format('woff2')}
 @font-face{font-family:Outfit;font-weight:800;font-display:swap;src:url(/fonts/outfit-latin-ext-800-normal.woff2) format('woff2')}
@@ -22,18 +22,23 @@ button{min-height:48px;padding:0 20px;border-radius:12px;border:0;background:var
 .bar b{text-align:right;color:var(--yolk)}
 .it{padding:12px 0;border-bottom:1px solid var(--line)}.it small{display:block;color:var(--mute);font-size:13px}
 .err{color:var(--red)}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}@media(min-width:560px){.kpis{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.kpi{background:var(--bg);border-radius:14px;padding:12px}.kpi b{display:block;font-size:28px;font-weight:800;color:var(--yolk);line-height:1.1}.kpi span{font-size:13px;color:var(--mute)}
+.chart{display:flex;align-items:flex-end;gap:3px;height:120px;margin:12px 0 4px}.chart i{flex:1;background:var(--yolk);border-radius:3px 3px 0 0;min-height:2px;opacity:.85}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}.tbl td,.tbl th{padding:6px 4px;border-bottom:1px solid var(--line);text-align:right}.tbl td:first-child,.tbl th:first-child{text-align:left}.tbl th{color:var(--mute);font-weight:400}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <h1>Clear <b>Kalo</b> · feedback</h1>
+  <h1>Clear <b>Kalo</b> · admin</h1>
   <p class="muted">Pagină doar pentru tine. Parola este valoarea ADMIN_TOKEN pe care ai setat-o în Cloudflare. Nu se salvează nicăieri.</p>
   <form class="card" id="f">
     <label for="tok">Parola de administrare</label>
     <input id="tok" type="password" autocomplete="current-password" required>
-    <button>Vezi feedbackul</button>
+    <button>Intră</button>
     <p id="msg" class="err" role="status"></p>
   </form>
+  <div class="card" id="met" hidden><h2 style="margin:0 0 10px">Utilizatori</h2><div id="metbody"></div></div>
   <div id="out" hidden>
     <div class="card"><h2 style="margin:0 0 8px">Ce își doresc oamenii</h2><div id="wish"></div></div>
     <div class="card"><h2 style="margin:0 0 4px">Mesaje <span id="cnt" class="muted"></span></h2><div id="list"></div></div>
@@ -45,11 +50,31 @@ const W={w0:'Scanare cod de bare',w1:'Căutare online de alimente',w2:'Salvez o 
 const TIP={idee:'Idee',problema:'Ceva nu merge',altceva:'Altceva'};
 const $=id=>document.getElementById(id);
 const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e};
+async function loadMetrics(tok){
+  const box=$('metbody');$('met').hidden=false;box.replaceChildren(el('p','Se încarcă…','muted'));
+  try{
+    const r=await fetch('/api/metrics',{headers:{Authorization:'Bearer '+tok}});
+    if(r.status===503){box.replaceChildren(el('p','Statisticile nu sunt pornite încă: lipsește baza de date D1 „METRICS” (vezi ghidul).','muted'));return}
+    if(!r.ok){box.replaceChildren(el('p','Nu am putut încărca statisticile.','err'));return}
+    const {today,totals,days}=await r.json();
+    const tot=Object.fromEntries(totals.map(x=>[x.ev,x.n]));const by={};days.forEach(x=>{(by[x.day]=by[x.day]||{})[x.ev]=x.n});
+    const m=today.slice(0,7),pm=new Date(Date.UTC(+m.slice(0,4),+m.slice(5,7)-2,1)).toISOString().slice(0,7);
+    const mau=k=>days.filter(x=>x.ev==='month'&&x.day.startsWith(k)).reduce((a,x)=>a+x.n,0);
+    const kp=(n,l)=>{const d=el('div',null,'kpi');d.append(el('b',Number(n||0).toLocaleString('ro-RO')),el('span',l));return d};
+    const k=el('div',null,'kpis');k.append(kp(tot.first,'au deschis aplicația (total)'),kp(tot.install,'au instalat-o pe ecran (total)'),kp((by[today]||{}).day,'activi azi'),kp(mau(m),'activi luna aceasta'));
+    const last=[];for(let i=29;i>=0;i--){const d=new Date(Date.parse(today+'T12:00:00Z')-i*864e5).toISOString().slice(0,10);last.push([d,by[d]||{}])}
+    const mx=Math.max(1,...last.map(([,v])=>v.day||0));const ch=el('div',null,'chart');last.forEach(([d,v])=>{const i=el('i');i.style.height=Math.round((v.day||0)/mx*100)+'%';i.title=d+': '+(v.day||0)+' activi';ch.append(i)});
+    const tb=el('table',null,'tbl');const hr=el('tr');['Zi','Noi','Instalări','Activi'].forEach(h=>hr.append(el('th',h)));tb.append(hr);
+    last.slice().reverse().slice(0,14).forEach(([d,v])=>{const tr=el('tr');[d,v.first||0,v.install||0,v.day||0].forEach(x=>tr.append(el('td',String(x))));tb.append(tr)});
+    box.replaceChildren(k,el('p','Activi pe zi, ultimele 30 de zile · luna trecută: '+mau(pm).toLocaleString('ro-RO')+' activi','muted'),ch,tb);
+  }catch(err){box.replaceChildren(el('p','Nu am putut încărca statisticile.','err'))}
+}
 $('f').addEventListener('submit',async e=>{
   e.preventDefault();$('msg').textContent='Se încarcă…';
   try{
     const r=await fetch('/api/feedback',{headers:{Authorization:'Bearer '+$('tok').value}});
     if(r.status===401){$('msg').textContent='Parolă greșită.';return}
+    loadMetrics($('tok').value);
     if(!r.ok){$('msg').textContent='Serviciul nu e configurat încă (vezi ghidul, pasul cu KV și ADMIN_TOKEN).';return}
     const {items}=await r.json();$('msg').textContent='';$('out').hidden=false;
     const cnt={};items.forEach(it=>(it.dorinte||[]).forEach(w=>cnt[w]=(cnt[w]||0)+1));
