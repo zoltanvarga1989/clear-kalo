@@ -3,7 +3,9 @@
    Feedbackul are nevoie de:
      - spațiul KV legat ca FEEDBACK (în wrangler.jsonc)
      - secretul ADMIN_TOKEN (parola pentru /admin.html), setat din Cloudflare → Settings → Variables and Secrets
-   Nu salvăm adresa IP, numele sau e-mailul: doar textul, tipul, ideile bifate, limba și data. */
+   Nu salvăm adresa IP, numele sau e-mailul: doar textul, tipul, ideile bifate, limba și data.
+   Statisticile anonime (/api/ping) au nevoie de baza D1 legată ca METRICS. Fără ea, aplicația merge normal,
+   iar contorul răspunde 503 și telefoanele reîncearcă mai târziu. Se salvează doar totaluri pe zi: nicio adresă IP, niciun cod de utilizator. */
 
 const TYPES = new Set(['idee', 'problema', 'altceva']);
 const LANGS = new Set(['ro', 'en', 'hu', 'de', 'it', 'es']);
@@ -18,6 +20,8 @@ export default {
       return json({ error: 'method_not_allowed' }, 405);
     }
     if (url.pathname.startsWith('/api/push/')) return handlePush(url.pathname.slice(10), request, env);
+    if (url.pathname === '/api/ping') return request.method === 'POST' ? postPing(request, env, url) : json({ error: 'method_not_allowed' }, 405);
+    if (url.pathname === '/api/metrics') return request.method === 'GET' ? getMetrics(request, env) : json({ error: 'method_not_allowed' }, 405);
     return env.ASSETS.fetch(request);
   },
   // Rulează la fiecare 10 minute (vezi „triggers” în wrangler.jsonc) și trimite amintirile pentru apă.
@@ -165,4 +169,45 @@ function safeEqual(a, b) {
   let diff = 0;
   for (let i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
   return diff === 0;
+}
+
+/* ---------- Statistici anonime ---------- */
+const EVENTS = new Set(['first', 'install', 'day', 'month']);
+let tableReady = false;
+async function metricsDb(env) {
+  if (!env.METRICS) return null;
+  if (!tableReady) {
+    await env.METRICS.prepare('CREATE TABLE IF NOT EXISTS counts (day TEXT NOT NULL, ev TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (day, ev))').run();
+    tableReady = true;
+  }
+  return env.METRICS;
+}
+const roDay = (d = new Date()) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Bucharest', year: 'numeric', month: '2-digit', day: '2-digit' }).format(d);
+
+async function postPing(request, env, url) {
+  // Doar de pe site-ul nostru.
+  if (request.headers.get('Origin') !== url.origin) return json({ error: 'forbidden' }, 403);
+  const raw = await request.text();
+  if (raw.length > 200) return json({ error: 'too_large' }, 413);
+  let body;
+  try { body = JSON.parse(raw); } catch { return json({ error: 'bad_request' }, 400); }
+  const evs = Array.isArray(body.e) ? [...new Set(body.e.filter(e => EVENTS.has(e)))] : [];
+  if (!evs.length) return json({ error: 'bad_request' }, 400);
+  const db = await metricsDb(env);
+  if (!db) return json({ error: 'not_configured' }, 503);
+  const day = roDay();
+  const up = db.prepare('INSERT INTO counts (day, ev, n) VALUES (?1, ?2, 1) ON CONFLICT (day, ev) DO UPDATE SET n = n + 1');
+  await db.batch(evs.map(e => up.bind(day, e)));
+  return new Response(null, { status: 204 });
+}
+
+async function getMetrics(request, env) {
+  if (!env.ADMIN_TOKEN) return json({ error: 'not_configured' }, 503);
+  if (!safeEqual(request.headers.get('Authorization') || '', `Bearer ${env.ADMIN_TOKEN}`)) return json({ error: 'unauthorized' }, 401);
+  const db = await metricsDb(env);
+  if (!db) return json({ error: 'not_configured' }, 503);
+  const totals = (await db.prepare("SELECT ev, SUM(n) AS n FROM counts WHERE ev IN ('first','install') GROUP BY ev").all()).results;
+  const since = roDay(new Date(Date.now() - 400 * 864e5));
+  const days = (await db.prepare('SELECT day, ev, n FROM counts WHERE day >= ?1 ORDER BY day').bind(since).all()).results;
+  return json({ today: roDay(), totals, days });
 }
