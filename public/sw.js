@@ -1,12 +1,13 @@
 /* Clear Kalo – service worker: aplicația merge și fără internet.
    La fiecare actualizare a aplicației, mărește VERSION ca telefoanele să ia fișierele noi. */
-const VERSION = 'ck-v9';
+const VERSION = 'ck-v10';
 const DATA = 'ck-data'; // datele pentru notificări; nu se șterg la actualizări
 const CORE = [
   '/', '/index.html', '/privacy.html', '/terms.html', '/manifest.webmanifest',
   '/icons/icon-192.png', '/icons/icon-512.png', '/icons/apple-touch-icon.png', '/icons/favicon-48.png',
   '/fonts/outfit-latin-400-normal.woff2', '/fonts/outfit-latin-500-normal.woff2',
   '/fonts/outfit-latin-600-normal.woff2', '/fonts/outfit-latin-800-normal.woff2',
+  '/fonts/fraunces-latin-600-normal.woff2', '/fonts/fraunces-latin-ext-600-normal.woff2',
   '/fonts/outfit-latin-ext-400-normal.woff2', '/fonts/outfit-latin-ext-500-normal.woff2',
   '/fonts/outfit-latin-ext-600-normal.woff2', '/fonts/outfit-latin-ext-800-normal.woff2'
 ];
