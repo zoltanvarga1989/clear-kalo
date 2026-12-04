@@ -342,7 +342,7 @@ html[data-ck=light] .tabs{border-top:1px solid #ebe6da;box-shadow:0 -10px 30px -
 .wgh{display:flex;align-items:center;gap:10px;margin-bottom:8px}.wgh h2{font-size:20px;margin:0;flex:1}#wgsum:empty{display:none}#wgdel[hidden]{display:none!important}.wgh .btn{min-height:40px;padding:0 14px;font-size:14px}
 #wtcard .wother{margin-bottom:8px}#wgchart svg{display:block;width:100%;height:auto}#wgchart text{font:12px system-ui,sans-serif;fill:var(--mute)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-.onb{position:fixed;inset:0;z-index:20;overflow-y:auto;-webkit-overflow-scrolling:touch;background:#030a07;color:#eef7f2;color-scheme:dark;font-family:Outfit,system-ui,sans-serif}
+.onb{position:fixed;inset:0;z-index:20;overflow-y:auto;overscroll-behavior:contain;background:#030a07;color:#eef7f2;color-scheme:dark;font-family:Outfit,system-ui,sans-serif}
 .ob-aur{position:fixed;inset:0;overflow:hidden;pointer-events:none}.ob-aur i{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55;animation:obdrift 18s ease-in-out infinite alternate}
 .ob-aur i:nth-child(1){width:70vmax;height:70vmax;left:-25vmax;top:-30vmax;background:radial-gradient(circle,#0f8a5c,transparent 65%)}
 .ob-aur i:nth-child(2){width:60vmax;height:60vmax;right:-30vmax;top:20vh;background:radial-gradient(circle,#0b4d6b,transparent 65%);animation-duration:22s;animation-direction:alternate-reverse}
@@ -356,7 +356,7 @@ html[data-ck=light] .tabs{border-top:1px solid #ebe6da;box-shadow:0 -10px 30px -
 .ob-prog{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.ob-prog i{height:4px;border-radius:2px;background:rgb(255 255 255/.12);transition:background .4s,box-shadow .4s}.ob-prog i.on{background:#3fe3a0;box-shadow:0 0 10px #3fe3a0}
 .ob-stp{font-size:13px;color:rgb(238 247 242/.6);white-space:nowrap}
 .obs{display:none;flex:1;flex-direction:column;gap:10px;animation:obin .5s cubic-bezier(.2,.8,.2,1)}.obs.on{display:flex}
-@keyframes obin{from{opacity:0;transform:translateY(14px)}}
+@keyframes obin{from{opacity:0}}
 .obs[data-s="0"]{align-items:center;text-align:center;justify-content:center}
 .ob-orb{width:min(230px,58vw);aspect-ratio:1;margin:4px auto 6px;filter:drop-shadow(0 0 28px rgb(47 211 143/.45))}.ob-orb svg{width:100%;height:100%;overflow:visible}
 .ob-orb g{transform-origin:100px 100px}.ob-orb .r1{animation:obspin 9s linear infinite}.ob-orb .r2{animation:obspin 40s linear infinite reverse}.ob-orb .r3{animation:obspin 5s linear infinite}
@@ -367,10 +367,10 @@ html[data-ck=light] .tabs{border-top:1px solid #ebe6da;box-shadow:0 -10px 30px -
 .ob-feat li::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#3fe3a0;box-shadow:0 0 8px #3fe3a0;margin-right:8px;vertical-align:2px}
 .ob-h{margin:18px 0 0;font:600 clamp(32px,9vw,40px)/1.05 Fraunces,Georgia,serif;letter-spacing:-.02em}.ob-p{margin:0 0 10px;color:rgb(238 247 242/.68);font-size:15.5px}
 .onbin label{font-weight:600;font-size:14px;color:rgb(238 247 242/.8);margin-top:6px;letter-spacing:.02em}
-.onbin input{width:100%;font:inherit;font-size:20px;padding:14px 16px;border-radius:16px;border:1px solid rgb(255 255 255/.12);background:rgb(255 255 255/.05);color:#fff;backdrop-filter:blur(10px);transition:border-color .2s,box-shadow .2s}
+.onbin input{width:100%;font:inherit;font-size:20px;line-height:1.25;padding:14px 16px;border-radius:16px;border:1px solid rgb(255 255 255/.14);background:#0b1712;color:#fff;-webkit-appearance:none;appearance:none;caret-color:#7dffc8;transition:border-color .2s,box-shadow .2s}
 .onbin input:focus{outline:none;border-color:#3fe3a0;box-shadow:0 0 0 4px rgb(63 227 160/.15),0 0 24px -4px rgb(63 227 160/.5)}
 .obg{display:grid;grid-template-columns:1fr 1fr;gap:12px}.obg>div{display:flex;flex-direction:column;justify-content:flex-end;gap:6px}
-.ob-unit{position:relative}.ob-unit span{position:absolute;right:16px;top:50%;transform:translateY(-50%);color:rgb(238 247 242/.5)}
+.ob-unit{position:relative}.ob-unit span{pointer-events:none;position:absolute;right:16px;top:50%;transform:translateY(-50%);color:rgb(238 247 242/.5)}
 .ob-seg{display:flex;flex-wrap:wrap;gap:8px}.ob-seg button{flex:1 1 auto;min-height:48px;padding:0 14px;border-radius:14px;border:1px solid rgb(255 255 255/.12);background:rgb(255 255 255/.05);color:inherit;font-weight:600}
 .ob-seg button[aria-pressed=true]{border-color:#3fe3a0;background:rgb(63 227 160/.14);box-shadow:0 0 18px -6px #3fe3a0;color:#bfffe3}
 .ob-acts{margin-top:auto;padding-top:22px;display:flex;flex-direction:column;gap:6px;width:100%}
@@ -379,10 +379,11 @@ html[data-ck=light] .tabs{border-top:1px solid #ebe6da;box-shadow:0 -10px 30px -
 .ob-dial{position:relative;width:min(250px,66vw);aspect-ratio:1;margin:6px auto 4px}.ob-dial svg{width:100%;height:100%;filter:drop-shadow(0 0 18px rgb(47 211 143/.35))}
 .ob-arc{transition:stroke-dashoffset 1s cubic-bezier(.2,.8,.2,1)}
 .ob-dv{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.ob-dv input{width:72%;text-align:center;font:600 50px/1 Fraunces,Georgia,serif;padding:4px;border:0;background:none;backdrop-filter:none;-moz-appearance:textfield}.ob-dv input::-webkit-inner-spin-button{display:none}
+.ob-dv input{width:72%;text-align:center;font:600 50px/1.1 Fraunces,Georgia,serif;padding:4px;border:0;background:none;-moz-appearance:textfield}.ob-dv input::-webkit-inner-spin-button{display:none}
 .ob-dv input:focus{box-shadow:none;border-bottom:1px solid #3fe3a0;border-radius:0}
 .ob-dv span{font-size:14px;color:rgb(238 247 242/.6)}
 .obn{margin:2px 0 0;font-size:14px}.obn:empty{display:none}.ob-sug{color:rgb(238 247 242/.7);text-align:center}.obw{color:#ffc58a}
+.onbin input::-webkit-inner-spin-button,.onbin input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}.onbin input[type=number]{-moz-appearance:textfield}
 .onb :focus-visible{outline:2px solid #7dffc8;outline-offset:2px}
 .btn.ghost{background:none;border:0;color:var(--mute)}
 .sheet{position:fixed;inset:0;background:rgb(0 0 0/.65);display:flex;align-items:flex-end;justify-content:center;z-index:10}
