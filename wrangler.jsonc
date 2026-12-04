@@ -12,6 +12,9 @@
   // rândului de mai jos și pune ID-ul spațiului KV în locul textului LIPESTE_AICI_ID_UL_KV.
   "kv_namespaces": [{ "binding": "FEEDBACK", "id": "9172af32924a49f2ab90bced721f2236" }],
 
+  // Statisticile anonime (deschideri, instalări, activi): baza D1 „clear-kalo-metrics”.
+  "d1_databases": [{ "binding": "METRICS", "database_name": "clear-kalo-metrics", "database_id": "cbcec3e2-2362-422f-a95f-bd97c30aa03a" }],
+
   // Amintirile pentru apă: rulează la fiecare 10 minute.
   "triggers": { "crons": ["*/10 * * * *"] },
   // Cheia publică pentru notificări (nu e secretă). Cheia privată pereche se pune
