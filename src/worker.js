@@ -21,12 +21,14 @@ export default {
     }
     if (url.pathname.startsWith('/api/push/')) return handlePush(url.pathname.slice(10), request, env);
     if (url.pathname === '/api/ping') return request.method === 'POST' ? postPing(request, env, url) : json({ error: 'method_not_allowed' }, 405);
+    if (url.pathname.startsWith('/api/circle/')) return request.method === 'POST' ? handleCircle(url.pathname.slice(12), request, env, url) : json({ error: 'method_not_allowed' }, 405);
     if (url.pathname === '/api/metrics') return request.method === 'GET' ? getMetrics(request, env) : json({ error: 'method_not_allowed' }, 405);
     return env.ASSETS.fetch(request);
   },
   // Rulează la fiecare 10 minute (vezi „triggers” în wrangler.jsonc) și trimite amintirile pentru apă.
   async scheduled(event, env, ctx) {
     ctx.waitUntil(sendReminders(env, new Date(event.scheduledTime)));
+    ctx.waitUntil(circleCleanup(env, new Date(event.scheduledTime)));
   }
 };
 
@@ -210,4 +212,116 @@ async function getMetrics(request, env) {
   const since = roDay(new Date(Date.now() - 400 * 864e5));
   const days = (await db.prepare('SELECT day, ev, n FROM counts WHERE day >= ?1 ORDER BY day').bind(since).all()).results;
   return json({ today: roDay(), totals, days });
+}
+
+/* ---------- Cercul de familie și prieteni ----------
+   Se păstrează doar: numele cercului, porecla și emoji-ul fiecărui membru și 4 numere nesensibile
+   (zile notate la rând, ținta de apă atinsă azi, minute de mișcare în săptămână, număr de medalii).
+   Niciodată calorii, greutate sau mese. Cheia secretă a membrului se păstrează doar ca hash.
+   Membrii inactivi 90 de zile se șterg automat; un cerc fără membri dispare. */
+const EMOS = new Set(['🌿', '🍓', '🥑', '🍋', '🫐', '🥕', '🌸', '🐻', '🦊', '🐼', '🐢', '⭐']);
+const CODE_ABC = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+const MAX_MEMBERS = 12;
+let circleReady = false;
+async function circleDb(env) {
+  if (!env.METRICS) return null;
+  if (!circleReady) {
+    await env.METRICS.batch([
+      env.METRICS.prepare('CREATE TABLE IF NOT EXISTS circles (id TEXT PRIMARY KEY, code TEXT UNIQUE NOT NULL, name TEXT NOT NULL, owner TEXT NOT NULL, created INTEGER NOT NULL)'),
+      env.METRICS.prepare('CREATE TABLE IF NOT EXISTS members (id TEXT PRIMARY KEY, cid TEXT NOT NULL, khash TEXT NOT NULL, nick TEXT NOT NULL, emo TEXT NOT NULL, stats TEXT NOT NULL DEFAULT \'{}\', joined INTEGER NOT NULL, updated INTEGER NOT NULL)'),
+      env.METRICS.prepare('CREATE INDEX IF NOT EXISTS members_cid ON members (cid)')
+    ]);
+    circleReady = true;
+  }
+  return env.METRICS;
+}
+const rid = (n = 16) => [...crypto.getRandomValues(new Uint8Array(n))].map(b => b.toString(16).padStart(2, '0')).join('');
+const newCode = () => [...crypto.getRandomValues(new Uint8Array(8))].map(b => CODE_ABC[b % CODE_ABC.length]).join('');
+async function sha256(t) { return [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)))].map(b => b.toString(16).padStart(2, '0')).join(''); }
+const cleanText = (v, max) => typeof v === 'string' ? v.replace(/[\u0000-\u001f\u007f<>]/g, '').replace(/\s+/g, ' ').trim().slice(0, max) : '';
+const int = (v, lo, hi) => Number.isInteger(v) && v >= lo && v <= hi ? v : 0;
+function cleanStats(s) {
+  if (!s || typeof s !== 'object') return null;
+  return { s: int(s.s, 0, 3650), w: s.w === 1 ? 1 : 0, m: int(s.m, 0, 10080), md: int(s.md, 0, 500), d: typeof s.d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s.d) ? s.d : '' };
+}
+
+async function handleCircle(action, request, env, url) {
+  if (request.headers.get('Origin') !== url.origin) return json({ error: 'forbidden' }, 403);
+  const raw = await request.text();
+  if (raw.length > 1500) return json({ error: 'too_large' }, 413);
+  let b;
+  try { b = JSON.parse(raw); } catch { return json({ error: 'bad_request' }, 400); }
+  const db = await circleDb(env);
+  if (!db) return json({ error: 'not_configured' }, 503);
+  const now = Date.now();
+
+  if (action === 'create' || action === 'join') {
+    const nick = cleanText(b.nick, 24), emo = EMOS.has(b.emo) ? b.emo : '🌿';
+    if (!nick) return json({ error: 'nick' }, 400);
+    let circle;
+    if (action === 'create') {
+      const name = cleanText(b.name, 30);
+      if (!name) return json({ error: 'name' }, 400);
+      circle = { id: rid(), name, code: newCode() };
+    } else {
+      const code = cleanText(b.code, 12).toUpperCase().replace(/[^A-Z0-9]/g, '');
+      circle = await db.prepare('SELECT id, name, code FROM circles WHERE code = ?1').bind(code).first();
+      if (!circle) return json({ error: 'code' }, 404);
+      const n = await db.prepare('SELECT COUNT(*) AS n FROM members WHERE cid = ?1').bind(circle.id).first();
+      if (n.n >= MAX_MEMBERS) return json({ error: 'full' }, 409);
+    }
+    const mid = rid(), key = rid(24);
+    const stmts = [];
+    if (action === 'create') stmts.push(db.prepare('INSERT INTO circles (id, code, name, owner, created) VALUES (?1, ?2, ?3, ?4, ?5)').bind(circle.id, circle.code, circle.name, mid, now));
+    stmts.push(db.prepare('INSERT INTO members (id, cid, khash, nick, emo, stats, joined, updated) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?7)').bind(mid, circle.id, await sha256(key), nick, emo, JSON.stringify(cleanStats(b.stats) || {}), now));
+    await db.batch(stmts);
+    return json({ cid: circle.id, mid, key, ...(await circleView(db, circle.id, mid)) });
+  }
+
+  // De aici, doar membri: cid + mid + cheia secretă.
+  const cid = cleanText(b.cid, 40), mid = cleanText(b.mid, 40), key = typeof b.key === 'string' ? b.key.slice(0, 80) : '';
+  const me = await db.prepare('SELECT id, khash FROM members WHERE id = ?1 AND cid = ?2').bind(mid, cid).first();
+  if (!me || !safeEqual(me.khash, await sha256(key))) return json({ error: 'gone' }, 404);
+
+  if (action === 'view') {
+    const st = cleanStats(b.stats);
+    if (st) await db.prepare('UPDATE members SET stats = ?1, updated = ?2 WHERE id = ?3').bind(JSON.stringify(st), now, mid).run();
+    else await db.prepare('UPDATE members SET updated = ?1 WHERE id = ?2').bind(now, mid).run();
+    return json(await circleView(db, cid, mid));
+  }
+  if (action === 'leave') {
+    const owner = await db.prepare('SELECT owner FROM circles WHERE id = ?1').bind(cid).first();
+    const target = b.target && owner && owner.owner === mid ? cleanText(b.target, 40) : mid;
+    await db.prepare('DELETE FROM members WHERE id = ?1 AND cid = ?2').bind(target, cid).run();
+    const left = await db.prepare('SELECT id FROM members WHERE cid = ?1 ORDER BY joined LIMIT 1').bind(cid).first();
+    if (!left) await db.prepare('DELETE FROM circles WHERE id = ?1').bind(cid).run();
+    else if (owner && owner.owner === target) await db.prepare('UPDATE circles SET owner = ?1 WHERE id = ?2').bind(left.id, cid).run();
+    return target === mid ? new Response(null, { status: 204 }) : json(await circleView(db, cid, mid));
+  }
+  if (action === 'code') {
+    const owner = await db.prepare('SELECT owner FROM circles WHERE id = ?1').bind(cid).first();
+    if (!owner || owner.owner !== mid) return json({ error: 'forbidden' }, 403);
+    await db.prepare('UPDATE circles SET code = ?1 WHERE id = ?2').bind(newCode(), cid).run();
+    return json(await circleView(db, cid, mid));
+  }
+  return json({ error: 'not_found' }, 404);
+}
+
+async function circleView(db, cid, mid) {
+  const c = await db.prepare('SELECT name, code, owner FROM circles WHERE id = ?1').bind(cid).first();
+  const rows = (await db.prepare('SELECT id, nick, emo, stats, updated FROM members WHERE cid = ?1 ORDER BY joined').bind(cid).all()).results;
+  return {
+    name: c.name, code: c.code, owner: c.owner === mid,
+    members: rows.map(r => ({ id: r.id, me: r.id === mid, owner: r.id === c.owner, nick: r.nick, emo: r.emo, stats: JSON.parse(r.stats || '{}'), updated: r.updated }))
+  };
+}
+
+async function circleCleanup(env, now) {
+  // O dată pe zi, în jurul orei 03:00 UTC.
+  if (now.getUTCHours() !== 3 || now.getUTCMinutes() >= 10 || !env.METRICS) return;
+  const db = await circleDb(env);
+  await db.batch([
+    db.prepare('DELETE FROM members WHERE updated < ?1').bind(now.getTime() - 90 * 864e5),
+    db.prepare('DELETE FROM circles WHERE id NOT IN (SELECT DISTINCT cid FROM members)')
+  ]);
 }
