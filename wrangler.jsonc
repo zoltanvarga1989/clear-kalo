@@ -10,6 +10,12 @@
 
   // PASUL 5 din ghid (feedbackul): șterge cele două bare oblice de la începutul
   // rândului de mai jos și pune ID-ul spațiului KV în locul textului LIPESTE_AICI_ID_UL_KV.
+  // Domeniul propriu. Adresa veche workers.dev rămâne pornită ca utilizatorii să-și poată muta datele.
+  "routes": [
+    { "pattern": "clearkalo.ro", "custom_domain": true },
+    { "pattern": "www.clearkalo.ro", "custom_domain": true }
+  ],
+  "workers_dev": true,
   "kv_namespaces": [{ "binding": "FEEDBACK", "id": "9172af32924a49f2ab90bced721f2236" }],
 
   // Statisticile anonime (deschideri, instalări, activi): baza D1 „clear-kalo-metrics”.
