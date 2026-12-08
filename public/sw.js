@@ -1,6 +1,6 @@
 /* Clear Kalo – service worker: aplicația merge și fără internet.
    La fiecare actualizare a aplicației, mărește VERSION ca telefoanele să ia fișierele noi. */
-const VERSION = 'ck-v21';
+const VERSION = 'ck-v22';
 const DATA = 'ck-data'; // datele pentru notificări; nu se șterg la actualizări
 const CORE = [
   '/', '/index.html', '/privacy.html', '/terms.html', '/manifest.webmanifest',
