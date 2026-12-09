@@ -118,7 +118,7 @@ function foodPage(f) {
     desc: `${f.n} are ${k0(f.k)} kcal, ${g1(f.p)} g proteine, ${g1(f.c)} g carbohidrați și ${g1(f.f)} g grăsimi la 100 ${uu}.${portionTxt} Notează-l gratuit în Clear Kalo.`,
     h1: `${f.n}: calorii și valori nutriționale`,
     crumbs: [['Clear Kalo', '/'], ['Tabel de calorii', '/calorii/'], [f.group.label, `/calorii/#${slugG(f.group)}`], [f.n, `/calorii/${f.slug}/`]],
-    body: `${lead}\n${table}\n<h2>De unde vin caloriile</h2>\n${macroBars(f)}\n${note}\n${simHtml}`
+    body: `${lead}\n${table}\n${f.p + f.c + f.f > 0.5 ? `<h2>De unde vin caloriile</h2>\n${macroBars(f)}\n` : ''}${note}\n${simHtml}`
   });
 }
 function slugG(gr) { return gr._s || (gr._s = gr.label.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')); }
